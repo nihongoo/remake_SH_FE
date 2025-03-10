@@ -1,0 +1,8 @@
+FROM node:18.19 as build
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm install -g @angular/cli
+RUN ng version
+RUN npm install --no-audit --progress=false --legacy-peer-deps
+
