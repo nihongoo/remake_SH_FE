@@ -6,6 +6,7 @@ COPY package.json ./
 COPY package-lock.json ./
 COPY angular.json ./
 COPY tsconfig*.json ./
+COPY src ./src
 COPY public ./public
 RUN npm run build
 
