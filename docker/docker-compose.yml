@@ -15,7 +15,7 @@ services:
       LETSENCRYPT_EMAIL: "rvdung@gmail.com"
     networks:
       - internal
-      - xternal
+      - external
 networks:
   internal:
   external:
