@@ -11,4 +11,4 @@ COPY public ./public
 RUN npm run build
 
 FROM nginx
-COPY --from=build /dist/safe-house/browser /usr/share/nginx/html
+COPY --from=build /app/dist/safe-house/browser /usr/share/nginx/html
