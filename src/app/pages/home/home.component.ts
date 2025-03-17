@@ -32,10 +32,6 @@ export class HomeComponent implements OnInit {
         this.data = res;
         this.groups = this.data.group;
         this.backgrounds = this.data.background;
-
-        console.log("data received: ", this.data);
-        console.log(this.groups);
-        console.log(this.backgrounds);
       },
       (err) => {
         console.error('Error fetching data', err);

@@ -1,47 +1,14 @@
-<div class="menu-group-container">
-  @for (group of groups; track $index) {
-    <div class="group">
-      <div class="header">
-        <div class="menu-item header">SAFE HOUSE</div>
-        <span class="menu-item group-name">{{group.name_en}}</span>
-      </div>
-
-      @if (group.subgroup.length > 0 && group.items.length == 0) {
-        @for (sub of group.subgroup; track $index) {
-          <div class="header">
-            <span class="menu-sub-group header">{{sub.name_en}}</span>
-          </div>
-          @for (item of sub.items; track $index) {
-            <div class="menu-item-container">
-              <div class="menu-item-left">
-                <div class="menu-item-name">{{item.name_en}}</div>
-                <div class="menu-item-des">{{item.description_en}}</div>
-              </div>
-              <div class="menu-item-right">
-                <div class="menu-item-price">{{item.price | customCurrency}}</div>
-                @if (item.quantity > 0) {
-                  <span class="menu-item-unit">({{item.quantity + item.weight}})</span>
-                }
-              </div>
-            </div>
-          }
-        }
-      } @else if (group.items.length > 0 && group.subgroup.length == 0) {
-        @for (item of group.items; track $index) {
-          <div class="menu-item-container">
-            <div class="menu-item-left">
-              <div class="menu-item-name">{{item.name_en}}</div>
-              <div class="menu-item-des">{{item.description_en}}</div>
-            </div>
-            <div class="menu-item-right">
-              <div class="menu-item-price">{{item.price | customCurrency}}</div>
-              @if (item.quantity > 0) {
-                <span class="menu-item-unit">({{item.quantity + item.weight}})</span>
-              }
-            </div>
-          </div>
-        }
+@for (item of items; track $index) {
+  <div class="menu-item-container">
+    <div class="menu-item-left">
+      <div class="menu-item-name">{{item.name_en}}</div>
+      <div class="menu-item-des">{{item.description_en}}</div>
+    </div>
+    <div class="menu-item-right">
+      <div class="menu-item-price">{{item.price | customCurrency}}</div>
+      @if (item.quantity > 0) {
+        <span class="menu-item-unit">({{item.quantity + item.weight}})</span>
       }
     </div>
-  }
-</div>
+  </div>
+}

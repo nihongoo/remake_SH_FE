@@ -10,14 +10,7 @@ import { CustomCurrencyPipe } from "../../../shared/pipes/customCurrency.pipe";
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss'
 })
-export class MenuComponent implements OnInit {
-
-  constructor(
-    private readonly menuService: MenuService
-  ) {}
-
+export class MenuComponent {
   @Input() groups: Group[] = [];
-
-  ngOnInit(): void {}
-
+  @Input() items: Item[] =[];
 }

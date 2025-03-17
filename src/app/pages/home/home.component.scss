@@ -22,6 +22,38 @@
   }
 }
 
+.menu-group-container {
+  width: 100%;
+  color: white;
+}
+
+.group {
+  padding: 20px;
+}
+
+.header{
+  text-align: end;
+  margin-bottom: 10px;
+}
+
+.menu-item-header {
+  font-size: 13px;
+  line-height: 13px;
+  font-weight: 400;
+  margin-bottom: 0px;
+}
+
+.menu-item.price {
+  font-weight: 700;
+}
+
+.menu-item-group-name {
+  font-family: Abhaya Libre;
+  font-size: 35px;
+  line-height: 35px;
+  font-weight: 800;
+}
+
 img {
   width: 100%;
   height: fit-content;
@@ -37,9 +69,3 @@ img {
     max-height: auto;
   }
 }
-
-// @media(max-width: 768px) {
-//   .col-3{
-//     display: none;
-//   }
-// }
