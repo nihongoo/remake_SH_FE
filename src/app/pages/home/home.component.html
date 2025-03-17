@@ -1,6 +1,24 @@
 <div class="container">
-  @for (menu of setMenu; track $index) {
-    <img src="MenuSafeHouse/{{menu.name}}" alt="{{menu.name}}">
-  }
-  <!-- <img src="MenuSafeHouse/MenuSafeHouse-0001.jpg" alt=""> -->
+  <img src="MenuSafeHouse/MenuSafeHouse-0001.jpg" alt="">
+
+
+  <div class="menu-body">
+    <div class="menu-img">
+      @for (background of backgrounds; track $index) {
+        <img src="MenuSafeHouse/{{background.name}}" alt="{{background.name}}">
+      }
+    </div>
+    <div class="menu-list">
+      <app-menu
+      [groups]="groups"
+    ></app-menu>
+    </div>
+  </div>
+  <!-- @for (background of backgrounds; track $index) {
+    <img src="MenuSafeHouse/{{background.name}}" alt="{{background.name}}">
+  } -->
+
+  <!-- <app-menu
+    [groups]="groups"
+  ></app-menu> -->
 </div>
