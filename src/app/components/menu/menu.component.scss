@@ -25,7 +25,8 @@
   }
   &:hover {
     cursor: pointer;
-    background-color: #032B69;
+    border: 2px solid #09143D;
+    box-shadow: 5px 10px #09143D;
     border-radius: 5px;
   }
 }

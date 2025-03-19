@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
-import { MatBadgeModule } from '@angular/material/badge';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [MatBadgeModule],
+  imports: [],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
+  languages: string[] = ["EN", "VN"];
+  language = this.languages[0];
 
+  onDropdownChange(value: string) {
+    this.language = value
+  }
 }
