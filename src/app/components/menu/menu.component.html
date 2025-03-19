@@ -1,3 +1,14 @@
-<div class="container">
-   <span>SAFE HOUSE</span>
-</div>
+@for (item of items; track $index) {
+  <div class="menu-item-container">
+    <div class="menu-item-left">
+      <div class="menu-item-name">{{item.name_en}}</div>
+      <div class="menu-item-des">{{item.description_en}}</div>
+    </div>
+    <div class="menu-item-right">
+      <div class="menu-item-price">{{item.price | customCurrency}}</div>
+      @if (item.quantity > 0) {
+        <span class="menu-item-unit">({{item.quantity + item.weight}})</span>
+      }
+    </div>
+  </div>
+}

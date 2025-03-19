@@ -8,5 +8,10 @@ import { Component } from '@angular/core';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
+  languages: string[] = ["EN", "VN"];
+  language = this.languages[0];
 
+  onDropdownChange(value: string) {
+    this.language = value
+  }
 }

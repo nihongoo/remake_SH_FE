@@ -1,21 +1,71 @@
 .container {
+  color: white;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   padding: 0;
+  width: 100%;
+  max-width: 100%;
+  background-image: url("/pattern.jpg");
+}
+
+.menu-body{
+  padding: 0px;
+  display: flex;
+  .menu-img {
+    width: 37.5%;
+  }
+  .menu-list {
+    width: 63.5%;
+    background: #132052;
+  }
+}
+
+.menu-group-container {
+  width: 100%;
+  color: white;
+}
+
+.group {
+  padding: 20px;
+}
+
+.header{
+  text-align: end;
+  margin-bottom: 10px;
+}
+
+.menu-item-header {
+  font-size: 13px;
+  line-height: 13px;
+  font-weight: 400;
+  margin-bottom: 0px;
+}
+
+.menu-item.price {
+  font-weight: 700;
+}
+
+.menu-item-group-name {
+  font-family: Abhaya Libre;
+  font-size: 35px;
+  line-height: 35px;
+  font-weight: 800;
 }
 
 img {
   width: 100%;
-  height: auto;
-  // max-width: 500px;
+  height: fit-content;
 }
 
 @media(min-width: 768px) {
+  .container{
+    max-width: 70%;
+  }
+
   img {
-    width: 100%;
-    height: auto;
-    max-width: 500px;
+    max-width: 100%;
+    max-height: auto;
   }
 }

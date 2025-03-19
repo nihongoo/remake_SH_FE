@@ -1,26 +1,46 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MenuComponent } from "../../components/menu/menu.component";
-import { RouterOutlet } from '@angular/router';
+import { MenuService } from '../../services/menu.service';
+import {MenuData, Group, Item, Background} from '../../../shared/interface';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [MenuComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent {
-  setMenu = [
-    { name: "MenuSafeHouse-0001.jpg" },
-    { name: "MenuSafeHouse-0002.jpg" },
-    { name: "MenuSafeHouse-0003.jpg" },
-    { name: "MenuSafeHouse-0004.jpg" },
-    { name: "MenuSafeHouse-0005.jpg" },
-    { name: "MenuSafeHouse-0006.jpg" },
-    { name: "MenuSafeHouse-0007.jpg" },
-    { name: "MenuSafeHouse-0008.jpg" },
-    { name: "MenuSafeHouse-0009.jpg" },
-    { name: "MenuSafeHouse-0010.jpg" },
-  ];
+export class HomeComponent implements OnInit {
+  constructor(
+    private readonly menuService: MenuService
+  ) {}
 
+  data: MenuData = {
+    group: [],
+    background: []
+  };
+
+  groups: Group[] = [];
+
+  backgrounds: Background[] = [];
+
+  items: Item[] = [];
+
+  ngOnInit(): void {
+    this.menuService.getDataObservable().subscribe(
+      (res) => {
+        this.data = res;
+        this.groups = this.data.group;
+        this.backgrounds = this.data.background;
+      },
+      (err) => {
+        console.error('Error fetching data', err);
+      }
+    );
+    this.menuService.getItemsObservable().subscribe(
+      (res) => {
+        this.items = res;
+      }
+    );
+  }
 }

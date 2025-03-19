@@ -1,2 +1,9 @@
 /* You can add global styles to this file, and also import other style files */
 // @import "~bootstrap-icons/font/bootstrap-icons.css";
+
+body {
+  --bs-body-font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
