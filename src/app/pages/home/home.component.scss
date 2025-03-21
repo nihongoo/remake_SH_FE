@@ -19,12 +19,13 @@
 .menu-body{
   padding: 0px;
   display: flex;
+  background: #132052;
   .menu-img {
     width: 37.5%;
   }
   .menu-list {
     width: 63.5%;
-    background: #132052;
+    // background: #132052;
   }
 }
 
@@ -62,7 +63,6 @@
 
 img {
   width: 100%;
-  height: fit-content;
 }
 
 @media(min-width: 768px) {
