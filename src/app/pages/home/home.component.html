@@ -23,11 +23,13 @@
                 </div>
                 <app-menu
                   [items]="sub.items"
+                  (selectItemEvent)="onSelectItem($event)"
                 ></app-menu>
               }
             } @else if (group.items.length > 0 && group.subgroup.length == 0) {
               <app-menu
                 [items]="group.items"
+                (selectItemEvent)="onSelectItem($event)"
               ></app-menu>
             }
           </div>
@@ -35,4 +37,12 @@
       </div>
     </div>
   </div>
+
+  <!-- <div class="menu-modal">
+    <app-modal
+      [item]="item"
+    ></app-modal>
+  </div> -->
 </div>
+
+

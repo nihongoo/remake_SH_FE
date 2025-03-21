@@ -8,6 +8,12 @@
   width: 100%;
   max-width: 100%;
   background-image: url("/pattern.jpg");
+  .menu-modal {
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+  }
 }
 
 .menu-body{

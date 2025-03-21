@@ -1,0 +1,38 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <span class="modal-item">{{item.name_en}}</span>
+  </div>
+  <hr class="divider">
+  <div class="modal-body">
+    @if (item.description_en || item.description_vi) {
+      <div class="row">
+        <span>{{item.description_en}}</span>
+      </div>
+    }
+    <div class="row">
+      <div class="col">
+        <span class="col-header">Total</span>
+
+        <div class="modal-item-price">
+          <span>{{item.price * quantity}}</span>
+        </div>
+      </div>
+
+      <div class="col">
+        <span class="col-header">Table No. 12</span>
+
+        <div class="modal-item-quantity">
+          <i class="bi bi-dash-circle" (click)="handleQuantityChange('minus')"></i>
+          <span>{{quantity}}</span>
+          <i class="bi bi-plus-circle" (click)="handleQuantityChange('plus')"></i>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button>Order</button>
+  </div>
+
+</div>

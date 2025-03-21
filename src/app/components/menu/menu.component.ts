@@ -1,6 +1,5 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { MenuService } from '../../services/menu.service';
-import { Group, Item, MenuData, } from '../../../shared/interface';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Group, Item } from '../../../shared/interface';
 import { CustomCurrencyPipe } from "../../../shared/pipes/customCurrency.pipe";
 
 @Component({
@@ -13,4 +12,10 @@ import { CustomCurrencyPipe } from "../../../shared/pipes/customCurrency.pipe";
 export class MenuComponent {
   @Input() groups: Group[] = [];
   @Input() items: Item[] =[];
+
+  @Output() selectItemEvent = new EventEmitter<Item>();
+
+  onSelectItem(item: Item) {
+    this.selectItemEvent.emit(item);
+  }
 }
