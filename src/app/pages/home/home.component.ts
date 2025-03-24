@@ -52,7 +52,6 @@ export class HomeComponent implements OnInit {
     this.bottomSheet.open(ModalComponent, {data: this.item});
   }
 
-
   ngOnInit(): void {
     this.menuService.getDataObservable().subscribe(
       (res) => {

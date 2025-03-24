@@ -1,5 +1,4 @@
 .modal-content {
-  // position: fixed;
   bottom: 0;
   padding: 20px;
   width: 100%;
@@ -10,8 +9,6 @@
   color: black;
   border-top-left-radius: 25px;
   border-top-right-radius: 25px;
-  // animation-name: slideIn;
-  // animation-duration: 0.4;
   .modal-item {
     font-family: Abhaya Libre;
     font-size: 25px;
@@ -50,6 +47,11 @@
     align-self: center;
     margin-top: 10px;
   }
+}
+
+::ng-deep .mat-bottom-sheet-container {
+  background: none;
+  padding: 0px;
 }
 
 button {
