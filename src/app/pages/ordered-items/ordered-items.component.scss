@@ -1,0 +1,11 @@
+.ordered-items-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  .ordered-items-footer {
+    .divider {
+      border-bottom: 2px solid black;
+    }
+  }
+}

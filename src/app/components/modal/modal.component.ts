@@ -1,4 +1,4 @@
-import { Component, Inject, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Inject, OnChanges, SimpleChanges } from '@angular/core';
 import { Item } from '../../../shared/interface';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 

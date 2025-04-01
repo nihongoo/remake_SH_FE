@@ -11,7 +11,6 @@ import { MatBottomSheet } from '@angular/material/bottom-sheet';
   standalone: true,
   imports: [
     MenuComponent,
-    ModalComponent,
     MatButtonModule
   ],
   templateUrl: './home.component.html',

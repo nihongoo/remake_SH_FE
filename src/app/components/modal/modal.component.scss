@@ -17,11 +17,27 @@
   }
   .divider {
     border-bottom: 2px solid black;
-    margin: 10px;
   }
   .modal-body {
     .row {
       padding: 10px;
+      .bi .bi-pencil-square {
+        position: relative;
+        left: 30px;
+        z-index: 1;
+      }
+      .form-outline {
+        padding: 0;
+        i {
+          position: absolute;
+          top: 54.5%;
+          left: 5%;
+        }
+        .form-control {
+          border-radius: 10px;
+          margin: 10px 0px 10px 0px;
+        }
+      }
     }
     .col {
       display: flex;
@@ -57,7 +73,7 @@
 button {
   background: #132052;
   color: white;
-  border-radius: 25px;
+  border-radius: 10px;
 }
 
 
