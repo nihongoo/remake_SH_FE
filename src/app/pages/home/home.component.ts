@@ -3,7 +3,7 @@ import { MenuComponent } from "../../components/menu/menu.component";
 import { MenuService } from '../../../shared/services/menu.service';
 import {MenuData, Group, Item, Background} from '../../../shared/interface';
 import { ModalComponent } from "../../components/modal/modal.component";
-import {MatButtonModule} from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 
 @Component({
@@ -20,7 +20,7 @@ export class HomeComponent implements OnInit {
   constructor(
     private readonly menuService: MenuService,
     private readonly bottomSheet: MatBottomSheet
-  ) {}
+  ) { }
 
   data: MenuData = {
     group: [],
@@ -48,7 +48,7 @@ export class HomeComponent implements OnInit {
 
   onSelectItem(item: Item) {
     this.item = item;
-    this.bottomSheet.open(ModalComponent, {data: this.item});
+    this.bottomSheet.open(ModalComponent, { data: this.item });
   }
 
   ngOnInit(): void {

@@ -1,0 +1,14 @@
+.container{
+    padding-top: 6vh;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    .row{
+        display: flex;
+        gap: 5px;
+        .table-card{
+            margin: 10px;
+        }
+    }
+}

@@ -1,0 +1,23 @@
+<div class="container">
+  <!-- <div class="row w-100 justify-content-center">
+        <app-staff-table-card class="table-card col-4"/>
+    </div>
+    <div>
+        <app-staff-table-card class="table-card"/>
+        <app-staff-table-card class="table-card"/>
+    </div>
+    
+    <div><app-staff-table-card class="table-card"/></div>
+    <div><app-staff-table-card class="table-card"/></div> -->
+    
+  <div class="row w-100 justify-content-center">
+    @for (table of tableData; track table._id)
+    { @if (table.category === "VIP") {
+        <app-staff-table-card class="table-card col-4" name={{table.name}}/> 
+        } 
+    }
+  </div>
+
+
+
+</div>

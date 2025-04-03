@@ -1,0 +1,32 @@
+.login {
+    margin-top: 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    .form {
+        border-top: solid 1px;
+        border-left: solid 1px;
+        border-radius: 15px;
+        padding: 10px;
+        box-shadow: 5px 5px 5px #0D163A;
+        
+
+        .form-input{
+            justify-content: center;
+            input{
+                width: 100%;
+                border-radius: 5px;
+            }
+        }
+
+        .label {
+            width: 100%;
+        }
+
+        .btn-login {
+            margin-top: 1rem;
+            width: 50%;
+        }
+    }
+}
