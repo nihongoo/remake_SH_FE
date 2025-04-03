@@ -30,12 +30,15 @@
         padding: 0;
         i {
           position: absolute;
-          top: 54.5%;
-          left: 5%;
+          min-width: 40px;
+          bottom: 53px;
+          left: 10px;
         }
-        .form-control {
+        .input-field {
+          width: 100%;
           border-radius: 10px;
           margin: 10px 0px 10px 0px;
+          padding-left: 35px;
         }
       }
     }
@@ -71,6 +74,7 @@
 }
 
 button {
+  width: 100%;
   background: #132052;
   color: white;
   border-radius: 10px;

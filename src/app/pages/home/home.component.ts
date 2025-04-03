@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MenuComponent } from "../../components/menu/menu.component";
-import { MenuService } from '../../services/menu.service';
+import { MenuService } from '../../../shared/services/menu.service';
 import {MenuData, Group, Item, Background} from '../../../shared/interface';
 import { ModalComponent } from "../../components/modal/modal.component";
 import {MatButtonModule} from '@angular/material/button';

@@ -9,5 +9,7 @@ import { CardComponent } from "../../components/card/card.component";
   styleUrl: './ordered-items.component.scss'
 })
 export class OrderedItemsComponent {
-
+  handleClick():void {
+    console.log("click:" )
+  }
 }
