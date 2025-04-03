@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import {Item, MenuData} from '../../shared/interface';
+import { Item, MenuData } from '../interface';
 
 @Injectable({
   providedIn: 'root'

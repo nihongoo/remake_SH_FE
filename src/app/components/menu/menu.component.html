@@ -1,5 +1,5 @@
 @for (item of items; track $index) {
-  <div class="menu-item-container">
+  <div class="menu-item-container" (click)="onSelectItem(item)">
     <div class="menu-item-left">
       <div class="menu-item-name">{{item.name_en}}</div>
       <div class="menu-item-des">{{item.description_en}}</div>
