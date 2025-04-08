@@ -25,3 +25,31 @@ export interface Item extends MenuItem {
   quantity: any;
   weight: string;
 }
+
+export interface ListCategoryTables {
+  data: CategoryTable[]
+}
+export interface CategoryTable{
+  _id: string;
+  name: string;
+  level: number;
+  tables: Tables[];
+}
+export interface Tables{
+  _id: string;
+  name: string;
+  status: string;
+  categoryId: string;
+}
+export interface LoginForm{
+  email: string;
+  password: string
+}
+
+export interface ResponseLogin{
+  token: string;
+  type: string;
+  id: string;
+  name: string;
+  role: string;
+}

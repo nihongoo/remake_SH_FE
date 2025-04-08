@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { StaffTableCardComponent } from '../../../components/staff-component/staff-table-card/staff-table-card.component';
+import { MenuService } from '../../../../shared/services/menu.service';
+import { CategoryTable, ListCategoryTables, Tables } from '../../../../shared/interface';
 
 @Component({
   selector: 'app-staff-table',
@@ -8,122 +10,52 @@ import { StaffTableCardComponent } from '../../../components/staff-component/sta
   templateUrl: './staff-table.component.html',
   styleUrl: './staff-table.component.scss'
 })
-export class StaffTableComponent {
-  tableData = [{
-    _id:"67ee0564fcb93d7020697950",
-    name: "VIP",
-    category: "VIP",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d7020697951"
-    ,
-    name: "S1",
-    category: "SOFA",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d7020697952"
-    ,
-    name: "S2",
-    category: "SOFA",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d7020697953"
-    ,
-    name: "B1",
-    category: "BAR",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d7020697954"
-    ,
-    name: "B2",
-    category: "BAR",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d7020697955"
-    ,
-    name: "B3",
-    category: "BAR",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d7020697956"
-    ,
-    name: "B4",
-    category: "BAR",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d7020697957"
-    ,
-    name: "B5",
-    category: "BAR",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d7020697958"
-    ,
-    name: "1",
-    category: "NORMAL",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d7020697959"
-    ,
-    name: "2",
-    category: "NORMAL",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d702069795a"
-    ,
-    name: "3",
-    category: "NORMAL",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d702069795b"
-    ,
-    name: "4",
-    category: "NORMAL",
-    status: "UNSET"
-  },
-  {
-    _id: 
-       "67ee0564fcb93d702069795c"
-    ,
-    name: "5",
-    category: "NORMAL",
-    status: "UNSET"
-  },
-  {
-    _id: "67ee093993cb213c13e80567",
-    name: "VIP",
-    category: "VIP",
-    status: "pending",
-    _class: "com.safehouse_BE.safehouse_be.model.Table"
-  },
-  {
-    _id: "67ee0b881b43c23972686586",
-    name: "test1",
-    category: "VIP1",
-    status: "pending",  
-    _class: "com.safehouse_BE.safehouse_be.model.Table"
-    }]
-  
+export class StaffTableComponent implements OnInit {
+  filterButton = '';
+  constructor(private readonly menuService: MenuService) {
+
+  }
+  tableData:any = [];
+  datas: CategoryTable[] = [];
+  data: CategoryTable = {
+    _id: '',
+    name: '',
+    level: 0,
+    tables: []
+  }
+  tables: Tables[] = [];
+  table: Tables = {
+    _id: '',
+    name: '',
+    status: '',
+    categoryId: '',
+  };
+  ngOnInit(): void {
+    this.menuService.getDataTableCateObservable().subscribe(
+      (res) => {
+        this.tableData = res;
+        console.log(this.tableData);
+        
+      },
+      (err) => {
+        console.error('Error fetching data', err);
+      }
+    );
+  }
+
+  isModelOpen = false;
+  handleOnClick(id: string) {
+    this.isModelOpen = true;
+    console.log(id);
+  }
+
+  handleExitModel() {
+    this.isModelOpen = false;
+  }
+  handleFilterClick(filterName: string) {
+    console.log(filterName);
+    
+  }
+
+
 }

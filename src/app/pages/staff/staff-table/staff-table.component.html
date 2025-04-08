@@ -1,23 +1,46 @@
 <div class="container">
-  <!-- <div class="row w-100 justify-content-center">
-        <app-staff-table-card class="table-card col-4"/>
-    </div>
-    <div>
-        <app-staff-table-card class="table-card"/>
-        <app-staff-table-card class="table-card"/>
-    </div>
-    
-    <div><app-staff-table-card class="table-card"/></div>
-    <div><app-staff-table-card class="table-card"/></div> -->
-    
+
   <div class="row w-100 justify-content-center">
-    @for (table of tableData; track table._id)
-    { @if (table.category === "VIP") {
-        <app-staff-table-card class="table-card col-4" name={{table.name}}/> 
-        } 
+    @for (table of tableData; track table._id) {
+    <div><b>{{table.name}}</b></div>
+    @for (tab of table.Tables;track tab._id) {
+    <button class="btn-table" (click)="handleOnClick(tab._id)">
+        <app-staff-table-card class="table-card col-4 mt-3"  name="{{ tab.name }}" />
+    </button>
     }
+    <hr>
+    }
+    <div class="barrier" [hidden]="!isModelOpen">
+    </div>
+
+    <div class="model" [hidden]="!isModelOpen">
+      <div class="exit-btn" (click)="handleExitModel()"></div>
+      <div class="list-foods">
+        <legend class="text-center pt-2">Danh sách món</legend>
+        <ul>
+          <li>Gorgonzola Piccante 1/8 Pasteurized <span>x1</span> &nbsp;<button><img src="/iconStaff/Vector.png" alt=""></button></li>
+          <hr>
+          <li>Gorgonzola Piccante 1/8 Pasteurized <span>x1</span> &nbsp;<button><img src="/iconStaff/Vector.png" alt=""></button></li>
+          <hr>
+          <li>Gorgonzola Piccante 1/8 Pasteurized <span>x1</span> &nbsp;<button><img src="/iconStaff/Vector.png" alt=""></button></li>
+          <hr>
+          <li>Gorgonzola Piccante 1/8 Pasteurized <span>x1</span> &nbsp;<button><img src="/iconStaff/Vector.png" alt=""></button></li>
+          <hr>
+          <li>Gorgonzola Piccante 1/8 Pasteurized <span>x1</span> &nbsp;<button><img src="/iconStaff/Vector.png" alt=""></button></li>
+          <hr>
+          <li>Gorgonzola Piccante 1/8 Pasteurized <span>x1</span> &nbsp;<button><img src="/iconStaff/Vector.png" alt=""></button></li>
+          <hr>
+          <li>Gorgonzola Piccante 1/8 Pasteurized <span>x1</span> &nbsp;<button><img src="/iconStaff/Vector.png" alt=""></button></li>
+          <hr>
+        </ul>
+      </div>
+      <div class="btn-submit">Xác nhận</div>
+      <div class="filter-bar row gap-0">
+        <button class="col-4 filter-btn btn-1" (click)="handleFilterClick('pending')">Pending</button>
+        <button class="col-4 filter-btn btn-2" (click)="handleFilterClick('processing')">Processing</button>
+        <button class="col-4 filter-btn btn-3" (click)="handleFilterClick('done')">Done</button>
+      </div>
+    </div>
+    
   </div>
-
-
-
 </div>

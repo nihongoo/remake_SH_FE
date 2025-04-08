@@ -1,22 +1,33 @@
-import { Component } from '@angular/core';
-import { FormControl, ReactiveFormsModule , FormGroup} from '@angular/forms';
+
+import { Component} from '@angular/core';
+import {FormsModule} from '@angular/forms';
+import { UserService } from '../../../shared/services/user/user.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [FormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
-  accountForm = new FormGroup({
-    name: new FormControl(''),
-    password: new FormControl('')
+  accountForm = {
+    "email": "",
+    "password": ""
+  };
 
-  });
+  constructor(private readonly userService: UserService){}
   
   handleSubmit() {
-    console.log(this.accountForm.value.name + "|" + this.accountForm.value.password);
-    
+    this.userService.login(this.accountForm).subscribe(
+      (res) => {
+        console.log(res);
+        
+      },
+      (err) => {
+        console.log("denied");
+        
+      }
+    )
   }
 }
