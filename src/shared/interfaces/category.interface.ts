@@ -2,5 +2,9 @@ export interface Category {
   id: string;
   name_en: string;
   name_vn: string;
-  parentCategory: Category[];
+  parent?: Category;
+}
+
+export interface CategoryList {
+  categories: Category[]
 }

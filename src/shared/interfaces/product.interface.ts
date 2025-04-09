@@ -5,20 +5,22 @@ export interface Product {
   id: string;
   name_en: string;
   name_vn: string;
-  description_en: string;
-  description_vn: string;
-  category: Product_Category;
+  description_en?: string;
+  description_vn?: string;
   price: number;
-  unit: number;
-  weight: string;
-  image: string;
+  unit?: number;
+  weight?: string;
+  image?: string;
   status: boolean;
-  discountDetails: Discount_Detail[];
+  category: Category;
 }
 
 export interface Product_Category {
   id: string;
-  product: Product[];
-  category: Category[];
+  product: Product;
+  category: Category;
 }
 
+export interface ProductList {
+  products: Product[]
+}
