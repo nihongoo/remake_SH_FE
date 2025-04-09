@@ -137,16 +137,6 @@
           "weight": "g"
         },
         {
-          "name_en": "Apérilloste Mini Ball Chorizo",
-          "name_vi": "Apérilloste Mini Ball Chorizo",
-          "description_en": "",
-          "description_vi": "",
-          "price": 140000,
-          "unit": "vnd",
-          "quantity": 50,
-          "weight": "g"
-        },
-        {
           "name_en": "Mini'stick Plain",
           "name_vi": "Mini'stick Plain",
           "description_en": "",
@@ -314,31 +304,31 @@
           "name_en": "Hai Phong Canape",
           "name_vi": "Hải Phòng Canape",
           "description_en": "High temperature pan-fried American beef, combined with smoky Hai Phong Pate",
-          "description_vi": "Thịt Bò Mỹ áp chảo nhiệt độ cao, kết hợp với Pate Hải Phòng ủ mùi khói",
-          "price": 190000,
+          "description_vi": " ",
+          "price": 155000,
           "unit": "vnd",
-          "quantity": 125,
-          "weight": "g"
+          "quantity": 5,
+          "weight": "miếng"
         },
         {
           "name_en": "Tay Bac Canape",
           "name_vi": "Tây Bắc Canape",
           "description_en": "Northwest chicken eggs soaked in black soy sauce with 10 cardamom flavors, served with Dong Van lotus seeds",
           "description_vi": "Trứng gà Tây Bắc ngâm tương đen cùng 10 vị thảo quả, ăn kèm hạt sen Đồng Văn",
-          "price": 190000,
+          "price": 155000,
           "unit": "vnd",
-          "quantity": 125,
-          "weight": "g"
+          "quantity": 6,
+          "weight": "miếng"
         },
         {
           "name_en": "Ocean Canape",
           "name_vi": "Đại dương Canape",
           "description_en": "Tuna mex with Chef's sauce, onion and dill",
           "description_vi": "Cá ngừ mex cùng sauce Bếp trưởng, kết hợp hành tây và lá thì là",
-          "price": 190000,
+          "price": 155000,
           "unit": "vnd",
-          "quantity": 125,
-          "weight": "g"
+          "quantity": 6,
+          "weight": "miếng"
         }
       ]
     },
@@ -425,7 +415,7 @@
           "weight": ""
         },
         {
-          "name_en": "Fried Fish",
+          "name_en": "Fried white-spotted conger fish",
           "name_vi": "Cá sụn sìn chiên",
           "description_en": "",
           "description_vi": "",
@@ -465,7 +455,7 @@
           "weight": ""
         },
         {
-          "name_en": " Chả bì tuổi thơ",
+          "name_en": "Chả bì tuổi thơ",
           "name_vi": "Chả bì tuổi thơ",
           "description_en": "",
           "description_vi": "",
@@ -505,11 +495,11 @@
           "weight": ""
         },
         {
-          "name_en": "Fries",
+          "name_en": "French fries",
           "name_vi": "Khoai tây chiên",
           "description_en": "",
           "description_vi": "",
-          "price": 95000,
+          "price": 100000,
           "unit": "vnd",
           "quantity": 0,
           "weight": ""
@@ -881,16 +871,6 @@
               "weight": ""
             },
             {
-              "name_en": "Jager Bom",
-              "name_vi": "Jager Bom",
-              "description_en": "",
-              "description_vi": "",
-              "price": 180000,
-              "unit": "vnd",
-              "quantity": 0,
-              "weight": ""
-            },
-            {
               "name_en": "Signature",
               "name_vi": "Signature",
               "description_en": "",
@@ -1007,16 +987,6 @@
               "description_en": "",
               "description_vi": "",
               "price": 350000,
-              "unit": "vnd",
-              "quantity": 0,
-              "weight": ""
-            },
-            {
-              "name_en": "Kim Quất",
-              "name_vi": "Kim Quất",
-              "description_en": "",
-              "description_vi": "",
-              "price": 330000,
               "unit": "vnd",
               "quantity": 0,
               "weight": ""

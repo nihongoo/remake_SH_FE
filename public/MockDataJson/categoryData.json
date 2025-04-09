@@ -1,0 +1,134 @@
+{
+  "categories": [
+    {
+      "id": "67ee0b25fcb93d7020697972",
+      "name_en": "Cheese",
+      "name_vn": "Phô Mai"
+    },
+    {
+      "id": "67ee0b25fcb93d7020697973",
+      "name_en": "France",
+      "name_vn": "Pháp",
+      "parent": {
+        "id": "67ee0b25fcb93d7020697972",
+        "name_en": "Cheese",
+        "name_vn": "Phô Mai"
+      }
+    },
+    {
+      "id": "67ee0b25fcb93d7020697974",
+      "name_en": "Italy",
+      "name_vn": "Ý",
+      "parent": {
+        "id": "67ee0b25fcb93d7020697972",
+        "name_en": "Cheese",
+        "name_vn": "Phô Mai"
+      }
+    },
+    {
+      "id": "67ee0b25fcb93d7020697975",
+      "name_en": "Coldcut",
+      "name_vn": "Thịt Nguội"
+    },
+    {
+      "id": "67ee0b25fcb93d7020697976",
+      "name_en": "Set Coldcut",
+      "name_vn": "Set Thịt Nguội"
+    },
+    {
+      "id": "67ee0b25fcb93d7020697977",
+      "name_en": "Canape",
+      "name_vn": "Canape"
+    },
+    {
+      "id": "67ee0b25fcb93d7020697978",
+      "name_en": "Beef Steak & Pasta",
+      "name_vn": "Bít-tết & Pasta"
+    },
+    {
+      "id": "67ee0b25fcb93d7020697979",
+      "name_en": "Side Dishes",
+      "name_vn": "Món Phụ"
+    },
+    {
+      "id": "67ee0b25fcb93d702069797a",
+      "name_en": "Drink",
+      "name_vn": "Đồ Uống"
+    },
+    {
+      "id": "67ee0b25fcb93d702069797b",
+      "name_en": "Beer",
+      "name_vn": "Bia",
+      "parent": {
+        "id": "67ee0b25fcb93d702069797a",
+        "name_en": "Drink",
+        "name_vn": "Đồ Uống"
+      }
+    },
+    {
+      "id": "67ee0b25fcb93d702069797c",
+      "name_en": "Other",
+      "name_vn": "Khác",
+      "parent": {
+        "id": "67ee0b25fcb93d702069797a",
+        "name_en": "Drink",
+        "name_vn": "Đồ Uống"
+      }
+    },
+    {
+      "id": "67ee0b25fcb93d702069797d",
+      "name_en": "Cocktail",
+      "name_vn": "Cocktail"
+    },
+    {
+      "id": "67ee0b25fcb93d702069797e",
+      "name_en": "Classic",
+      "name_vn": "Cổ Điển",
+      "parent": {
+        "id": "67ee0b25fcb93d702069797d",
+        "name_en": "Cocktail",
+        "name_vn": "Cocktail"
+      }
+    },
+    {
+      "id": "67ee0b25fcb93d702069797f",
+      "name_en": "Mocktail",
+      "name_vn": "Mocktail"
+    },
+    {
+      "id": "67ee0b25fcb93d7020697980",
+      "name_en": "Mixed",
+      "name_vn": "Pha",
+      "parent": {
+        "id": "67ee0b25fcb93d702069797f",
+        "name_en": "Mocktail",
+        "name_vn": "Mocktail"
+      }
+    },
+    {
+      "id": "67ee0b25fcb93d7020697981",
+      "name_en": "Special",
+      "name_vn": "Đặc Biệt",
+      "parent": {
+        "id": "67ee0b25fcb93d702069797f",
+        "name_en": "Mocktail",
+        "name_vn": "Mocktail"
+      }
+    },
+    {
+      "id": "67ee0b25fcb93d7020697982",
+      "name_en": "Alcohol",
+      "name_vn": "Rượu"
+    },
+    {
+      "id": "67ee0b25fcb93d7020697983",
+      "name_en": "\"Mam\"",
+      "name_vn": "\"Mầm\"",
+      "parent": {
+        "id": "67ee0b25fcb93d7020697982",
+        "name_en": "Alcohol",
+        "name_vn": "Rượu"
+      }
+    }
+  ]
+}
