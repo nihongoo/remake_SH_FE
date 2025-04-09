@@ -1,0 +1,25 @@
+ul{
+    padding: 0 13px;
+    list-style: none;
+    li{
+        padding-top: 15px;
+        border-bottom: black 1px solid;
+        .food-info{
+            padding: 0;
+        }
+    }
+    .midle{
+        text-align: center;
+    }
+    .right{
+        text-align: end;
+    }
+}
+.money{
+    text-align: end;
+}
+.over-flow{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

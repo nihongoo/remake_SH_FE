@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { StaffCardFunctionComponent } from '../../components/staff-component/staff-card-function/staff-card-function.component';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-staff',

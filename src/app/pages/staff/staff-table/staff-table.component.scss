@@ -25,7 +25,7 @@
         height: 50vh;
         background-color: rgb(255, 255, 255);
         border-radius: 25px 25px;
-        overflow-y:scroll;
+        overflow-y: scroll;
 
 
         .exit-btn {
@@ -44,15 +44,54 @@
             bottom: 0px;
 
             .btn-1 {
-                background-color: #D9D9D9;
+                background-color: #d9d9d9;
+                padding: 0;
+
+                .pending {
+                    padding: 7%;
+                    height: 100%;
+                    background-color: #00000083;
+                }
+
+                .pending-h {
+                    padding: 7%;
+                    height: 100%;
+                    background-color: #00000000;
+                }
             }
 
             .btn-2 {
                 background-color: #F2DD6F;
+                padding: 0;
+
+                .processing {
+                    padding: 7%;
+                    height: 100%;
+                    background-color: #00000083;
+                }
+
+                .processing-h {
+                    padding: 7%;
+                    height: 100%;
+                    background-color: #00000000;
+                }
             }
 
             .btn-3 {
                 background-color: #9CEB82;
+                padding: 0;
+
+                .done {
+                    padding: 7%;
+                    height: 100%;
+                    background-color: #00000083;
+                }
+
+                .done-h {
+                    padding: 7%;
+                    height: 100%;
+                    background-color: #00000000;
+                }
             }
 
             .filter-btn {
@@ -62,40 +101,21 @@
             }
         }
 
-        .list-foods{
+        .list-foods {
             margin-top: 20px;
             margin-bottom: 150px;
         }
-        ul {
+        ul{
             padding: 0;
-            
-
-            li {
-                list-style: none;
-                display: flex;
-                justify-content: space-between;
-
-                button {
-                    border: none;
-                    background-color: inherit;
-                    align-items: center;
-                    padding: 0;
-
-                    img {
-                        width: 10px;
-                        height: 15px;
-                        margin-bottom: 40%;
-                    }
-                }
-            }
         }
+        
 
         .btn-submit {
             position: fixed;
             right: 7.5%;
             bottom: 50px;
             padding-top: 1vh;
-            border-radius: 8px; 
+            border-radius: 8px;
             background-color: #9CEB82;
             color: #FFFFFF;
             text-align: center;

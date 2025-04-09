@@ -20,7 +20,7 @@ export interface Order {
 export interface Order_Detail {
   id: string;
   order: Order;
-  products: Product[];
+  products: Product;
   quantity: number;
   discount: number;
   totalPrice: number;

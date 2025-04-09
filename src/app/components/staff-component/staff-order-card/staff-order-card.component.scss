@@ -1,0 +1,28 @@
+.order {
+    background-color: #F2DD6F;
+    padding: 10px;
+    border-radius: 25px;
+    .info {
+        text-align: center;
+        padding: 0;
+
+        .info-body {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    .box{
+        
+        padding: 0 10px;
+    }
+
+    .left {
+        border-right: black 1px solid;
+    }
+
+    .right {
+        border-left: black 1px solid;
+    }
+}

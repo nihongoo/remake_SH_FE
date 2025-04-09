@@ -41,9 +41,12 @@ export interface Tables{
   status: string;
   categoryId: string;
 }
-export interface LoginForm{
-  email: string;
-  password: string
+export interface RegisterForm {
+  name: string,
+  email: string,
+  password: string,
+  phoneNumber: string,
+  role: string
 }
 
 export interface ResponseLogin{
@@ -53,3 +56,11 @@ export interface ResponseLogin{
   name: string;
   role: string;
 }
+
+export interface ResponseRegister {
+  statusCode: number;
+  message: string;
+  meta: any;
+  data: RegisterForm[];
+}
+

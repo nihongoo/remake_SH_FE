@@ -1,1 +1,37 @@
-<p>register works!</p>
+<div class="login">
+  <form
+    action=""
+    class="form"
+    (ngSubmit)="handleSubmit()"
+  >
+  <legend>Register</legend>
+  <div class="form-input" >
+    <label for="name" class="label">Name</label>
+    <input type="text" [(ngModel)] = "accountForm.name"  name="name" id="name" name="name" placeholder="Name" />
+  </div>
+  <div class="form-input">
+    <label for="email" class="label">Email</label>
+    <input type="email" [(ngModel)] = "accountForm.email" name="email" id="email" name="email" placeholder="Email" />
+  </div>
+  <div class="form-input">
+    <label for="password" class="label" >Password</label>
+    <input type="password" [(ngModel)] = "accountForm.password"  name="password" id="password" name="password" placeholder="Password"/>
+  </div>
+  <div class="form-input">
+    <label for="phone" class="label" >Phone Number</label>
+    <input type="tel" [(ngModel)] = "accountForm.phoneNumber"  name="phone" id="phone" name="phone" placeholder="Phone Number"/>
+  </div>
+
+  <div class="form-input">
+    <label for="role" class="label" >Role</label>
+    <select name="role" [(ngModel)] = "accountForm.role" id="role">
+        <option value="STAFF">Staff</option>
+        <option value="KITCHEN">Kitchen</option>
+    </select>
+  </div>
+  <div class="form-input">
+    <input type="submit" value="Register" class="btn-login" />
+  </div>
+    <a href="/login">Login</a>
+  </form>
+</div>

@@ -9,11 +9,12 @@
     font-weight: bold;
     padding-top: 2vh;
     border-radius: 25px;
-    .icon-report{
-        width: 25px;
-        height: 25px;
+
+    .badge {
         position: absolute;
-        top: -5px;
-        right: -5px;
+        top: 10px;
+        right: -15px;
+        height: 24px;
+        padding-top: 7%;
     }
 }

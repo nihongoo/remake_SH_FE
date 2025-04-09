@@ -4,6 +4,9 @@ import { OrderedItemsComponent } from './pages/ordered-items/ordered-items.compo
 import { LoginComponent } from './pages/login/login.component';
 import { StaffComponent } from './pages/staff/staff.component';
 import { StaffTableComponent } from './pages/staff/staff-table/staff-table.component';
+import { RegisterComponent } from './pages/register/register.component';
+import { StaffOrderComponent } from './pages/staff/staff-order/staff-order.component';
+import { BillComponent } from './pages/staff/staff-order/bill/bill.component';
 
 export const routes: Routes = [
     {
@@ -25,5 +28,17 @@ export const routes: Routes = [
     {
         path: 'staff/table',
         component: StaffTableComponent
+    },
+    {
+        path: 'register',
+        component: RegisterComponent
+    },
+    {
+        path: 'staff/order',
+        component: StaffOrderComponent
+    },
+    {
+        path: 'staff/order/bill/:id',
+        component: BillComponent
     }
 ];
