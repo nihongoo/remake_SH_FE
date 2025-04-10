@@ -10,14 +10,10 @@ import { Router } from '@angular/router';
   styleUrl: './staff-order.component.scss'
 })
 export class StaffOrderComponent implements OnInit{
-  constructor(private router: Router){}
+  constructor(){}
 
   ngOnInit(): void {
-    if (localStorage.getItem('role') === "KITCHEN") {
-      this.router.navigate(['kitchen'])
-    } else if (localStorage.getItem('role') !== "STAFF") {
-      this.router.navigate([''])
-    }
+    
   }
   listOrder = [
     {

@@ -81,7 +81,7 @@ export class StaffTableComponent implements OnInit {
   ]
   food: any = this.pendingFood;
   filterButton = 'pending-h';
-  constructor(private readonly menuService: MenuService, private router: Router) {
+  constructor(private readonly menuService: MenuService) {
 
   }
   tableData:any = [];
@@ -100,11 +100,6 @@ export class StaffTableComponent implements OnInit {
     categoryId: '',
   };
   ngOnInit(): void {
-    if (localStorage.getItem('role') === "KITCHEN") {
-      this.router.navigate(['kitchen'])
-    } else if (localStorage.getItem('role') !== "STAFF") {
-      this.router.navigate([''])
-    }
     this.menuService.getDataTableCateObservable().subscribe(
       (res) => {
         this.tableData = res;

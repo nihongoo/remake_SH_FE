@@ -32,16 +32,11 @@ export class BillComponent implements OnInit {
   }
   id: any;
 
-  constructor(private route: ActivatedRoute, private router: Router) {
+  constructor(private route: ActivatedRoute) {
 
   }
   
   ngOnInit(): void {
-    if (localStorage.getItem('role') === "KITCHEN") {
-      this.router.navigate(['kitchen'])
-    } else if (localStorage.getItem('role') !== "STAFF") {
-      this.router.navigate([''])
-    }
     if (this.route.snapshot.paramMap.get('id') === null) {
       console.log("no params");
     } else {
