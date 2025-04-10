@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { StaffOrderCardComponent } from "../../../components/staff-component/staff-order-card/staff-order-card.component";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-staff-order',
@@ -8,9 +9,16 @@ import { StaffOrderCardComponent } from "../../../components/staff-component/sta
   templateUrl: './staff-order.component.html',
   styleUrl: './staff-order.component.scss'
 })
-export class StaffOrderComponent {
+export class StaffOrderComponent implements OnInit{
+  constructor(private router: Router){}
 
-
+  ngOnInit(): void {
+    if (localStorage.getItem('role') === "KITCHEN") {
+      this.router.navigate(['kitchen'])
+    } else if (localStorage.getItem('role') !== "STAFF") {
+      this.router.navigate([''])
+    }
+  }
   listOrder = [
     {
       id: 1,

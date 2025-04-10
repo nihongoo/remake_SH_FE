@@ -1,58 +1,40 @@
 <div class="container-fluid">
   <div class="body-bill">
     <div class="row">
-        <div class="col-2">ID:</div>
-        <div class="col-10 over-flow">0000000000000000</div>
+      <div class="col-2">ID:</div>
+      <div class="col-10 over-flow">{{ order.id }}</div>
     </div>
     <div class="row">
-        <div class="col-2">Bàn:</div>
-        <div class="col-10">Vip</div>
+      <div class="col-2">Bàn:</div>
+      <div class="col-10">{{ order.table }}</div>
     </div>
     <div class="row">
-        <div class="col-5">Thời gian tạo đơn:</div>
-        <div class="col-7">20-03-2025 19:00:00</div>
+      <div class="col-6">Thời gian tạo đơn:</div>
+      <div class="col-6">{{ order.createAt | date:'dd-MM-yyy hh:mm:ss'}}</div>
     </div>
     <div>
-        <div>Danh sách món:</div>
-        <ul>
-            <li class="row food">
-                <p class="col-7 food-info left over-flow">- Cánh gà chiên</p>
-                <p class="col-1 food-info midle">x1</p>
-                <p class="col-4 food-info right">190k vnd</p>
-            </li>
-            <li class="row food">
-                <p class="col-7 food-info left over-flow">- Cánh gà chiên</p>
-                <p class="col-1 food-info midle">x1</p>
-                <p class="col-4 food-info right">190k vnd</p>
-            </li>
-            <li class="row food">
-                <p class="col-7 food-info left over-flow">- Cánh gà chiên</p>
-                <p class="col-1 food-info midle">x1</p>
-                <p class="col-4 food-info right">190k vnd</p>
-            </li>
-            <li class="row food">
-                <p class="col-7 food-info left over-flow">- Cánh gà chiên</p>
-                <p class="col-1 food-info midle">x1</p>
-                <p class="col-4 food-info right">190k vnd</p>
-            </li>
-            <li class="row food">
-                <p class="col-7 food-info left over-flow">- Cánh gà chiên</p>
-                <p class="col-1 food-info midle">x1</p>
-                <p class="col-4 food-info right">190k vnd</p>
-            </li>
-        </ul>
+      <div>Danh sách món:</div>
+      <ul>
+        @for(each of order.orderDetails;track each.key){
+        <li class="row food">
+          <p class="col-7 food-info left over-flow">- {{each.product}}</p>
+          <p class="col-1 food-info midle">x{{each.total}}</p>
+          <p class="col-4 food-info right">{{each.price*each.total}} vnd</p>
+        </li>
+        }
+      </ul>
     </div>
     <div class="row">
-        <div class="col-7">Tổng tiền:</div>
-        <div class="col-5 money">190k vnd</div>
+      <div class="col-7">Tổng tiền:</div>
+      <div class="col-5 money">{{order.totalPrice}} vnd</div>
     </div>
     <div class="row">
-        <samp class="col-7"><cite>Chiết khấu:</cite></samp>
-        <samp class="col-5 money"><cite>-30k vnd</cite></samp>
+      <samp class="col-7"><cite>Chiết khấu:</cite></samp>
+      <samp class="col-5 money"><cite>{{-(order.discountPrice/100)*order.totalPrice}} vnd</cite></samp>
     </div>
     <div class="row">
-        <strong class="col-7">Tổng tiền khách phải trả:</strong>
-        <strong class="col-5 money">160k vnd</strong>
+      <strong class="col-7">Tổng tiền khách phải trả:</strong>
+      <strong class="col-5 money">{{order.finalPrice}} vnd</strong>
     </div>
   </div>
 </div>

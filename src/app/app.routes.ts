@@ -7,6 +7,7 @@ import { StaffTableComponent } from './pages/staff/staff-table/staff-table.compo
 import { RegisterComponent } from './pages/register/register.component';
 import { StaffOrderComponent } from './pages/staff/staff-order/staff-order.component';
 import { BillComponent } from './pages/staff/staff-order/bill/bill.component';
+import { KitchenComponent } from './pages/kitchen/kitchen.component';
 
 export const routes: Routes = [
     {
@@ -40,5 +41,9 @@ export const routes: Routes = [
     {
         path: 'staff/order/bill/:id',
         component: BillComponent
+    },
+    {
+        path: 'kitchen',
+        component: KitchenComponent
     }
 ];

@@ -14,7 +14,6 @@ export class MenuService {
 
   private apiUrl = '/MockDataJson/data.json';
   private url = '/MockDataJson/';
-  private apiUrl = '/data.json';
   private apiTableUrl = '/SafeHouse.TableCategory.json'
 
 

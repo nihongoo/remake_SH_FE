@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { BillDetailComponent } from "../../../../components/staff-component/bill-detail/bill-detail.component";
+import { ActivatedRoute, Router } from '@angular/router';
 
 
 @Component({
@@ -9,9 +10,55 @@ import { BillDetailComponent } from "../../../../components/staff-component/bill
   templateUrl: './bill.component.html',
   styleUrl: './bill.component.scss'
 })
-export class BillComponent {
+export class BillComponent implements OnInit {
+  payment = "";
+  cash = "cash-h";
+  bank = "";
+  handleSubmit(orderId: any) {
+    console.log("submit", orderId);
+    
+  }
+  handleClick(payment: string, orderId: any) {
+    if (payment === "cash") {
+      this.payment = payment;
+      this.cash = "cash-h";
+      this.bank = "";
+    } else {
+      this.payment = payment
+      this.bank = "bank-h";
+      this.cash = "";
+    }
+    console.log(payment + "and" + orderId);
+  }
+  id: any;
 
+  constructor(private route: ActivatedRoute, private router: Router) {
+
+  }
   
+  ngOnInit(): void {
+    if (localStorage.getItem('role') === "KITCHEN") {
+      this.router.navigate(['kitchen'])
+    } else if (localStorage.getItem('role') !== "STAFF") {
+      this.router.navigate([''])
+    }
+    if (this.route.snapshot.paramMap.get('id') === null) {
+      console.log("no params");
+    } else {
+      this.id = this.route.snapshot.paramMap.get('id')
+
+      this.order = this.listOrder.filter((order: any, index: number) => {
+        console.log(this.id);
+
+        if (order.id == this.id) {
+          return order;
+        }
+      });
+      console.log(this.order[0]);
+    }
+
+  }
+
 
   listOrder: any[] = [
     {
@@ -19,12 +66,13 @@ export class BillComponent {
       user: "User1",
       completeAt: new Date(),
       createAt: new Date(),
-      finalPrice: 190000,
+      finalPrice: 462000,
       paymentAt: new Date(),
       paymentType: 'CASH',
       table: "VIP1",
-      totalPrice: 480000,
+      totalPrice: 660000,
       status: 'UNCHECKED',
+      discountPrice: 30,
       orderDetails: [
         {
           id: "1",
@@ -53,6 +101,7 @@ export class BillComponent {
       table: "VIP2",
       totalPrice: 480000,
       status: 'UNCHECKED',
+      discountPrice: 30,
       orderDetails: [
         {
           id: "1",
@@ -81,6 +130,7 @@ export class BillComponent {
       table: "VIP3",
       totalPrice: 480000,
       status: 'UNCHECKED',
+      discountPrice: 30,
       orderDetails: [
         {
           id: "1",
@@ -100,8 +150,8 @@ export class BillComponent {
     },
   ];
 
-  
 
-  order = {};
+
+  order: any;
 
 }

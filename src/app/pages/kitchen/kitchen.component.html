@@ -1,0 +1,9 @@
+
+<div>
+    <h4 class="text-center">Danh sách món</h4>
+</div>
+<div>
+  @for(foodType of listFood;track foodType.id){
+  <app-kitchen-food-type [foodType]="foodType" />
+  }
+</div>

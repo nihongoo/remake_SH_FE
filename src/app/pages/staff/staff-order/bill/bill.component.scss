@@ -1,0 +1,49 @@
+.container-fluid {
+    position: relative;
+
+    .payment {
+        position: fixed;
+        bottom: 0;
+
+        .btn {
+            text-align: center;
+            padding-top: 3vh;
+            height: 10vh;
+        }
+
+        .cash {
+            background-color: #ffffff;
+            color: rgb(0, 0, 0);
+            border: black 1px solid;
+            width: 39vw;
+        }
+
+        .cash-h {
+            background-color: #21a61c;
+            color: #ffffff;
+        }
+
+        
+        .bank {
+            background-color: #ffffff;
+            color: rgb(0, 0, 0);
+            border: black 1px solid;
+            width: 39vw;
+        }
+        .bank-h {
+            background-color: #21a61c;
+            color: #ffffff;
+        }
+
+        .submit {
+            background-color: #9CEB82;
+            color: rgb(0, 0, 0);
+            border: black 1px solid;
+            margin-bottom: 20px;
+            width: 82vw;
+        }
+        .submit:active{
+            background-color: #568b45;
+        }
+    }
+}

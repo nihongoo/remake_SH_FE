@@ -3,6 +3,7 @@ import { StaffTableCardComponent } from '../../../components/staff-component/sta
 import { MenuService } from '../../../../shared/services/menu.service';
 import { CategoryTable, ListCategoryTables, Tables } from '../../../../shared/interface';
 import { TableListFoodComponent } from "../../../components/staff-component/table-list-food/table-list-food.component";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-staff-table',
@@ -80,7 +81,7 @@ export class StaffTableComponent implements OnInit {
   ]
   food: any = this.pendingFood;
   filterButton = 'pending-h';
-  constructor(private readonly menuService: MenuService) {
+  constructor(private readonly menuService: MenuService, private router: Router) {
 
   }
   tableData:any = [];
@@ -99,6 +100,11 @@ export class StaffTableComponent implements OnInit {
     categoryId: '',
   };
   ngOnInit(): void {
+    if (localStorage.getItem('role') === "KITCHEN") {
+      this.router.navigate(['kitchen'])
+    } else if (localStorage.getItem('role') !== "STAFF") {
+      this.router.navigate([''])
+    }
     this.menuService.getDataTableCateObservable().subscribe(
       (res) => {
         this.tableData = res;

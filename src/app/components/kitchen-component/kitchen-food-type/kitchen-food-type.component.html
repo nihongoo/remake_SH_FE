@@ -1,0 +1,16 @@
+<div class="row food-card justify-content-center">
+    <div class="col-10 card-left">
+        <p><b>{{foodType.name}}</b></p>
+        <p><b>SL : {{foodType.quantity}}</b></p>
+    </div>
+    <div class="col-2 card-right align-self-center">
+        <div class="btn {{open}}" (click)="openModel()">
+            <i class="bi bi-chevron-down"></i>
+        </div>
+    </div>
+</div>
+<div class="box-list" [hidden]="!isModelOpen">
+    @for(table of foodType.table;track table.id){
+        <app-kitchen-list-food-model [table]="table"/>
+    }
+</div>

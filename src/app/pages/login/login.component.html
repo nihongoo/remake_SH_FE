@@ -24,8 +24,6 @@
     <div class="text-danger">
         @if(loginForm.controls['password'].touched&&loginForm.controls['password'].errors?.['required']){
             <span>Password required</span>
-        }@else if (loginForm.controls['password'].errors?.['minlength']) {
-            <span>Password need 6 digits or more</span>
         }
     </div>
   </div>

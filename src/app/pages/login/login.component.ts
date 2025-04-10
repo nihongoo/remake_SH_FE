@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormControl, ReactiveFormsModule , FormGroup, Validators} from '@angular/forms';
 import { UserService } from '../../../shared/services/user/user.service';
 import { JsonPipe } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -11,10 +12,10 @@ import { JsonPipe } from '@angular/common';
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
-  constructor(private readonly userService: UserService){}
+  constructor(private readonly userService: UserService, private router: Router){}
   loginForm: FormGroup = new FormGroup({
     email: new FormControl('',[Validators.required,Validators.email]),
-    password: new FormControl('',[Validators.required, Validators.minLength(6)])
+    password: new FormControl('',[Validators.required])
 
   });
   
@@ -25,6 +26,14 @@ export class LoginComponent {
       (res) => {
         console.log(res);
         localStorage.setItem('token', res.token);
+        localStorage.setItem('role', res.role);
+        if (localStorage.getItem('role')==="KITCHEN") {
+          this.router.navigate(['kitchen']);
+        }
+        if (localStorage.getItem('role')==="STAFF") {
+          this.router.navigate(['staff']);
+        }
+        
         
       },
       (err) => {
