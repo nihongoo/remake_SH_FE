@@ -1,5 +1,5 @@
 <div class="container">
-  <img src="MenuSafeHouse/MenuSafeHouse-0001.jpg" alt="">
+ <img src="MenuSafeHouse/MenuSafeHouse-0001.jpg" alt="">
 
   <div class="menu-body">
     <div class="menu-img">
@@ -7,30 +7,34 @@
         <img src="MenuSafeHouse/{{background.name}}" alt="{{background.name}}">
       }
     </div>
+
     <div class="menu-list">
       <div class="menu-group-container">
-        @for (group of groups; track $index) {
+        @for (group of groupCategories; track $index) {
           <div class="group">
             <div class="header">
               <div class="menu-item-header">SAFE HOUSE</div>
               <span class="menu-item-group-name">{{group.name_en}}</span>
             </div>
 
-            @if (group.subgroup.length > 0 && group.items.length == 0) {
-              @for (sub of group.subgroup; track $index) {
+            @if (!group.children?.length) {
+              <app-menu
+                [category]="group"
+                [products]="products"
+                (selectProductEvent)="selectProductEvent($event)"
+              ></app-menu>
+            } @else if (group.children?.length) {
+              @for (groupChild of group.children; track $index) {
                 <div class="header">
-                  <span class="menu-sub-group header">{{sub.name_en}}</span>
+                  <span class="menu-sub-group header">{{groupChild.name_en}}</span>
                 </div>
+
                 <app-menu
-                  [items]="sub.items"
-                  (selectItemEvent)="onSelectItem($event)"
+                  [category]="groupChild"
+                  [products]="products"
+                  (selectProductEvent)="selectProductEvent($event)"
                 ></app-menu>
               }
-            } @else if (group.items.length > 0 && group.subgroup.length == 0) {
-              <app-menu
-                [items]="group.items"
-                (selectItemEvent)="onSelectItem($event)"
-              ></app-menu>
             }
           </div>
         }

@@ -6,5 +6,4 @@ export interface Table {
   name: string;
   category: TableCategoryType;
   status: TableStatusType;
-  orders: Order[];
 }

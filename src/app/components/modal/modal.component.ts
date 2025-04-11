@@ -1,9 +1,7 @@
 import { Component, Inject, OnChanges, SimpleChanges } from '@angular/core';
-import { Item } from '../../../shared/interface';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
-import {Order} from "../../../shared/interfaces/order.interface";
-import {Table} from "../../../shared/interfaces/table.interface";
-import {User} from "../../../shared/interfaces/user.interface";
+import { Product } from "../../../shared/interfaces/product.interface";
+import { OrderService } from "../../../shared/services/order.service";
 
 @Component({
   selector: 'app-modal',
@@ -14,7 +12,12 @@ import {User} from "../../../shared/interfaces/user.interface";
 })
 export class ModalComponent implements OnChanges {
 
-  constructor(@Inject(MAT_BOTTOM_SHEET_DATA) public item: Item) {}
+  constructor(
+    @Inject(MAT_BOTTOM_SHEET_DATA) public product: Product,
+    private readonly orderService: OrderService
+  ) {}
+
+  date: Date = new Date();
 
   quantity: number = 1;
 
@@ -34,6 +37,11 @@ export class ModalComponent implements OnChanges {
   }
 
   handleClick():void {
-    console.log("order detail:", this.item);
+    console.log("product received: ", this.product);
+    console.log("this.quantity: ", this.quantity);
+
+    // this.orderService.createOrderDetail(this.product, this.quantity);
   }
+
+
 }
