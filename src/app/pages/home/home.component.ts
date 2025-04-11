@@ -1,13 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { MenuComponent } from "../../components/menu/menu.component";
-import { MenuService } from '../../../shared/services/menu.service';
-import { MenuData, Group, Item, Background } from '../../../shared/interface';
-import { ModalComponent } from "../../components/modal/modal.component";
-import { MatButtonModule } from '@angular/material/button';
-import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { Product, ProductList } from "../../../shared/interfaces/product.interface";
-import { Category, CategoryList } from "../../../shared/interfaces/category.interface";
-import {NgIf} from "@angular/common";
+import {Component, OnInit} from '@angular/core';
+import {MenuComponent} from "../../components/menu/menu.component";
+import {MenuService} from '../../../shared/services/menu.service';
+import {MenuData, Background} from '../../../shared/interface';
+import {ModalComponent} from "../../components/modal/modal.component";
+import {MatButtonModule} from '@angular/material/button';
+import {MatBottomSheet} from '@angular/material/bottom-sheet';
+import {Product} from "../../../shared/interfaces/product.interface";
+import {Category, GroupCategory} from "../../../shared/interfaces/category.interface";
 
 @Component({
   selector: 'app-home',
@@ -15,13 +14,12 @@ import {NgIf} from "@angular/common";
   imports: [
     MenuComponent,
     MatButtonModule,
-    NgIf
   ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {
-  constructor(
+  constructor (
     private readonly menuService: MenuService,
     private readonly bottomSheet: MatBottomSheet
   ) {}
@@ -31,11 +29,13 @@ export class HomeComponent implements OnInit {
     background: []
   };
 
-  categoriesData: CategoryList = {
-    categories: []
-  }
-
   categories: Category[] = [];
+
+  parentCategories: Category[] = [];
+
+  childCategories: Category[] = [];
+
+  groupCategories: GroupCategory[] = [];
 
   category: Category = {
     id: "",
@@ -44,10 +44,6 @@ export class HomeComponent implements OnInit {
   };
 
   backgrounds: Background[] = [];
-
-  productsList: ProductList = {
-    products: []
-  };
 
   products: Product[] = [];
 
@@ -64,16 +60,10 @@ export class HomeComponent implements OnInit {
     status: false
   };
 
-  // onSelectItem(item: Item) {
-  //   this.item = item;
-  //   this.bottomSheet.open(ModalComponent, {data: this.item});
-  // }
-
   selectProductEvent(product: Product) {
     this.product = product;
     this.bottomSheet.open(ModalComponent, {data: this.product});
   }
-
 
   ngOnInit(): void {
     this.menuService.getDataObservable().subscribe(
@@ -86,32 +76,41 @@ export class HomeComponent implements OnInit {
       }
     );
 
-    // this.menuService.getItemsObservable().subscribe(
-    //   (res) => {
-    //     this.items = res;
-    //   }
-    // );
-
-    this.menuService.getCategoryObservable().subscribe(
+    this.menuService.getAllCategories().subscribe(
       (res) => {
-        this.categoriesData = res;
-        this.categories = this.categoriesData.categories;
-
-      },
-      (error) => {
-        console.error('Error fetching categories data: ', error)
+        this.categories = res.data;
+        for (const category of this.categories) {
+          if (!category.category) {
+            this.parentCategories.push(category);
+            this.category = category
+          }
+          else if (category.category) {
+            this.category = category
+            this.childCategories.push(category);
+          }
+        }
+        this.handleGroupCategories();
       }
-    );
+    )
 
-    this.menuService.getProductObservable().subscribe(
+    this.menuService.getAllProducts().subscribe(
       (res) => {
-        this.productsList = res;
-        this.products = this.productsList.products;
-      },
-      (error) => {
-        console.error('Error fetching products data: ', error)
-      }
-    );
+        this.products = res.data;
 
+        console.log("res", res);
+      }
+    )
+  }
+
+  handleGroupCategories () {
+    this.groupCategories = this.parentCategories.map(
+      (parent) => {
+        return {
+          ...parent,
+          children: this.childCategories.filter(
+            (child) => child.category && child.category.id === parent.id
+          )
+        }
+    });
   }
 }

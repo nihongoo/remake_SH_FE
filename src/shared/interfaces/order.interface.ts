@@ -3,7 +3,7 @@ import { Table } from "./table.interface";
 import { User } from "./user.interface";
 import {CheckType, OrderDetailType, PaymentType} from "../types/order.type";
 
-export interface Order {
+export interface  Order {
   id: string;
   table: Table;
   user: User;
@@ -14,16 +14,20 @@ export interface Order {
   paymentAt: Date;
   completeAt: Date;
   status: CheckType;
-  orderDetails: Order_Detail[];
+  ordersDetail: OrderDetail[];
 }
 
-export interface Order_Detail {
+export interface OrderDetail {
   id: string;
-  order: Order;
-  products: Product;
+  orderId: string;
+  product: Product;
   quantity: number;
-  discount: number;
+  discount?: number;
   totalPrice: number;
-  note: string;
+  note?: string;
   status: OrderDetailType;
+}
+
+export interface OrderDetailDataBody {
+
 }

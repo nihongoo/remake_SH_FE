@@ -2,7 +2,11 @@ export interface Category {
   id: string;
   name_en: string;
   name_vn: string;
-  parent?: Category;
+  category?: Category;
+}
+
+export interface GroupCategory extends Category {
+  children?: Category[];
 }
 
 export interface CategoryList {

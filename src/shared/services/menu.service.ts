@@ -1,9 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Item, MenuData } from '../interface';
-import {Product, ProductList} from "../interfaces/product.interface";
-import {Category, CategoryList} from "../interfaces/category.interface";
+import { MenuData } from '../interface';
 
 @Injectable({
   providedIn: 'root'
@@ -13,22 +11,21 @@ export class MenuService {
   constructor(private httpService: HttpClient) { }
 
   private apiUrl = '/MockDataJson/data.json';
-  private url = '/MockDataJson/';
+  private urlMock = '/MockDataJson/';
+  private urlProduct = 'http://localhost:8080/api/product/';
+  private urlCategories = 'http://localhost:8080/api/category/';
 
   getDataObservable(): Observable<MenuData> {
-    const res = this.httpService.get<MenuData>(this.apiUrl);
+    const res: Observable<MenuData>  = this.httpService.get<MenuData>(this.apiUrl);
     return res;
   }
 
-  getProductObservable(): Observable<ProductList> {
-    const res: Observable<ProductList> = this.httpService.get<ProductList>(this.url + "productData.json");
-
-    return res;
+  getAllProducts(): Observable<any> {
+    return this.httpService.get<any>(this.urlProduct + "products");
   }
 
-  getCategoryObservable(): Observable<CategoryList> {
-    const res: Observable<CategoryList> = this.httpService.get<CategoryList>(this.url + "categoryData.json");
-
-    return res;
+  getAllCategories(): Observable<any> {
+    return this.httpService.get<any>(this.urlCategories + "categories");
   }
+
 }

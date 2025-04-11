@@ -10,29 +10,31 @@
 
     <div class="menu-list">
       <div class="menu-group-container">
-        @for (category of categories; track $index) {
+        @for (group of groupCategories; track $index) {
           <div class="group">
-            @if (!category.parent) {
-              <div class="header">
-                <div class="menu-item-header">SAFE HOUSE</div>
-                <span class="menu-item-group-name">{{category.name_en}}</span>
-              </div>
+            <div class="header">
+              <div class="menu-item-header">SAFE HOUSE</div>
+              <span class="menu-item-group-name">{{group.name_en}}</span>
+            </div>
 
+            @if (!group.children?.length) {
               <app-menu
-                [category]="category"
+                [category]="group"
                 [products]="products"
                 (selectProductEvent)="selectProductEvent($event)"
               ></app-menu>
-            } @else if (category.parent) {
-              <div class="header">
-                <span class="menu-sub-group header">{{category.name_en}}</span>
-              </div>
+            } @else if (group.children?.length) {
+              @for (groupChild of group.children; track $index) {
+                <div class="header">
+                  <span class="menu-sub-group header">{{groupChild.name_en}}</span>
+                </div>
 
-              <app-menu
-                [category]="category"
-                [products]="products"
-                (selectProductEvent)="selectProductEvent($event)"
-              ></app-menu>
+                <app-menu
+                  [category]="groupChild"
+                  [products]="products"
+                  (selectProductEvent)="selectProductEvent($event)"
+                ></app-menu>
+              }
             }
           </div>
         }

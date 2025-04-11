@@ -26,9 +26,7 @@ export class MenuComponent implements OnChanges{
   @Output() selectProductEvent = new EventEmitter<Product>();
 
   ngOnChanges(changes: SimpleChanges): void {
-    console.log("categories from menu", this.categories);
-    console.log("products from menu", this.products);
-    console.log("category from menu", this.category);
+
   }
 
   onSelectProduct(product: Product) {
