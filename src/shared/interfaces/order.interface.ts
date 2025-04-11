@@ -10,7 +10,14 @@ export interface OrderResponse{
   data: Order[];
 }
 
-export interface Order {
+export interface OrderResponse{
+  message: string;
+  meta: any;
+  statusCode: number;
+  data: Order[];
+}
+
+export interface  Order {
   id: string;
   table: Table;
   user: User;
@@ -21,16 +28,20 @@ export interface Order {
   paymentedAt: Date;
   completeAt: Date;
   status: CheckType;
-  orderDetails: Order_Detail[];
+  ordersDetail: OrderDetail[];
 }
 
-export interface Order_Detail {
+export interface OrderDetail {
   id: string;
-  order: Order;
-  products: Product;
+  orderId: string;
+  product: Product;
   quantity: number;
-  discount: number;
+  discount?: number;
   totalPrice: number;
-  note: string;
+  note?: string;
   status: OrderDetailType;
+}
+
+export interface OrderDetailDataBody {
+
 }

@@ -13,30 +13,29 @@ export class MenuService {
   constructor(private httpService: HttpClient) { }
 
   private apiUrl = '/MockDataJson/data.json';
-  private url = '/MockDataJson/';
+  private urlMock = '/MockDataJson/';
+  private urlProduct = 'http://localhost:8080/api/product/';
+  private urlCategories = 'http://localhost:8080/api/category/';
   private apiTableUrl = '/SafeHouse.TableCategory.json'
 
 
   getDataObservable(): Observable<MenuData> {
-    const res = this.httpService.get<MenuData>(this.apiUrl);
+    const res: Observable<MenuData>  = this.httpService.get<MenuData>(this.apiUrl);
     return res;
   }
+
 
   getDataTableCateObservable(): Observable<CategoryTable[]> {
     const res = this.httpService.get<CategoryTable[]>(this.apiTableUrl);
     return res;
   }
 
-  getProductObservable(): Observable<ProductList> {
-    const res: Observable<ProductList> = this.httpService.get<ProductList>(this.url + "productData.json");
-
-    return res;
+  getAllProducts(): Observable<any> {
+    return this.httpService.get<any>(this.urlProduct + "products");
   }
 
-  getCategoryObservable(): Observable<CategoryList> {
-    const res: Observable<CategoryList> = this.httpService.get<CategoryList>(this.url + "categoryData.json");
-
-    return res;
+  getAllCategories(): Observable<any> {
+    return this.httpService.get<any>(this.urlCategories + "categories");
   }
 
 }
