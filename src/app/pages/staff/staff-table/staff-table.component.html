@@ -1,0 +1,37 @@
+<div class="container">
+
+  <div class="row w-100 justify-content-center">
+    @for (table of tableData; track table._id) {
+    <div><b>{{table.name}}</b></div>
+    @for (tab of table.Tables;track tab._id) {
+    <button class="btn-table" (click)="handleOnClick(tab._id)">
+        <app-staff-table-card class="table-card col-4 mt-3"  name="{{ tab.name }}" />
+    </button>
+    }
+    <hr>
+    }
+    <div class="barrier" [hidden]="!isModelOpen">
+    </div>
+
+    <div class="model" [hidden]="!isModelOpen">
+      <div class="exit-btn" (click)="handleExitModel()"></div>
+      <div class="list-foods">
+        <legend class="text-center">Danh sách món</legend>
+        <ul>
+
+          @for(eachFood of food;track eachFood.name){
+  
+            <app-table-list-food [foodName]="eachFood.name" [quantity]="eachFood.quantity"/>
+          }
+        </ul>
+      </div>
+      <div class="btn-submit">Xác nhận</div>
+      <div class="filter-bar row gap-0">
+        <button class="col-4 filter-btn btn-1" (click)="handleFilterClick('pending-h')"><div class="pending {{filterButton}}">Pending</div></button>
+        <button class="col-4 filter-btn btn-2" (click)="handleFilterClick('processing-h')"><div class="processing {{filterButton}}">Processing</div></button>
+        <button class="col-4 filter-btn btn-3" (click)="handleFilterClick('done-h')"><div class="done {{filterButton}}">Done</div></button>
+      </div>
+    </div>
+    
+  </div>
+</div>

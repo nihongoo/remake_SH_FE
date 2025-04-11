@@ -1,0 +1,14 @@
+<div class="container-fluid">
+    <legend class="text-center mt-4">Chi tiết đơn</legend>
+    <app-bill-detail [order]="order[0]" class="bill"/>
+
+    <div class="row w-100 payment justify-content-center gap-3">
+        <div class="col-5 btn cash {{cash}}" (click)="handleClick('cash',order[0].id)">
+            Tiền mặt
+        </div>
+        <div class="col-5 btn bank {{bank}}" (click)="handleClick('bank',order[0].id)">
+            Chuyển khoản
+        </div>
+        <div class="col-10 btn submit" (click)="handleSubmit(order[0].id)">Xác nhận</div>
+    </div>
+</div>

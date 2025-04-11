@@ -1,0 +1,18 @@
+<div class="board mt-2 mb-2">
+  <div class="food-card">
+    <div class="row">
+      <div class="col-6">Bàn: {{table.name}}</div>
+      <div class="col-6">SL: {{table.quantity}}</div>
+      <div>Ghi chú: {{table.description}}</div>
+    </div>
+
+    <div class="model d-flex justify-content-between" >
+      <div class="align-content-center arrow-btn {{openArrow}}" (click)="handleClick()">
+        <i class="bi bi-chevron-double-left"></i>
+      </div>
+      <div class="align-content-center submit-btn {{open}}" (click)="handleSubmit(table.id)">
+        <i class="bi bi-check-circle"></i>
+      </div>
+    </div>
+  </div>
+</div>

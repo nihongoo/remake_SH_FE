@@ -1,0 +1,144 @@
+[{
+  "_id": {
+    "$oid": "67ef452d1029a87a1579cd3c"
+  },
+  "name": "VIP",
+  "level": 1,
+  "stringId": "67ef452d1029a87a1579cd3c",
+  "Tables": [
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697950"
+      },
+      "name": "VIP 1",
+      "status": "SET",
+      "categoryId": "67ef452d1029a87a1579cd3c"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "67ef45531029a87a1579cd3d"
+  },
+  "name": "SOFA",
+  "level": 2,
+  "stringId": "67ef45531029a87a1579cd3d",
+  "Tables": [
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697951"
+      },
+      "name": "S1",
+      "status": "UNSET",
+      "categoryId": "67ef45531029a87a1579cd3d"
+    },
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697952"
+      },
+      "name": "S2",
+      "status": "UNSET",
+      "categoryId": "67ef45531029a87a1579cd3d"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "67ef456f1029a87a1579cd3e"
+  },
+  "name": "BAR",
+  "level": 3,
+  "stringId": "67ef456f1029a87a1579cd3e",
+  "Tables": [
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697953"
+      },
+      "name": "B1",
+      "status": "UNSET",
+      "categoryId": "67ef456f1029a87a1579cd3e"
+    },
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697954"
+      },
+      "name": "B2",
+      "status": "UNSET",
+      "categoryId": "67ef456f1029a87a1579cd3e"
+    },
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697955"
+      },
+      "name": "B3",
+      "status": "UNSET",
+      "categoryId": "67ef456f1029a87a1579cd3e"
+    },
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697956"
+      },
+      "name": "B4",
+      "status": "UNSET",
+      "categoryId": "67ef456f1029a87a1579cd3e"
+    },
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697957"
+      },
+      "name": "B5",
+      "status": "UNSET",
+      "categoryId": "67ef456f1029a87a1579cd3e"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "67ef45821029a87a1579cd3f"
+  },
+  "name": "NORMAL",
+  "level": 4,
+  "stringId": "67ef45821029a87a1579cd3f",
+  "Tables": [
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697958"
+      },
+      "name": "1",
+      "status": "UNSET",
+      "categoryId": "67ef45821029a87a1579cd3f"
+    },
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d7020697959"
+      },
+      "name": "2",
+      "status": "UNSET",
+      "categoryId": "67ef45821029a87a1579cd3f"
+    },
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d702069795a"
+      },
+      "name": "3",
+      "status": "UNSET",
+      "categoryIda": "67ef45821029a87a1579cd3f"
+    },
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d702069795b"
+      },
+      "name": "4",
+      "status": "UNSET",
+      "categoryId": "67ef45821029a87a1579cd3f"
+    },
+    {
+      "_id": {
+        "$oid": "67ee0564fcb93d702069795c"
+      },
+      "name": "5",
+      "status": "UNSET",
+      "categoryId": "67ef45821029a87a1579cd3f"
+    }
+  ]
+}]

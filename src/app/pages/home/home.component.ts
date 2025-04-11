@@ -22,7 +22,7 @@ export class HomeComponent implements OnInit {
   constructor (
     private readonly menuService: MenuService,
     private readonly bottomSheet: MatBottomSheet
-  ) {}
+  ) { }
 
   data: MenuData = {
     group: [],

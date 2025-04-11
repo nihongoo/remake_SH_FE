@@ -1,0 +1,35 @@
+<div class="login">
+  <form
+    action=""
+    class="form"
+    [formGroup]="loginForm"
+    (ngSubmit)="handleSubmit()"
+  >
+  <legend>Login</legend>
+  <div class="form-input mb-1">
+    <label for="email" class="label">Email</label>
+    <input type="text"  formControlName="email" id="email" name="email" placeholder="Email" required/>
+    <div class="text-danger">
+        @if(loginForm.controls['email'].touched&&loginForm.controls['email'].errors?.['required']){
+            <span>Email required</span>
+        }@else if (loginForm.controls['email'].errors?.['email']) {
+            <span>Invalid email</span>
+        }
+    </div>
+    
+  </div>
+  <div class="form-input mb-1">
+    <label for="password" class="label" >Password</label>
+    <input type="password"  formControlName="password" id="password" name="password" placeholder="Password"/>
+    <div class="text-danger">
+        @if(loginForm.controls['password'].touched&&loginForm.controls['password'].errors?.['required']){
+            <span>Password required</span>
+        }
+    </div>
+  </div>
+  <div class="form-input">
+    <input type="submit"  value="Login" class="btn-login" />
+  </div>
+    <a href="/register">Register</a>
+  </form>
+</div>
