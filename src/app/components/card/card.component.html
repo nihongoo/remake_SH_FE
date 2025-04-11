@@ -1,9 +1,30 @@
-<mat-card appearance="outlined">
+<mat-card appearance="outlined" class="card-order">
   <mat-card-header>
-    <mat-card-title> Australian Shepherd</mat-card-title>
-    <mat-card-subtitle>Herding group</mat-card-subtitle>
+    <mat-card-title class="title"
+      ><b>Gorgonzola Piccante 1/8 Pasteurized</b></mat-card-title
+    >
   </mat-card-header>
-  <mat-card-actions>
-    <button mat-button>Learn More</button>
-  </mat-card-actions>
+  <mat-card-content class="row my-2 d-flex">
+    <div class="col-6">
+      <p>Tổng:</p>
+      <span><b>125.000 vnd</b></span>
+    </div>
+    <div class="col-6 text-center">
+      <p>Số lượng:</p>
+      <div class="d-flex gap-3 justify-content-center">
+        <i class="bi bi-plus-circle-fill" [hidden]="processing"></i>
+        <span>1</span>
+        <i class="bi bi-dash-circle-fill" [hidden]="processing"></i>
+      </div>
+    </div>
+  </mat-card-content>
+  <mat-card-content class="row my-2 d-flex">
+    <div class="col-6">
+      <p>Trạng thái:</p>
+      <span><b>{{processing?"Processing":"Pending"}}</b></span>
+    </div>
+    <div class="col-6 d-flex justify-content-center align-self-center">
+      <p style="font-size: 20px;color: red;" class="delete-btn" [hidden]="processing"><i class="bi bi-trash3-fill"></i>Xoá</p>  
+    </div>
+  </mat-card-content>
 </mat-card>

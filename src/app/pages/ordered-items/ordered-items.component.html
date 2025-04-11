@@ -1,18 +1,30 @@
 <div class="ordered-items-container">
   <div class="ordered-items-body">
-
     <app-card></app-card>
-
+    <app-card [processing]="true"></app-card>
+    <app-card></app-card>
+    <app-card></app-card>
+    <app-card></app-card>
+    <app-card></app-card>
+    <app-card></app-card>
   </div>
 
-  <div class="ordered-items-footer">
-    <hr class="divider">
-    <div class="">
-
+  <div class="ordered-items-footer pb-5">
+    <hr class="divider" />
+    <div class="row">
+      <div class="col-6 d-flex justify-content-center">
+        <div>
+          <p><b>Tổng tiền:</b></p>
+          <p><b>125.000 vnd</b></p>
+        </div>
+      </div>
+      <div class="col-6 d-flex justify-content-center">
+        <p><b>Bàn số: 12</b></p>
+      </div>
     </div>
-    <div class="">
-
+    <div class="d-flex justify-content-center">
+      <button (click)="handleClick()">Đặt món</button>
     </div>
-    <button (click)="handleClick()">Click</button>
+    
   </div>
 </div>

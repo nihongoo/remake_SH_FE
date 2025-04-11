@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { BillDetailComponent } from "../../../../components/staff-component/bill-detail/bill-detail.component";
 import { ActivatedRoute, Router } from '@angular/router';
-import { OrderService } from '../../../../../shared/services/service/order.service';
+import { OrderService } from '../../../../../shared/services/order/order.service';
+import { Order, OrderDetail } from '../../../../../shared/interfaces/order.interface';
+import { Table } from '../../../../../shared/interfaces/table.interface';
 
 
 @Component({
@@ -31,7 +33,6 @@ export class BillComponent implements OnInit {
     }
     console.log(payment + "and" + orderId);
   }
-  id: any;
 
   constructor(private route: ActivatedRoute, private orderService: OrderService) {
 
@@ -41,33 +42,54 @@ export class BillComponent implements OnInit {
     if (this.route.snapshot.paramMap.get('id') === null) {
       console.log("no params");
     } else {
-      this.id = this.route.snapshot.paramMap.get('id')
-      this.orderService.getOderObservable().subscribe(
-        (res) => {
-          this.listOrder = res.data
-          console.log("data:", this.id);
-          this.order = this.listOrder.filter((order: any, index: number) => {
-            console.log(this.id);
-
-            if (order.id == this.id) {
-              return order;
-            }
-          });
-          console.log(this.order);
-          
-        }
-      )
-
-
+      const id = this.route.snapshot.paramMap.get('id')
+      if (id) {
+        this.orderService.getOderByIdObservable(id).subscribe(
+          (res) => {
+            this.order = res.data
+            console.log(this.order);
+            
+          },
+          (err) => {
+            console.log(err);
+            
+          }
+        )
+      } else {
+        console.log("id is null");
+        
+      }
     }
 
   }
+  
+  order: Order = {
+    id: "",
+    table: {
+      id: "",
+      name: "",
+      category: "NORMAL",
+      status: "UNSET"
+    },
+    user: {
+      id: "",
+      email: "",
+      name: "",
+      password: "",
+      phone: "",
+      role: "STAFF"
+    },
+    totalPrice: 0,
+    finalPrice: 0,
+    paymentMethod: "CASH",
+    createAt: new Date,
+    paymentedAt: new Date,
+    completeAt: new Date,
+    status: "CHECKED",
+    orderDetails: []
+  };
 
-
-  listOrder: any[] = [];
-
-
-
-  order: any;
+  
+  
 
 }
