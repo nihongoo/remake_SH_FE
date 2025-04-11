@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { BillDetailComponent } from "../../../../components/staff-component/bill-detail/bill-detail.component";
 import { ActivatedRoute, Router } from '@angular/router';
+import { OrderService } from '../../../../../shared/services/service/order.service';
 
 
 @Component({
@@ -16,7 +17,7 @@ export class BillComponent implements OnInit {
   bank = "";
   handleSubmit(orderId: any) {
     console.log("submit", orderId);
-    
+
   }
   handleClick(payment: string, orderId: any) {
     if (payment === "cash") {
@@ -32,118 +33,38 @@ export class BillComponent implements OnInit {
   }
   id: any;
 
-  constructor(private route: ActivatedRoute) {
+  constructor(private route: ActivatedRoute, private orderService: OrderService) {
 
   }
-  
+
   ngOnInit(): void {
     if (this.route.snapshot.paramMap.get('id') === null) {
       console.log("no params");
     } else {
       this.id = this.route.snapshot.paramMap.get('id')
+      this.orderService.getOderObservable().subscribe(
+        (res) => {
+          this.listOrder = res.data
+          console.log("data:", this.id);
+          this.order = this.listOrder.filter((order: any, index: number) => {
+            console.log(this.id);
 
-      this.order = this.listOrder.filter((order: any, index: number) => {
-        console.log(this.id);
-
-        if (order.id == this.id) {
-          return order;
+            if (order.id == this.id) {
+              return order;
+            }
+          });
+          console.log(this.order);
+          
         }
-      });
-      console.log(this.order[0]);
+      )
+
+
     }
 
   }
 
 
-  listOrder: any[] = [
-    {
-      id: "1",
-      user: "User1",
-      completeAt: new Date(),
-      createAt: new Date(),
-      finalPrice: 462000,
-      paymentAt: new Date(),
-      paymentType: 'CASH',
-      table: "VIP1",
-      totalPrice: 660000,
-      status: 'UNCHECKED',
-      discountPrice: 30,
-      orderDetails: [
-        {
-          id: "1",
-          product: "Product 1",
-          total: 2,
-          discount: 30,
-          price: 300000
-        },
-        {
-          id: "2",
-          product: "Product 2",
-          total: 2,
-          discount: 0,
-          price: 30000
-        },
-      ]
-    },
-    {
-      id: "2",
-      user: "User2",
-      completeAt: new Date(),
-      createAt: new Date(),
-      finalPrice: 190000,
-      paymentAt: new Date(),
-      paymentType: 'CASH',
-      table: "VIP2",
-      totalPrice: 480000,
-      status: 'UNCHECKED',
-      discountPrice: 30,
-      orderDetails: [
-        {
-          id: "1",
-          product: "Product 1",
-          total: 2,
-          discount: 30,
-          price: 300000
-        },
-        {
-          id: "2",
-          product: "Product 2",
-          total: 2,
-          discount: 0,
-          price: 30000
-        },
-      ]
-    },
-    {
-      id: "3",
-      user: "User3",
-      completeAt: new Date(),
-      createAt: new Date(),
-      finalPrice: 190000,
-      paymentAt: new Date(),
-      paymentType: 'CASH',
-      table: "VIP3",
-      totalPrice: 480000,
-      status: 'UNCHECKED',
-      discountPrice: 30,
-      orderDetails: [
-        {
-          id: "1",
-          product: "Product 1",
-          total: 2,
-          discount: 30,
-          price: 300000
-        },
-        {
-          id: "2",
-          product: "Product 2",
-          total: 2,
-          discount: 0,
-          price: 30000
-        },
-      ]
-    },
-  ];
+  listOrder: any[] = [];
 
 
 

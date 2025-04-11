@@ -8,7 +8,7 @@ import { Component, Input } from '@angular/core';
   styleUrl: './staff-order-card.component.scss'
 })
 export class StaffOrderCardComponent {
-  @Input() id = 0;
+  @Input() id = '';
   @Input() table = '';
   @Input() total = 0;
 

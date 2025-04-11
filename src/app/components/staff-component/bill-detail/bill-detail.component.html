@@ -6,7 +6,7 @@
     </div>
     <div class="row">
       <div class="col-2">Bàn:</div>
-      <div class="col-10">{{ order.table }}</div>
+      <div class="col-10">{{ order.table.name }}</div>
     </div>
     <div class="row">
       <div class="col-6">Thời gian tạo đơn:</div>
@@ -15,11 +15,11 @@
     <div>
       <div>Danh sách món:</div>
       <ul>
-        @for(each of order.orderDetails;track each.key){
+        @for(each of order.detailDto;track each.key){
         <li class="row food">
-          <p class="col-7 food-info left over-flow">- {{each.product}}</p>
-          <p class="col-1 food-info midle">x{{each.total}}</p>
-          <p class="col-4 food-info right">{{each.price*each.total}} vnd</p>
+          <p class="col-7 food-info left over-flow">- {{each.productDto.name_vn}}</p>
+          <p class="col-1 food-info midle">x{{each.quantity}}</p>
+          <p class="col-4 food-info right">{{each.totalPrice}} vnd</p>
         </li>
         }
       </ul>

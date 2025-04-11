@@ -1,7 +1,7 @@
 <div class="container">
   <div class="row">
     <div class="col">
-      <i class="bi bi-list" style="font-size: 30px"></i>
+      <i class="bi bi-list" style="font-size: 30px" (click)="handleClickNavbar()"></i>
       <button class="home" [routerLink]="['/']">
         <img src="SafeHouseHomeIcon.png" alt="safehouseIcon.png">
       </button>
@@ -28,5 +28,12 @@
 
     </div>
   </div>
+  
 
+</div>
+<div class="model" [hidden]="!isModelOpen">
+  @for (item of listFuction; track $index) {
+    <app-header-navbar-card [name]="item.name" [className]="item.className" [link]="item.link"/>
+  }
+  
 </div>

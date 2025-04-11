@@ -4,8 +4,8 @@
   <a href="/staff/order/bill/{{order.id}}" >
     <app-staff-order-card
       [id]="order.id"
-      [table]="order.table"
-      [total]="order.total"
+      [table]="order.table.name"
+      [total]="order.finalPrice"
     />
   </a>
   }

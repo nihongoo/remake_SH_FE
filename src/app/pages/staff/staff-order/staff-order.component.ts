@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { StaffOrderCardComponent } from "../../../components/staff-component/staff-order-card/staff-order-card.component";
 import { Router } from '@angular/router';
+import { OrderService } from '../../../../shared/services/service/order.service';
+import { Order } from '../../../../shared/interfaces/order.interface';
 
 @Component({
   selector: 'app-staff-order',
@@ -9,38 +11,19 @@ import { Router } from '@angular/router';
   templateUrl: './staff-order.component.html',
   styleUrl: './staff-order.component.scss'
 })
-export class StaffOrderComponent implements OnInit{
-  constructor(){}
+export class StaffOrderComponent implements OnInit {
+  constructor(private orderService: OrderService) { }
 
   ngOnInit(): void {
-    
+    this.orderService.getOderObservable().subscribe(
+      (res) => {
+        this.listOrder = res.data;
+        console.log(this.listOrder);
+
+      }
+
+    )
   }
-  listOrder = [
-    {
-      id: 1,
-      table: "VIP1",
-      total: 100.000
-    },
-    {
-      id: 2,
-      table: "S1",
-      total: 300.000
-    },
-    {
-      id: 3,
-      table: "S2",
-      total: 150.000
-    },
-    {
-      id: 4,
-      table: "BAR1",
-      total: 400.000
-    },
-    {
-      id: 5,
-      table: "1",
-      total: 50.000
-    },
-  ]
+  listOrder: Order[] = [];
 
 }
