@@ -2,17 +2,27 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100%;
+  position: relative;
+  .ordered-items-body{
+    margin-bottom: 20vh;
+  }
   .ordered-items-footer {
+    background-color: #ffffff;
+    width: 100vw;
+    position: fixed;
+    bottom: 0px;
     .divider {
+      margin: 0px;
+      margin-bottom: 20px;
       border-bottom: 2px solid black;
     }
 
     button {
-      width: 100%;
+      width: 50%;
       background: #132052;
       color: white;
-      border-radius: 10px;
+      height: 4vh;
+      border-radius: 25px;
     }
 
   }

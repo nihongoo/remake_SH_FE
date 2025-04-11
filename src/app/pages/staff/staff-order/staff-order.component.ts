@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { StaffOrderCardComponent } from "../../../components/staff-component/staff-order-card/staff-order-card.component";
 import { Router } from '@angular/router';
-import { OrderService } from '../../../../shared/services/service/order.service';
+import { OrderService } from '../../../../shared/services/order/order.service';
 import { Order } from '../../../../shared/interfaces/order.interface';
 
 @Component({

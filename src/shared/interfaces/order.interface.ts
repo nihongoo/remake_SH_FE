@@ -2,19 +2,14 @@ import { Product } from "./product.interface";
 import { Table } from "./table.interface";
 import { User } from "./user.interface";
 import {CheckType, OrderDetailType, PaymentType} from "../types/order.type";
+import { ApiResponse } from "./apiResponse.interface";
 
-export interface OrderResponse{
-  message: string;
-  meta: any;
-  statusCode: number;
+export interface ListOrderResponse extends ApiResponse{
   data: Order[];
 }
 
-export interface OrderResponse{
-  message: string;
-  meta: any;
-  statusCode: number;
-  data: Order[];
+export interface OrderResponse extends ApiResponse{
+  data: Order;
 }
 
 export interface  Order {
@@ -28,7 +23,7 @@ export interface  Order {
   paymentedAt: Date;
   completeAt: Date;
   status: CheckType;
-  ordersDetail: OrderDetail[];
+  orderDetails: OrderDetail[];
 }
 
 export interface OrderDetail {
