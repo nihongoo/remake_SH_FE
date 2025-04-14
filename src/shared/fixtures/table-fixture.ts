@@ -5,5 +5,4 @@ export const mockTable: Table = {
   name: "1",
   category: "NORMAL",
   status: "UNSET",
-  orders: []
 }

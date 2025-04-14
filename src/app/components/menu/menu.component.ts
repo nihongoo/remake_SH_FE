@@ -1,5 +1,4 @@
 import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges} from '@angular/core';
-import { Item } from '../../../shared/interface';
 import { CustomCurrencyPipe } from "../../../shared/pipes/customCurrency.pipe";
 import {Product} from "../../../shared/interfaces/product.interface";
 import {Category} from "../../../shared/interfaces/category.interface";

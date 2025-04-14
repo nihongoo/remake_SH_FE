@@ -12,7 +12,7 @@ export interface OrderResponse extends ApiResponse{
   data: Order;
 }
 
-export interface  Order {
+export interface Order {
   id: string;
   table: Table;
   user: User;

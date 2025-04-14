@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { StaffTableCardComponent } from '../../../components/staff-component/staff-table-card/staff-table-card.component';
 import { MenuService } from '../../../../shared/services/menu.service';
-import { CategoryTable, ListCategoryTables, Tables } from '../../../../shared/interface';
+import { CategoryTable } from '../../../../shared/interface';
 import { TableListFoodComponent } from "../../../components/staff-component/table-list-food/table-list-food.component";
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-staff-table',
@@ -47,6 +46,7 @@ export class StaffTableComponent implements OnInit {
       quantity: 1
     },
   ];
+
   processingFood = [
     {
       name: "Cánh gà chiên giòn",
@@ -65,6 +65,7 @@ export class StaffTableComponent implements OnInit {
       quantity: 1
     },
   ];
+
   doneFood = [
     {
       name: "Bún đậu",
@@ -85,26 +86,19 @@ export class StaffTableComponent implements OnInit {
 
   }
   tableData:any = [];
-  datas: CategoryTable[] = [];
   data: CategoryTable = {
     _id: '',
     name: '',
     level: 0,
     tables: []
   }
-  tables: Tables[] = [];
-  table: Tables = {
-    _id: '',
-    name: '',
-    status: '',
-    categoryId: '',
-  };
+
   ngOnInit(): void {
     this.menuService.getDataTableCateObservable().subscribe(
       (res) => {
         this.tableData = res;
         console.log(this.tableData);
-        
+
       },
       (err) => {
         console.error('Error fetching data', err);
@@ -130,10 +124,6 @@ export class StaffTableComponent implements OnInit {
     } else {
       this.food = this.doneFood;
     }
-      console.log(this.food);
-    
-    
   }
-
 
 }
