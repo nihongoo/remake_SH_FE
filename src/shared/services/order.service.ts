@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+import { Injectable } from '@angular/core';
 import {Order, OrderDetail} from "../interfaces/order.interface";
 import {Product} from "../interfaces/product.interface";
 import {HttpClient} from "@angular/common/http";
@@ -56,7 +56,7 @@ export class OrderService {
     completeAt: this.date,
     createAt: this.date,
     finalPrice: 0,
-    ordersDetail: this.orderDetailList,
+    orderDetails: this.orderDetailList,
     paymentedAt: this.date,
     paymentMethod: "TRANSFER",
     status: "UNCHECKED",
@@ -103,7 +103,7 @@ export class OrderService {
     const orderCreated: Order = {
       ...this.order,
       id: this.orderId,
-      ordersDetail: orderDetail,
+      orderDetails: orderDetail,
     }
 
     localStorage.setItem("order", JSON.stringify(orderCreated));
@@ -117,7 +117,7 @@ export class OrderService {
     const orderUpdated: Order = {
       ...this.order,
       id: this.orderId,
-      ordersDetail: orderDetail,
+      orderDetails: orderDetail,
     }
 
     localStorage.setItem("order", JSON.stringify(orderUpdated));
