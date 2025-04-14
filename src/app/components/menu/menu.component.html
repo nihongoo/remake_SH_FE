@@ -8,7 +8,7 @@
       <div class="menu-item-right">
         <div class="menu-item-price">{{product.price | customCurrency}}</div>
         @if (product.unit && product.weight) {
-          <span class="menu-item-unit">({{product.unit + product.weight}})</span>
+          <span class="menu-item-unit">({{product.unit + " " + product.weight}})</span>
         }
       </div>
     </div>

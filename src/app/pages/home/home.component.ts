@@ -96,8 +96,6 @@ export class HomeComponent implements OnInit {
     this.menuService.getAllProducts().subscribe(
       (res) => {
         this.products = res.data;
-
-        console.log("res", res);
       }
     )
   }
