@@ -36,7 +36,3 @@ export interface OrderDetail {
   note?: string;
   status: OrderDetailType;
 }
-
-export interface OrderDetailDataBody {
-
-}

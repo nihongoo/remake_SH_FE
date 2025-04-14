@@ -1,22 +1,35 @@
 import { Injectable } from '@angular/core';
 import {Order, OrderDetail} from "../interfaces/order.interface";
 import {Product} from "../interfaces/product.interface";
+import {HttpClient} from "@angular/common/http";
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrderService {
-  constructor() { }
+  constructor(private httpService: HttpClient) {}
+
+  private apiUrl = 'http://localhost:8080/api/order';
+
+  private apiMethod = {
+    create: "/create",
+    update: "/update",
+    delete: "/delete",
+    findByStatus : "/findbystatus",
+    findById: "/findbyid"
+  }
 
   date: Date = new Date();
 
   tableId: string = "VIP";
 
-  orderId: string = this.tableId + this.date.toString();
+  currentDate: string = "";
+
+  orderId: string = "";
 
   orderDetailId: string = (Math.floor(Math.random() *10)).toString();
 
-  ordersDetail: OrderDetail[] = [];
+  orderDetailList: OrderDetail[] = [];
 
   orderDetail: OrderDetail = {
     id: "",
@@ -43,7 +56,7 @@ export class OrderService {
     completeAt: this.date,
     createAt: this.date,
     finalPrice: 0,
-    orderDetails: this.ordersDetail,
+    orderDetails: this.orderDetailList,
     paymentedAt: this.date,
     paymentMethod: "TRANSFER",
     status: "UNCHECKED",
@@ -64,22 +77,6 @@ export class OrderService {
     }
   }
 
-  getOrderDetail() {
-    return this.orderDetail;
-  }
-
-  setOrderDetail(orderDetail: OrderDetail) {
-    return this.orderDetail = orderDetail;
-  }
-
-  getOrder(id: string) {
-    return this.order;
-  }
-
-  setOrder(order: Order) {
-    return this.order = order
-  }
-
   createOrderDetail(product: Product, quantity: number): OrderDetail {
     const orderDetail: OrderDetail = {
       id: this.orderDetailId,
@@ -90,64 +87,59 @@ export class OrderService {
       totalPrice: quantity * product.price
     }
 
-    this.orderDetail = orderDetail;
+    this.orderDetailList.push(orderDetail);
 
-    console.log("create this.orderDetail: ", this.orderDetail);
+    if (!this.isAlreadyExisted("order")) {
+      this.createOrder(this.orderDetailList);
+    }
+    else {
+      this.updateOrder(this.orderDetailList);
+    }
 
     return this.orderDetail;
   }
 
-  // updateOrderDetail(data: ): OrderDetail {
-  //   return;
-  // }
-
-  deleteOrderDetail(id: string) {
-
-  }
-
-  createOrder(orderDetail: OrderDetail): Order {
-    this.ordersDetail.push(orderDetail);
-
-    const order: Order = {
+  createOrder(orderDetail: OrderDetail[]): Order {
+    const orderCreated: Order = {
+      ...this.order,
       id: this.orderId,
-      completeAt: this.date,
-      createAt: this.date,
-      finalPrice: 0,
-      orderDetails: this.ordersDetail,
-      paymentedAt: this.date,
-      paymentMethod: "TRANSFER",
-      status: "UNCHECKED",
-      table: {
-        id: this.tableId,
-        name: 'VIP TEST',
-        category: 'VIP',
-        status: 'SET'
-      },
-      totalPrice: 0,
-      user: {
-        id: '',
-        name: '',
-        email: '',
-        password: '',
-        phone: '',
-        role: 'STAFF'
-      }
+      orderDetails: orderDetail,
     }
 
-    // localStorage.setItem()
+    localStorage.setItem("order", JSON.stringify(orderCreated));
 
-    return this.order;
+    // this.httpService.post(this.apiUrl + this.apiMethod.create, orderCreated);
+
+    return orderCreated;
   }
 
-  // updateOrder(): Order {
-  //
-  //   return ;
-  // }
+  updateOrder(orderDetail: OrderDetail[]): Order {
+    const orderUpdated: Order = {
+      ...this.order,
+      id: this.orderId,
+      orderDetails: orderDetail,
+    }
 
-  isOrderAlreadyCreated(order: Order): boolean {
-    if (!order) {
+    localStorage.setItem("order", JSON.stringify(orderUpdated));
+
+    // this.httpService.put(this.apiUrl + this.apiMethod.update, orderUpdated);
+
+    return orderUpdated;
+  }
+
+  isAlreadyExisted(item: string): boolean {
+    if (!localStorage.getItem(item)) {
       return false;
     }
     return true;
+  }
+
+  setCurrentDate(date: string) {
+    this.currentDate = date;
+    this.setOrderId();
+  }
+
+  private setOrderId() {
+    this.orderId = this.tableId + this.currentDate;
   }
 }

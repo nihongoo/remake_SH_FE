@@ -1,4 +1,4 @@
-import { Component, Inject, OnChanges, SimpleChanges } from '@angular/core';
+import {Component, Inject, OnInit} from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { Product } from "../../../shared/interfaces/product.interface";
 import { OrderService } from "../../../shared/services/order.service";
@@ -10,7 +10,7 @@ import { OrderService } from "../../../shared/services/order.service";
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.scss'
 })
-export class ModalComponent implements OnChanges {
+export class ModalComponent implements OnInit {
 
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public product: Product,
@@ -19,9 +19,19 @@ export class ModalComponent implements OnChanges {
 
   date: Date = new Date();
 
+  currentDate: string = "";
+
   quantity: number = 1;
 
-  ngOnChanges(changes: SimpleChanges): void {}
+  ngOnInit(): void {
+    const year = this.date.getFullYear();
+    const month = (this.date.getMonth() + 1).toString().padStart(2, '0');
+    const day = this.date.getDate().toString().padStart(2, '0');
+
+    this.currentDate = year + month + day;
+
+    this.orderService.setCurrentDate(this.currentDate);
+  }
 
   handleQuantityChange(id: string): number {
     if (id == 'minus') {
@@ -37,11 +47,7 @@ export class ModalComponent implements OnChanges {
   }
 
   handleClick():void {
-    console.log("product received: ", this.product);
-    console.log("this.quantity: ", this.quantity);
-
-    // this.orderService.createOrderDetail(this.product, this.quantity);
+    this.orderService.createOrderDetail(this.product, this.quantity);
   }
-
 
 }
