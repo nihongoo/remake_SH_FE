@@ -1,7 +1,8 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { Product } from "../../../shared/interfaces/product.interface";
-import { OrderService } from "../../../shared/services/order.service";
+import {OrderService} from "../../../shared/services/order/order.service";
+import {Order, OrderDetail} from "../../../shared/interfaces/order.interface";
 
 @Component({
   selector: 'app-modal',
@@ -23,6 +24,60 @@ export class ModalComponent implements OnInit {
 
   quantity: number = 1;
 
+  tableId: string = "VIP";
+
+  orderId: string = "";
+
+  orderDetailId: string = (Math.floor(Math.random() *10)).toString();
+
+  orderDetailList: OrderDetail[] = [];
+
+  orderDetail: OrderDetail = {
+    id: "",
+    orderId: "",
+    product: {
+      id: '',
+      name_en: '',
+      name_vn: '',
+      price: 0,
+      status: false,
+      category: {
+        id: '',
+        name_en: '',
+        name_vn: ''
+      }
+    },
+    quantity: 0,
+    status: "PENDING",
+    totalPrice: 0
+  }
+
+  order: Order = {
+    id: "",
+    completeAt: this.date,
+    createAt: this.date,
+    finalPrice: 0,
+    orderDetails: this.orderDetailList,
+    paymentedAt: this.date,
+    paymentMethod: "TRANSFER",
+    status: "UNCHECKED",
+    table: {
+      id: '',
+      name: '',
+      category: 'VIP',
+      status: 'UNSET'
+    },
+    totalPrice: 0,
+    user: {
+      id: '',
+      name: '',
+      email: '',
+      password: '',
+      phone: '',
+      role: 'STAFF'
+    }
+  }
+
   ngOnInit(): void {
     const year = this.date.getFullYear();
     const month = (this.date.getMonth() + 1).toString().padStart(2, '0');
@@ -30,7 +85,7 @@ export class ModalComponent implements OnInit {
 
     this.currentDate = year + month + day;
 
-    this.orderService.setCurrentDate(this.currentDate);
+    this.setCurrentDate(this.currentDate);
   }
 
   handleQuantityChange(id: string): number {
@@ -47,7 +102,66 @@ export class ModalComponent implements OnInit {
   }
 
   handleClick():void {
-    this.orderService.createOrderDetail(this.product, this.quantity);
+    this.createOrderDetail(this.product, this.quantity);
   }
 
+  createOrderDetail(product: Product, quantity: number): OrderDetail {
+    const orderDetail: OrderDetail = {
+      id: this.orderDetailId,
+      orderId: this.orderId,
+      product: product,
+      quantity: quantity,
+      status: "PENDING",
+      totalPrice: quantity * product.price
+    }
+
+    this.orderDetailList.push(orderDetail);
+
+    if (!this.isAlreadyExisted("order")) {
+      this.createOrder(this.orderDetailList);
+    }
+    else {
+      this.updateOrder(this.orderDetailList);
+    }
+
+    return this.orderDetail;
+  }
+
+  createOrder(orderDetail: OrderDetail[]): Order {
+    const orderCreated: Order = {
+      ...this.order,
+      id: this.orderId,
+      orderDetails: orderDetail,
+    }
+    localStorage.setItem("order", JSON.stringify(orderCreated));
+
+    return orderCreated;
+  }
+
+  updateOrder(orderDetail: OrderDetail[]): Order {
+    const orderUpdated: Order = {
+      ...this.order,
+      id: this.orderId,
+      orderDetails: orderDetail,
+    }
+    localStorage.setItem("order", JSON.stringify(orderUpdated));
+
+    return orderUpdated;
+  }
+
+  isAlreadyExisted(item: string): boolean {
+    if (!localStorage.getItem(item)) {
+      return false;
+    }
+    return true;
+  }
+
+  setCurrentDate(date: string) {
+    this.currentDate = date;
+    this.setOrderId();
+  }
+
+  private setOrderId() {
+    this.orderId = this.tableId + this.currentDate;
+  }
 }

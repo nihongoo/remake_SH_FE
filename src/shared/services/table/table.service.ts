@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Table } from '../../interfaces/table.interface';
+import {api} from "../../api";
 
 @Injectable({
   providedIn: 'root'
@@ -9,9 +10,7 @@ import { Table } from '../../interfaces/table.interface';
 export class TableService {
 
   constructor(private httpService: HttpClient) { }
-  private apiUrl = 'http://localhost:8080/api/table/tables';
-  
-
+  private apiUrl = api.apiUrl + api.type.table + '/tables';
 
   getTableObservable(): Observable<Table[]>{
     const res = this.httpService.get<Table[]>(this.apiUrl);

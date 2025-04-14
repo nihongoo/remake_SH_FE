@@ -25,7 +25,6 @@ export class HomeComponent implements OnInit {
   ) { }
 
   data: MenuData = {
-    group: [],
     background: []
   };
 
