@@ -9,7 +9,7 @@ import { MatBadgeModule } from '@angular/material/badge';
   styleUrl: './table-list-food.component.scss'
 })
 export class TableListFoodComponent {
-  @Input() foodName = '';
+  @Input() name = '';
   @Input() quantity = 0;
-
+  @Input() id = '';
 }

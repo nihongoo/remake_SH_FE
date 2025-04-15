@@ -22,11 +22,11 @@ export class MenuService {
   }
 
   getAllProducts(): Observable<any> {
-    return this.httpService.get<any>(api.apiUrl + api.type.product + "products");
+    return this.httpService.get<any>(api.apiUrl + api.type.product + "/products");
   }
 
   getAllCategories(): Observable<any> {
-    return this.httpService.get<any>(api.apiUrl + api.type.category + "categories");
+    return this.httpService.get<any>(api.apiUrl + api.type.category + "/categories");
   }
 
 }

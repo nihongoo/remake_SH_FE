@@ -10,12 +10,12 @@
     </div>
     <div class="row">
       <div class="col-6">Thời gian tạo đơn:</div>
-      <div class="col-6">{{ order.createAt | date:'dd-MM-yyy hh:mm:ss'}}</div>
+      <div class="col-6">{{ order.createdAt | date:'dd-MM-yyy hh:mm:ss'}}</div>
     </div>
     <div>
       <div>Danh sách món:</div>
       <ul>
-        @for(each of order.orderDetails;track each.id){
+        @for(each of listOrderDetail;track each.id){
         <li class="row food">
           <p class="col-7 food-info left over-flow">- {{each.product.name_vn}}</p>
           <p class="col-1 food-info midle">x{{each.quantity}}</p>
@@ -30,7 +30,7 @@
     </div>
     <div class="row">
       <samp class="col-7"><cite>Chiết khấu:</cite></samp>
-      <samp class="col-5 money"><cite>{{-discount}} vnd</cite></samp>
+      <samp class="col-5 money"><cite>{{-order.discountPrice}} vnd</cite></samp>
     </div>
     <div class="row">
       <strong class="col-7">Tổng tiền khách phải trả:</strong>

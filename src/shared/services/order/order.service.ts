@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import {ListOrderResponse, Order, OrderResponse} from '../../interfaces/order.interface';
+import {ListOrderResponse, Order, OrderBodyData, OrderDetail, OrderDetailBodyData, OrderDetailResponse, OrderResponse} from '../../interfaces/order.interface';
 import { Observable } from 'rxjs';
 import {api} from "../../api";
 
@@ -12,7 +12,7 @@ export class OrderService {
   constructor(private httpService: HttpClient) {}
 
   getOderObservable(): Observable<ListOrderResponse>{
-    return this.httpService.get<ListOrderResponse>(api.apiUrl + api.type.order + api.method.findByStatus)
+    return this.httpService.get<ListOrderResponse>(api.apiUrl + api.type.order + api.method.findByStatus + `/UNCHECKED`)
   }
   getOderByIdObservable(id: string): Observable<OrderResponse> {
 
@@ -26,4 +26,21 @@ export class OrderService {
   updateOrder(order: Order): Observable<Order> {
     return this.httpService.put<Order>(api.apiUrl + api.type.order + api.method.update + "/" + order.id, order);
   }
+
+  updateOrderById(id: string, orderBody: OrderBodyData): Observable<OrderResponse>{
+    return this.httpService.put<OrderResponse>(api.apiUrl + api.type.order + api.method.update + "/" + id,orderBody)
+  }
+
+  getOrderDetail(orderId: string): Observable<OrderDetailResponse> {
+    return this.httpService.get<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + api.method.findByOrderId + "/" +orderId);
+  }
+
+  getOrderByTableId(tableId: string): Observable<ListOrderResponse>{
+    return this.httpService.get<ListOrderResponse>(api.apiUrl + api.type.order + api.method.findByTableAndStatus + "/" + tableId + "/UNCHECKED")
+  }
+
+  updateOrderDetail(orderDetailId: string, orderDetailBody: OrderDetailBodyData): Observable<OrderDetailResponse> {
+    return this.httpService.put<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + api.method.update + "/" + orderDetailId,orderDetailBody)
+  }
+
 }

@@ -54,8 +54,8 @@ export class ModalComponent implements OnInit {
 
   order: Order = {
     id: "",
-    completeAt: this.date,
-    createAt: this.date,
+    completedAt: this.date,
+    createdAt: this.date,
     finalPrice: 0,
     orderDetails: this.orderDetailList,
     paymentedAt: this.date,
@@ -68,6 +68,7 @@ export class ModalComponent implements OnInit {
       status: 'UNSET'
     },
     totalPrice: 0,
+    discountPrice: 0,
     user: {
       id: '',
       name: '',

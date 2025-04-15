@@ -1,8 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { StaffTableCardComponent } from '../../../components/staff-component/staff-table-card/staff-table-card.component';
-import { MenuService } from '../../../../shared/services/menu.service';
+
 import { CategoryTable } from '../../../../shared/interface';
 import { TableListFoodComponent } from "../../../components/staff-component/table-list-food/table-list-food.component";
+import { TableService } from '../../../../shared/services/table/table.service';
+import { OrderDetail, OrderDetailBodyData } from '../../../../shared/interfaces/order.interface';
+import { OrderService } from '../../../../shared/services/order/order.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-staff-table',
@@ -12,118 +16,96 @@ import { TableListFoodComponent } from "../../../components/staff-component/tabl
   styleUrl: './staff-table.component.scss'
 })
 export class StaffTableComponent implements OnInit {
-  pendingFood = [
-    {
-      name: "Cánh gà chiên mắm",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên mắm1",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên mắm2",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên mắm3",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên mắm4",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên mắm5",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên mắm6",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên mắm7",
-      quantity: 1
-    },
-  ];
 
-  processingFood = [
-    {
-      name: "Cánh gà chiên giòn",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên giòn1",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên giòn2",
-      quantity: 1
-    },
-    {
-      name: "Cánh gà chiên giòn3",
-      quantity: 1
-    },
-  ];
+  tableId: string = '';
 
-  doneFood = [
-    {
-      name: "Bún đậu",
-      quantity: 1
-    },
-    {
-      name: "Bún đậu1",
-      quantity: 1
-    },
-    {
-      name: "Bún đậu2",
-      quantity: 1
-    },
-  ]
-  food: any = this.pendingFood;
+  orderDetailList: OrderDetail[] = [];
+  orderDetailListFilter: OrderDetail[] = [];
   filterButton = 'pending-h';
-  constructor(private readonly menuService: MenuService) {
+  constructor( private tableService: TableService,private orderService: OrderService,private router: Router) {
 
   }
-  tableData:any = [];
-  data: CategoryTable = {
-    _id: '',
-    name: '',
-    level: 0,
-    tables: []
-  }
+  categoryTableList: CategoryTable[] = [];
 
   ngOnInit(): void {
-    this.menuService.getDataTableCateObservable().subscribe(
+    this.tableService.getTableObservable().subscribe(
       (res) => {
-        this.tableData = res;
-        console.log(this.tableData);
-
-      },
-      (err) => {
-        console.error('Error fetching data', err);
+        this.categoryTableList = res.data
       }
-    );
+    )
+    
   }
 
   isModelOpen = false;
-  handleOnClick(id: string) {
+  handleOnClick(tableId: string) {
+    this.tableId = tableId;
     this.isModelOpen = true;
-    console.log(id);
+    console.log(tableId);
+    
+    this.orderService.getOrderByTableId(tableId).subscribe(
+      (res) => {
+        if (res.data!==null) {
+          this.orderService.getOrderDetail(res.data[0].id).subscribe(
+            (res) => {
+              this.orderDetailList = res.data;
+              this.orderDetailListFilter = res.data.filter(f => f.status === "PENDING");
+            }, (err) => {
+              console.log(err);
+              
+            }
+          )
+        }
+      }, (err) => {
+        console.log(err);
+        
+      }
+    )
   }
 
   handleExitModel() {
     this.isModelOpen = false;
+    this.orderDetailList = [];
+    this.orderDetailListFilter = [];
+    
   }
   handleFilterClick(filterName: string) {
     this.filterButton = filterName;
     if (this.filterButton === "pending-h") {
-      this.food = this.pendingFood;
+      this.orderDetailListFilter = this.orderDetailList.filter(f=>f.status==="PENDING");
     }else if(this.filterButton === "processing-h"){
-      this.food = this.processingFood;
+      this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "PROCESSING");
     } else {
-      this.food = this.doneFood;
+      this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "DONE");
     }
+  }
+
+  handleSubmit() {
+    console.log(this.orderDetailListFilter);
+    this.orderDetailListFilter.map(f => {
+      const orderDetailBodyData: OrderDetailBodyData = {
+        id: f.id,
+        orderId: f.orderId,
+        productId: f.product.id,
+        discount: f.discount,
+        note: f.note,
+        quantity: f.quantity,
+        totalPrice: f.totalPrice,
+        status: "PROCESSING",
+      }
+      this.orderService.updateOrderDetail(f.id, orderDetailBodyData).subscribe(
+        (res) => {
+          console.log(res);
+          alert('Xác nhận thành công!')
+          this.router.navigate(['/staff/table']);
+          this.handleExitModel()
+          this.handleOnClick(this.tableId);
+
+        }, (err) => {
+          console.log(err);
+          
+        }
+      )
+    })
   }
 
 }

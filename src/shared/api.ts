@@ -1,3 +1,5 @@
+import { find } from "rxjs";
+
 export const api = {
   backgroundApiUrl: "/MockDataJson/data.json",
   apiUrl: "http://localhost:8080/api",
@@ -20,5 +22,8 @@ export const api = {
     login: "/login",
     register: "/register",
     logout: "/logout",
+    findByOrderId: "/findByOrderId",
+    findByTableAndStatus: "/findByTableAndStatus",
+    
   }
 }

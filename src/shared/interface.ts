@@ -6,17 +6,18 @@ export interface Background {
   name: string
 }
 
-export interface ListCategoryTables {
-  data: CategoryTable[]
+export interface CategoryTableResponse extends ApiResponse {
+  data: CategoryTable[];
 }
+
 export interface CategoryTable{
-  _id: string;
+  id: string;
   name: string;
   level: number;
-  tables: Tables[];
+  table: Tables[];
 }
 export interface Tables{
-  _id: string;
+  id: string;
   name: string;
   status: string;
   categoryId: string;
@@ -37,10 +38,12 @@ export interface ResponseLogin{
   role: string;
 }
 
-export interface ResponseRegister {
-  statusCode: number;
-  message: string;
-  meta: any;
+export interface ResponseRegister extends ApiResponse {
   data: RegisterForm[];
 }
 
+export interface ApiResponse {
+  statuscode: number,
+  message: string,
+  meta: any,
+}
