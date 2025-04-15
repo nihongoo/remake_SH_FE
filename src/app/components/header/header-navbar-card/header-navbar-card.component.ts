@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-header-navbar-card',
@@ -12,4 +12,10 @@ export class HeaderNavbarCardComponent {
   @Input() className = '';
   @Input() name = '';
   @Input() link = '';
+
+  constructor(private router: Router){}
+  logout() {
+    localStorage.clear();
+    this.router.navigate(['/'])
+  }
 }

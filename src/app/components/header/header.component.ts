@@ -43,7 +43,6 @@ export class HeaderComponent implements DoCheck{
       id: 3,
       name: "Đăng xuất",
       className: "bi bi-person-fill",
-      link: "/logout"
     }
   ]
 
@@ -61,7 +60,6 @@ export class HeaderComponent implements DoCheck{
       id: 1,
       name: "Đăng xuất",
       className: "bi bi-person-fill",
-      link: "/logout"
     }
   ]
 

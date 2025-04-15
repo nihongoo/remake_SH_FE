@@ -16,7 +16,6 @@ import { Router } from '@angular/router';
   styleUrl: './staff-table.component.scss'
 })
 export class StaffTableComponent implements OnInit {
-
   tableId: string = '';
 
   orderDetailList: OrderDetail[] = [];
@@ -42,13 +41,16 @@ export class StaffTableComponent implements OnInit {
     this.isModelOpen = true;
     console.log(tableId);
     
+    
     this.orderService.getOrderByTableId(tableId).subscribe(
       (res) => {
         if (res.data!==null) {
           this.orderService.getOrderDetail(res.data[0].id).subscribe(
             (res) => {
               this.orderDetailList = res.data;
-              this.orderDetailListFilter = res.data.filter(f => f.status === "PENDING");
+              if (this.filterButton === "pending-h") {
+                this.orderDetailListFilter = res.data.filter(f => f.status === "PENDING");
+              }
             }, (err) => {
               console.log(err);
               
@@ -66,6 +68,7 @@ export class StaffTableComponent implements OnInit {
     this.isModelOpen = false;
     this.orderDetailList = [];
     this.orderDetailListFilter = [];
+    this.filterButton = "pending-h";
     
   }
   handleFilterClick(filterName: string) {
@@ -97,7 +100,6 @@ export class StaffTableComponent implements OnInit {
           console.log(res);
           alert('Xác nhận thành công!')
           this.router.navigate(['/staff/table']);
-          this.handleExitModel()
           this.handleOnClick(this.tableId);
 
         }, (err) => {
@@ -106,6 +108,20 @@ export class StaffTableComponent implements OnInit {
         }
       )
     })
+  }
+
+
+
+  handleRefresh(filterButton: string) {
+    console.log(filterButton);
+    if (this.filterButton === "pending-h") {
+      this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "PENDING");
+    } else if (this.filterButton === "processing-h") {
+      this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "PROCESSING");
+    } else {
+      this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "DONE");
+    }
+    this.handleOnClick(this.tableId);
   }
 
 }

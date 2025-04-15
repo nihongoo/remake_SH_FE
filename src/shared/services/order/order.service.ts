@@ -43,4 +43,12 @@ export class OrderService {
     return this.httpService.put<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + api.method.update + "/" + orderDetailId,orderDetailBody)
   }
 
+  deleteOrderDetail(orderDetailId: string): Observable<OrderDetailResponse>{
+    return this.httpService.delete<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + api.method.delete + "/" + orderDetailId);
+  }
+
+  getAllOrderDetailByStatus(): Observable<OrderDetailResponse>{
+    return this.httpService.get<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + api.method.findByStatus + "/PROCESSING");
+  }
+
 }

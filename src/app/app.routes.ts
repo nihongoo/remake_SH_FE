@@ -9,7 +9,6 @@ import { StaffOrderComponent } from './pages/staff/staff-order/staff-order.compo
 import { BillComponent } from './pages/staff/staff-order/bill/bill.component';
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
 import { StaffDashboardComponent } from './pages/staff/staff-dashboard/staff-dashboard.component';
-import { LogoutComponent } from './pages/logout/logout.component';
 
 export const routes: Routes = [
     {
@@ -55,8 +54,4 @@ export const routes: Routes = [
         path: 'kitchen',
         component: KitchenComponent
     },
-    {
-        path: 'logout',
-        component: LogoutComponent
-    }
 ];

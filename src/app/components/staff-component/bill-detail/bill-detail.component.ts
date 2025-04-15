@@ -1,9 +1,10 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
-import { Order, OrderDetail } from '../../../../shared/interfaces/order.interface';
+import { Order, OrderBodyData, OrderDetail } from '../../../../shared/interfaces/order.interface';
 import { DatePipe } from '@angular/common';
 import { Table } from '../../../../shared/interfaces/table.interface';
 import { Product } from '../../../../shared/interfaces/product.interface';
 import { OrderService } from '../../../../shared/services/order/order.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-bill-detail',
@@ -12,8 +13,8 @@ import { OrderService } from '../../../../shared/services/order/order.service';
   templateUrl: './bill-detail.component.html',
   styleUrl: './bill-detail.component.scss'
 })
-export class BillDetailComponent implements OnChanges{
-  
+export class BillDetailComponent implements OnChanges {
+
   @Input() order: Order = {
     id: "",
     table: {
@@ -40,16 +41,16 @@ export class BillDetailComponent implements OnChanges{
     status: "CHECKED",
     orderDetails: []
   };
-  
+
   table: Table = {
     id: "",
     name: "",
     category: "NORMAL",
     status: "UNSET"
   }
-  
+
   listOrderDetail: OrderDetail[] = [];
-  
+
   orderDetail: OrderDetail = {
     id: "",
     orderId: "",
@@ -76,20 +77,17 @@ export class BillDetailComponent implements OnChanges{
     note: "",
     status: 'PROCESSING'
   }
-  
-  
-  constructor(private orderService: OrderService){}
-  
+
+
+  constructor(private orderService: OrderService, private router: Router) { }
+
   ngOnChanges(changes: SimpleChanges): void {
-    changes['order'];
-    
     this.table = this.order.table;
     console.log("order:", this.order);
     if (this.order.id !== "") {
       this.orderService.getOrderDetail(this.order.id).subscribe(
         (res) => {
-          this.listOrderDetail = res.data;
-          console.log(this.listOrderDetail);
+          this.listOrderDetail = res.data;    
         }
       )
     }

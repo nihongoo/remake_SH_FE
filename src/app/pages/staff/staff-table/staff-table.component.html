@@ -5,7 +5,7 @@
     <div><b>{{categoryTable.name}}</b></div>
     @for (table of categoryTable.table;track table.id) {
     <button class="btn-table" (click)="handleOnClick(table.id)">
-        <app-staff-table-card class="table-card col-4 mt-3"  name="{{ table.name }}" />
+        <app-staff-table-card class="table-card col-4 mt-3" [id]="table.id" name="{{ table.name }}" />
     </button>
     }
     <hr>
@@ -21,7 +21,7 @@
 
           @for(orderDetail of orderDetailListFilter;track orderDetail.id){
   
-            <app-table-list-food [id]="orderDetail.id" [name]="orderDetail.product.name_en" [quantity]="orderDetail.quantity  "/>
+            <app-table-list-food (resfresh)="handleRefresh($event)"  [id]="orderDetail.id" [name]="orderDetail.product.name_en" [quantity]="orderDetail.quantity  "/>
           }
         </ul>
       </div>

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { BillDetailComponent } from "../../../../components/staff-component/bill-detail/bill-detail.component";
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrderService } from '../../../../../shared/services/order/order.service';
-import { Order, OrderBodyData, OrderDetail } from '../../../../../shared/interfaces/order.interface';
+import { Order, OrderBodyData } from '../../../../../shared/interfaces/order.interface';
 
 
 @Component({
@@ -85,7 +85,7 @@ export class BillComponent implements OnInit {
       paymentMethod: this.order.paymentMethod,
       createdAt: this.order.createdAt,
       paymentedAt: this.order.paymentedAt,
-      completedAt: this.order.completedAt,
+      completedAt: new Date(),
       status: "CHECKED"
     }
     this.orderService.updateOrderById(orderId, orderBodyData).subscribe(
