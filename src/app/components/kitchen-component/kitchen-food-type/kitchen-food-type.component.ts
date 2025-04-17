@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output, output } from '@angular/core';
 import { KitchenListFoodModelComponent } from "./kitchen-list-food-model/kitchen-list-food-model.component";
+import { OrderDetail, OrderDetailGroupBy } from '../../../../shared/interfaces/order.interface';
 
 @Component({
   selector: 'app-kitchen-food-type',
@@ -9,8 +10,16 @@ import { KitchenListFoodModelComponent } from "./kitchen-list-food-model/kitchen
   styleUrl: './kitchen-food-type.component.scss'
 })
 export class KitchenFoodTypeComponent {
+  @Output() refreshToKitchen = new EventEmitter()
+  refresh() {
+    this.refreshToKitchen.emit();
+  }
 
-  @Input() foodType: any;
+  @Input() orderDetailList: OrderDetailGroupBy = {
+    name: "",
+    data: [],
+    quantity: 0
+  };
 
   isModelOpen = false;
   open = '';

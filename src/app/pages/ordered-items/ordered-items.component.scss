@@ -3,6 +3,21 @@
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+  .filter-order{
+    background-color: #132052;
+    color: #ffffff;
+    .btn-1{
+      height: 6vh;
+      align-content: center;
+    }
+    .btn-2{
+      height: 6vh;
+      align-content: center;
+    }
+    .border-highlight{
+      border: #ffffff 1px solid;
+    }
+  }
   .ordered-items-body{
     margin-bottom: 20vh;
   }

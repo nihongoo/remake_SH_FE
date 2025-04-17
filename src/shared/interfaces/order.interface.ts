@@ -66,3 +66,9 @@ export interface OrderDetailBodyData{
   note?: string;
   status: OrderDetailType;
 }
+
+export interface OrderDetailGroupBy{
+  name: string;
+  data: OrderDetail[];
+  quantity: number;
+}

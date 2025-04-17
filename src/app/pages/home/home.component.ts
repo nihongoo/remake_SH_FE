@@ -97,6 +97,8 @@ export class HomeComponent implements OnInit {
         this.products = res.data;
       }
     )
+
+    
   }
 
   handleGroupCategories () {

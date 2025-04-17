@@ -29,18 +29,23 @@ export class HeaderComponent implements DoCheck{
   staffFuction = [
     {
       id: 1,
+      name: "Dashboard",
+      link: "/staff"
+    },
+    {
+      id: 2,
       name: "Bàn",
       className: "fa-solid fa-utensils",
       link: "/staff/table"
     },
     {
-      id: 2,
+      id: 3,
       name: "Đơn",
       className: "bi bi-card-checklist",
       link: "/staff/order"
     },
     {
-      id: 3,
+      id: 4,
       name: "Đăng xuất",
       className: "bi bi-person-fill",
     }

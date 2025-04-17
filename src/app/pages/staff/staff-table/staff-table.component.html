@@ -21,7 +21,7 @@
 
           @for(orderDetail of orderDetailListFilter;track orderDetail.id){
   
-            <app-table-list-food (resfresh)="handleRefresh($event)"  [id]="orderDetail.id" [name]="orderDetail.product.name_en" [quantity]="orderDetail.quantity  "/>
+            <app-table-list-food (resfresh)="handleRefresh($event)" [filterType]="filterButton" [id]="orderDetail.id" [name]="orderDetail.product.name_en" [quantity]="orderDetail.quantity  "/>
           }
         </ul>
       </div>

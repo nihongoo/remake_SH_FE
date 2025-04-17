@@ -3,6 +3,7 @@ import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { Product } from "../../../shared/interfaces/product.interface";
 import {OrderService} from "../../../shared/services/order/order.service";
 import {Order, OrderDetail} from "../../../shared/interfaces/order.interface";
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-modal',
@@ -15,7 +16,8 @@ export class ModalComponent implements OnInit {
 
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public product: Product,
-    private readonly orderService: OrderService
+    private readonly orderService: OrderService,
+    private route: ActivatedRoute
   ) {}
 
   date: Date = new Date();
@@ -24,11 +26,9 @@ export class ModalComponent implements OnInit {
 
   quantity: number = 1;
 
-  tableId: string = "VIP";
+  tableId: string = "";
 
   orderId: string = "";
-
-  orderDetailId: string = (Math.floor(Math.random() *10)).toString();
 
   orderDetailList: OrderDetail[] = [];
 
@@ -83,10 +83,21 @@ export class ModalComponent implements OnInit {
     const year = this.date.getFullYear();
     const month = (this.date.getMonth() + 1).toString().padStart(2, '0');
     const day = this.date.getDate().toString().padStart(2, '0');
+    const time = this.date.getTime().toString()
+    this.tableId = this.route.snapshot.queryParamMap.get('tableId')|| "";
 
-    this.currentDate = year + month + day;
+    this.currentDate = year + month + day + time;
 
     this.setCurrentDate(this.currentDate);
+    if (!this.isAlreadyExisted("orderDetail")) {
+      localStorage.setItem("orderDetail", JSON.stringify([]));
+    }
+    if (!this.isAlreadyExisted("orderId")) {
+      localStorage.setItem("orderId", this.orderId);
+    }
+    if (!this.isAlreadyExisted("tableId")) {
+      localStorage.setItem("tableId",this.tableId)
+    }
   }
 
   handleQuantityChange(id: string): number {
@@ -102,53 +113,68 @@ export class ModalComponent implements OnInit {
     return this.quantity;
   }
 
-  handleClick():void {
+  handleClick(): void {
     this.createOrderDetail(this.product, this.quantity);
   }
 
-  createOrderDetail(product: Product, quantity: number): OrderDetail {
-    const orderDetail: OrderDetail = {
-      id: this.orderDetailId,
-      orderId: this.orderId,
-      product: product,
-      quantity: quantity,
-      status: "PENDING",
-      totalPrice: quantity * product.price
+  createOrderDetail(product: Product, quantity: number) {
+    const listString = localStorage.getItem("orderDetail");
+    const orderId = localStorage.getItem("orderId");
+    if (listString===null||orderId===null) {
+      return;
     }
-
-    this.orderDetailList.push(orderDetail);
-
-    if (!this.isAlreadyExisted("order")) {
-      this.createOrder(this.orderDetailList);
+    const list = JSON.parse(listString);
+    this.orderDetailList = list;
+    
+    let isProductExist = false;
+    this.orderDetailList.map((orderDetail) => {
+      if (orderDetail.product.id === product.id) {
+        isProductExist = true;
+        return;
+      }
+    })
+    if (!isProductExist) {
+      
+      const orderDetailId = Date.now().toString();
+      const orderDetail: OrderDetail = {
+        id: orderDetailId,
+        orderId: orderId,
+        product: product,
+        quantity: quantity,
+        status: "PENDING",
+        totalPrice: quantity * product.price
+      }
+  
+      this.orderDetailList.push(orderDetail);
+      localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
+    } else {
+      this.orderDetailList.map(orderDetail => {
+        if (orderDetail.product.id === product.id) {
+          orderDetail.quantity += quantity
+        }
+      })
+      localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
+      
     }
-    else {
-      this.updateOrder(this.orderDetailList);
-    }
-
-    return this.orderDetail;
+    
+    console.log(this.orderDetailList);
+    
   }
 
-  createOrder(orderDetail: OrderDetail[]): Order {
-    const orderCreated: Order = {
-      ...this.order,
-      id: this.orderId,
-      orderDetails: orderDetail,
-    }
-    localStorage.setItem("order", JSON.stringify(orderCreated));
+  // createOrder(orderDetail: OrderDetail[]) {
+  //   this.tableId = this.route.snapshot.queryParamMap.get('tableId') || "";
+  // }
 
-    return orderCreated;
-  }
+  // updateOrder(orderDetail: OrderDetail[]): Order {
+  //   const orderUpdated: Order = {
+  //     ...this.order,
+  //     id: this.orderId,
+  //     orderDetails: orderDetail,
+  //   }
+  //   localStorage.setItem("order", JSON.stringify(orderUpdated));
 
-  updateOrder(orderDetail: OrderDetail[]): Order {
-    const orderUpdated: Order = {
-      ...this.order,
-      id: this.orderId,
-      orderDetails: orderDetail,
-    }
-    localStorage.setItem("order", JSON.stringify(orderUpdated));
-
-    return orderUpdated;
-  }
+  //   return orderUpdated;
+  // }
 
   isAlreadyExisted(item: string): boolean {
     if (!localStorage.getItem(item)) {
@@ -163,6 +189,7 @@ export class ModalComponent implements OnInit {
   }
 
   private setOrderId() {
+    this.tableId = this.route.snapshot.queryParamMap.get('tableId')||""
     this.orderId = this.tableId + this.currentDate;
   }
 }

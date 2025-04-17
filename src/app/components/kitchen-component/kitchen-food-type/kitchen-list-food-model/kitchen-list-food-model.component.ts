@@ -1,4 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { OrderDetail, OrderDetailBodyData } from '../../../../../shared/interfaces/order.interface';
+import { OrderService } from '../../../../../shared/services/order/order.service';
 
 @Component({
   selector: 'app-kitchen-list-food-model',
@@ -8,11 +10,61 @@ import { Component, Input } from '@angular/core';
   styleUrl: './kitchen-list-food-model.component.scss'
 })
 export class KitchenListFoodModelComponent {
-  @Input() table: any;
+
+  constructor(private orderService: OrderService){}
+
+  @Output() refresh = new EventEmitter()
+  @Input() orderDetail: OrderDetail = {
+    id: "",
+    orderId: "",
+    quantity: 0,
+    product: {
+      id: "",
+      category: {
+        id: "",
+        name_en: "",
+        name_vn: "",
+        category: undefined,
+      },
+      name_en: "",
+      name_vn: "",
+      price: 0,
+      status: true,
+      description_en: "",
+      description_vn: "",
+      image: "",
+      unit: undefined,
+      weight: undefined
+    },
+    totalPrice: 0,
+    discount: 0,
+    note: undefined,
+    status: "PROCESSING"
+  };
   open = "";
   openArrow = ""
-  handleSubmit(id: string) {
-    console.log("submit",id);
+  handleSubmit(orderDetail: OrderDetail) {
+    console.log("submit", orderDetail);
+    const orderDetailBodyData: OrderDetailBodyData = {
+      id: orderDetail.id,
+      orderId: orderDetail.orderId,
+      productId: orderDetail.product.id,
+      discount: orderDetail.discount,
+      note: orderDetail.note,
+      quantity: orderDetail.quantity,
+      totalPrice: orderDetail.totalPrice,
+      status: "DONE",
+    }
+    this.orderService.updateOrderDetail(orderDetail.id, orderDetailBodyData).subscribe(
+      (res) => {
+        console.log(res);
+        this.refresh.emit()
+
+      }, (err) => {
+        console.log(err);
+
+      }
+    )
     
   }
   handleClick() {

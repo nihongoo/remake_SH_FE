@@ -43,49 +43,21 @@ export class TableListFoodComponent {
   @Input() quantity = 0;
   @Input() id = '';
   @Output() resfresh = new EventEmitter<string>();
+  @Input() filterType = ""
 
   constructor(private orderService: OrderService, private router: Router){}
   handleDelete() {
-    this.orderService.deleteOrderDetail(this.id).subscribe(
-      (res) => {
-        const orderBodyData: OrderBodyData = {
-          id: this.order.id,
-          tableId: this.order.table.id,
-          userId: "67ef64b4cb41160882da5002",
-          totalPrice: this.order.totalPrice,
-          discountPrice: this.order.discountPrice,
-          finalPrice: this.order.finalPrice,
-          paymentMethod: this.order.paymentMethod,
-          createdAt: this.order.createdAt,
-          paymentedAt: this.order.paymentedAt,
-          completedAt: this.order.completedAt,
-          status: this.order.status
-        }
-        let discount = 0;
-        let total = 0;
-        this.listOrderDetail.map(item => {
-          discount += item.discount!
-          total += item.totalPrice
-        })
-        orderBodyData.discountPrice = discount;
-        orderBodyData.totalPrice = total;
-        orderBodyData.finalPrice = total - discount;
-        this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
-          (res) => {
-            console.log(res);
-          }, (err) => {
-            console.log(err);
+    this.resfresh.emit(this.filterType)
+    // this.orderService.deleteOrderDetail(this.id).subscribe(
+    //   (res) => {
 
-          }
-        )
-
-        this.resfresh.emit()
+    //     this.resfresh.emit(this.filterType)
         
         
-      }, (err) => {
-        console.log(err);
-      }
-    );
+    //   }, (err) => {
+    //     console.log(err);
+    //   }
+    // );
   }
 
 }

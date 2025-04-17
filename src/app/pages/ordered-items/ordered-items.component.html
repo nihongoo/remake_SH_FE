@@ -1,12 +1,12 @@
 <div class="ordered-items-container">
+  <div class="filter-order d-flex" >
+    <div class="col-6 text-center btn-1 border-highlight" (click)="handleFilterClick('non-ordered')">Các món chưa đặt</div>
+    <div class="col-6 text-center btn-2 border-highlight" (click)="handleFilterClick('ordered')">Các món đã đặt</div>
+  </div>
   <div class="ordered-items-body">
-    <app-card></app-card>
-    <app-card [processing]="true"></app-card>
-    <app-card></app-card>
-    <app-card></app-card>
-    <app-card></app-card>
-    <app-card></app-card>
-    <app-card></app-card>
+    @for(orderDetail of termOrderDetailList;track orderDetail.id){
+      <app-card [orderDetail]="orderDetail"></app-card>
+    }
   </div>
 
   <div class="ordered-items-footer pb-5">
@@ -15,7 +15,7 @@
       <div class="col-6 d-flex justify-content-center">
         <div>
           <p><b>Tổng tiền:</b></p>
-          <p><b>125.000 vnd</b></p>
+          <p><b>{{total}} vnd</b></p>
         </div>
       </div>
       <div class="col-6 d-flex justify-content-center">

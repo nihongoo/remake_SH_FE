@@ -1,19 +1,19 @@
 <mat-card appearance="outlined" class="card-order">
   <mat-card-header>
     <mat-card-title class="title"
-      ><b>Gorgonzola Piccante 1/8 Pasteurized</b></mat-card-title
+      ><b>{{orderDetail.product.name_en}}</b></mat-card-title
     >
   </mat-card-header>
   <mat-card-content class="row my-2 d-flex">
     <div class="col-6">
       <p>Tổng:</p>
-      <span><b>125.000 vnd</b></span>
+      <span><b>{{orderDetail.totalPrice}}</b></span>
     </div>
     <div class="col-6 text-center">
       <p>Số lượng:</p>
       <div class="d-flex gap-3 justify-content-center">
         <i class="bi bi-plus-circle-fill" [hidden]="processing"></i>
-        <span>1</span>
+        <span>{{orderDetail.quantity}}</span>
         <i class="bi bi-dash-circle-fill" [hidden]="processing"></i>
       </div>
     </div>

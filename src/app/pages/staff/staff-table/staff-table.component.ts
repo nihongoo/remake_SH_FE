@@ -4,7 +4,7 @@ import { StaffTableCardComponent } from '../../../components/staff-component/sta
 import { CategoryTable } from '../../../../shared/interface';
 import { TableListFoodComponent } from "../../../components/staff-component/table-list-food/table-list-food.component";
 import { TableService } from '../../../../shared/services/table/table.service';
-import { OrderDetail, OrderDetailBodyData } from '../../../../shared/interfaces/order.interface';
+import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData } from '../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { Router } from '@angular/router';
 
@@ -17,6 +17,32 @@ import { Router } from '@angular/router';
 })
 export class StaffTableComponent implements OnInit {
   tableId: string = '';
+  order: Order = {
+    id: "",
+    completedAt: new Date(),
+    createdAt: new Date(),
+    finalPrice: 0,
+    orderDetails: [],
+    paymentedAt: new Date(),
+    paymentMethod: "TRANSFER",
+    status: "UNCHECKED",
+    table: {
+      id: '',
+      name: '',
+      category: 'VIP',
+      status: 'UNSET'
+    },
+    totalPrice: 0,
+    discountPrice: 0,
+    user: {
+      id: '',
+      name: '',
+      email: '',
+      password: '',
+      phone: '',
+      role: 'STAFF'
+    }
+  }
 
   orderDetailList: OrderDetail[] = [];
   orderDetailListFilter: OrderDetail[] = [];
@@ -39,23 +65,30 @@ export class StaffTableComponent implements OnInit {
   handleOnClick(tableId: string) {
     this.tableId = tableId;
     this.isModelOpen = true;
-    console.log(tableId);
     
     
     this.orderService.getOrderByTableId(tableId).subscribe(
       (res) => {
         if (res.data!==null) {
+          this.order = res.data[0]
           this.orderService.getOrderDetail(res.data[0].id).subscribe(
             (res) => {
               this.orderDetailList = res.data;
+              let typeFilter = ""
               if (this.filterButton === "pending-h") {
-                this.orderDetailListFilter = res.data.filter(f => f.status === "PENDING");
+                typeFilter="PENDING"
+              } else if (this.filterButton === "processing-h") {
+                typeFilter = "PROCESSING"
+              } else if (this.filterButton === "done-h") {
+                typeFilter = "DONE"
               }
+              this.orderDetailListFilter = res.data.filter(f => f.status === typeFilter);
             }, (err) => {
               console.log(err);
               
             }
           )
+          console.log("order",this.order);
         }
       }, (err) => {
         console.log(err);
@@ -122,6 +155,29 @@ export class StaffTableComponent implements OnInit {
       this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "DONE");
     }
     this.handleOnClick(this.tableId);
+    
+    
+    // const orderBodyData: OrderBodyData = {
+    //   id: this.order.id,
+    //   tableId: this.order.table.id,
+    //   userId: "67ef64b4cb41160882da5002",
+    //   totalPrice: this.order.totalPrice,
+    //   discountPrice: this.order.discountPrice,
+    //   finalPrice: 0,
+    //   paymentMethod: this.order.paymentMethod,
+    //   createdAt: this.order.createdAt,
+    //   paymentedAt: this.order.paymentedAt,
+    //   completedAt: this.order.completedAt,
+    //   status: this.order.status
+    // }
+    // this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
+    //   (res) => {
+    //     console.log(res);
+    //   }, (err) => {
+    //     console.log(err);
+
+    //   }
+    // )
   }
 
 }

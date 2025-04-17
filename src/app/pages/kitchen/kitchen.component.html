@@ -3,7 +3,7 @@
     <h4 class="text-center">Danh sách món</h4>
 </div>
 <div>
-  @for(foodType of listFood;track foodType.id){
-  <app-kitchen-food-type [foodType]="foodType" />
+  @for(orderDetailList of orderDetailListGroupBy;track orderDetailList.name){
+  <app-kitchen-food-type (refreshToKitchen)="handleRefresh()" [orderDetailList]="orderDetailList" />
   }
 </div>
