@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { BillDetailComponent } from "../../../../components/staff-component/bill-detail/bill-detail.component";
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrderService } from '../../../../../shared/services/order/order.service';
-import { Order, OrderBodyData } from '../../../../../shared/interfaces/order.interface';
+import { Order, OrderBodyData, OrderDetail } from '../../../../../shared/interfaces/order.interface';
 
 
 @Component({
@@ -42,31 +42,29 @@ export class BillComponent implements OnInit {
     orderDetails: []
   };
 
+  listOrderDetail: OrderDetail[] = [];
+
   constructor(private route: ActivatedRoute, private orderService: OrderService,private router: Router) {
 
   }
 
   ngOnInit(): void {
-    if (this.route.snapshot.paramMap.get('id') === null) {
-      console.log("no params");
+    const id = this.route.snapshot.paramMap.get('id')
+    if (id) {
+      this.orderService.getOderByIdObservable(id).subscribe(
+        (res) => {
+          this.order = res.data
+          console.log(this.order);
+          this.getOrderDetail(this.order.id)
+        },
+        (err) => {
+          console.log(err);
+
+        }
+      )
     } else {
-      const id = this.route.snapshot.paramMap.get('id')
-      if (id) {
-        this.orderService.getOderByIdObservable(id).subscribe(
-          (res) => {
-            this.order = res.data
-            console.log(this.order);
-            
-          },
-          (err) => {
-            console.log(err);
-            
-          }
-        )
-      } else {
-        console.log("id is null");
-        
-      }
+      console.log("id is null");
+
     }
 
   }
@@ -74,7 +72,7 @@ export class BillComponent implements OnInit {
   
 
   
-  handleSubmit(orderId: any) {
+  handleSubmit(orderId: string) {
     const orderBodyData: OrderBodyData = {
       id: orderId,
       tableId: this.order.table.id,
@@ -136,6 +134,17 @@ export class BillComponent implements OnInit {
       }
     );
 
+  }
+
+  getOrderDetail(orderId: string) {
+    this.orderService.getOrderDetail(orderId).subscribe(
+      (res) => {
+        this.listOrderDetail = res.data
+      }, (err) => {
+        console.log(err);
+        
+      }
+    )
   }
 
 }

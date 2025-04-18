@@ -50,10 +50,7 @@ export class TableListFoodComponent {
     this.resfresh.emit(this.filterType)
     // this.orderService.deleteOrderDetail(this.id).subscribe(
     //   (res) => {
-
     //     this.resfresh.emit(this.filterType)
-        
-        
     //   }, (err) => {
     //     console.log(err);
     //   }

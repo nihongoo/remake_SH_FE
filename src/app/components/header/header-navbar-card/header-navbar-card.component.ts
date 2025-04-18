@@ -15,7 +15,8 @@ export class HeaderNavbarCardComponent {
 
   constructor(private router: Router){}
   logout() {
-    localStorage.clear();
+    localStorage.removeItem('role');
+    localStorage.removeItem('token');
     this.router.navigate(['/'])
   }
 }

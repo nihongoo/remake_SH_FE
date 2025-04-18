@@ -12,7 +12,15 @@ import { HeaderNavbarCardComponent } from "./header-navbar-card/header-navbar-ca
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
-export class HeaderComponent implements DoCheck{
+export class HeaderComponent implements DoCheck, OnInit{
+  orderDetail: any[] = [];
+  orderDetailNumber: number = 0;
+  ngOnInit(): void {
+    const orderDetailString = localStorage.getItem("orderDetail") || "[]";
+    this.orderDetail = JSON.parse(orderDetailString);
+    this.orderDetail.map(f => this.orderDetailNumber++);
+  }
+
   role = localStorage.getItem('role');
   ngDoCheck(): void {
     if (localStorage.getItem('role')==="STAFF") {
@@ -71,11 +79,7 @@ export class HeaderComponent implements DoCheck{
 
   isModelOpen = false;
   handleClickNavbar() {
-    if (!this.isModelOpen) {
-      this.isModelOpen = true;
-    } else {
-      this.isModelOpen = false;
-    }
+    this.isModelOpen = true;
   }
   languages: string[] = ["EN", "VN"];
   language = this.languages[0];
@@ -83,4 +87,9 @@ export class HeaderComponent implements DoCheck{
   onDropdownChange(value: string) {
     this.language = value
   }
+  handleMouseLeave() {
+    this.isModelOpen = false;
+    
+  }
+
 }

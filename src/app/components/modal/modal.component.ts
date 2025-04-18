@@ -151,6 +151,7 @@ export class ModalComponent implements OnInit {
       this.orderDetailList.map(orderDetail => {
         if (orderDetail.product.id === product.id) {
           orderDetail.quantity += quantity
+          orderDetail.totalPrice = orderDetail.quantity*product.price
         }
       })
       localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));

@@ -3,11 +3,19 @@
     <div class="col-6 text-center btn-1 border-highlight" (click)="handleFilterClick('non-ordered')">Các món chưa đặt</div>
     <div class="col-6 text-center btn-2 border-highlight" (click)="handleFilterClick('ordered')">Các món đã đặt</div>
   </div>
-  <div class="ordered-items-body">
-    @for(orderDetail of termOrderDetailList;track orderDetail.id){
-      <app-card [orderDetail]="orderDetail"></app-card>
-    }
-  </div>
+  @if(filterType==="non-ordered"){
+    <div class="ordered-items-body">
+      @for(orderDetail of termOrderDetailList;track orderDetail.id){
+        <app-card (refresh)="handleRefresh()" [orderDetailList]="termOrderDetailList" [orderDetail]="orderDetail" [processing]="orderDetail.status==='PROCESSING'"></app-card>
+      }
+    </div>
+  }@else{
+    <div class="ordered-items-body">
+      @for(orderDetail of orderDetailList;track orderDetail.id){
+        <app-card (refresh)="handleRefresh()" [order]="orderResponse.data" [orderDetail]="orderDetail" [processing]="orderDetail.status==='PROCESSING'"></app-card>
+      }
+    </div>
+  }
 
   <div class="ordered-items-footer pb-5">
     <hr class="divider" />

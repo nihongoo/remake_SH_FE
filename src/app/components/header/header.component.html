@@ -1,7 +1,7 @@
 <div class="container">
   <div class="row">
     <div class="col">
-      <i class="bi bi-list" style="font-size: 30px" (click)="handleClickNavbar()"></i>
+      <i class="bi bi-list" style="font-size: 30px" (click)="handleClickNavbar()" (mouseout)="handleMouseLeave()"></i>
       <button class="home" [routerLink]="['/']">
         <img src="SafeHouseHomeIcon.png" alt="safehouseIcon.png">
       </button>
@@ -23,7 +23,7 @@
 
       <button [routerLink]="['/orderedItems']">
         <img class="img-fluid" src="restaurant.png" alt="restaurant.png">
-        <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+        <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">{{orderDetailNumber}}</span>
       </button>
 
     </div>

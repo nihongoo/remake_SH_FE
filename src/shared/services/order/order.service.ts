@@ -16,11 +16,11 @@ export class OrderService {
   }
   getOderByIdObservable(id: string): Observable<OrderResponse> {
 
-    return this.httpService.get<OrderResponse>(api.apiUrl + api.type.order + api.method.findById + `/${id}`);
+    return this.httpService.get<OrderResponse>(api.apiUrl + api.type.order + api.method.findById + "/" +id);
   }
 
-  createOrder(order: Order): Observable<Order> {
-    return this.httpService.post<Order>(api.apiUrl + api.type.order + api.method.create, order);
+  createOrder(order: OrderBodyData): Observable<OrderResponse> {
+    return this.httpService.post<OrderResponse>(api.apiUrl + api.type.order + api.method.create, order);
   }
 
   updateOrder(order: Order): Observable<Order> {
@@ -49,6 +49,10 @@ export class OrderService {
 
   getAllOrderDetailByStatus(): Observable<OrderDetailResponse>{
     return this.httpService.get<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + api.method.findByStatus + "/PROCESSING");
+  }
+
+  createOrderDetail(orderDetailList: OrderDetailBodyData[]): Observable<OrderDetailResponse>{
+    return this.httpService.post<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + api.method.create,orderDetailList);
   }
 
 }

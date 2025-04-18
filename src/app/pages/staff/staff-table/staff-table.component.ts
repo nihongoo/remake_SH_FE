@@ -47,7 +47,7 @@ export class StaffTableComponent implements OnInit {
   orderDetailList: OrderDetail[] = [];
   orderDetailListFilter: OrderDetail[] = [];
   filterButton = 'pending-h';
-  constructor( private tableService: TableService,private orderService: OrderService,private router: Router) {
+  constructor(private tableService: TableService, private orderService: OrderService, private router: Router) {
 
   }
   categoryTableList: CategoryTable[] = [];
@@ -58,25 +58,25 @@ export class StaffTableComponent implements OnInit {
         this.categoryTableList = res.data
       }
     )
-    
+
   }
 
   isModelOpen = false;
   handleOnClick(tableId: string) {
     this.tableId = tableId;
     this.isModelOpen = true;
-    
-    
+
+
     this.orderService.getOrderByTableId(tableId).subscribe(
       (res) => {
-        if (res.data!==null) {
+        if (res.data !== null) {
           this.order = res.data[0]
           this.orderService.getOrderDetail(res.data[0].id).subscribe(
             (res) => {
               this.orderDetailList = res.data;
               let typeFilter = ""
               if (this.filterButton === "pending-h") {
-                typeFilter="PENDING"
+                typeFilter = "PENDING"
               } else if (this.filterButton === "processing-h") {
                 typeFilter = "PROCESSING"
               } else if (this.filterButton === "done-h") {
@@ -85,14 +85,14 @@ export class StaffTableComponent implements OnInit {
               this.orderDetailListFilter = res.data.filter(f => f.status === typeFilter);
             }, (err) => {
               console.log(err);
-              
+
             }
           )
-          console.log("order",this.order);
+          console.log("order", this.order);
         }
       }, (err) => {
         console.log(err);
-        
+
       }
     )
   }
@@ -102,13 +102,13 @@ export class StaffTableComponent implements OnInit {
     this.orderDetailList = [];
     this.orderDetailListFilter = [];
     this.filterButton = "pending-h";
-    
+
   }
   handleFilterClick(filterName: string) {
     this.filterButton = filterName;
     if (this.filterButton === "pending-h") {
-      this.orderDetailListFilter = this.orderDetailList.filter(f=>f.status==="PENDING");
-    }else if(this.filterButton === "processing-h"){
+      this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "PENDING");
+    } else if (this.filterButton === "processing-h") {
       this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "PROCESSING");
     } else {
       this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "DONE");
@@ -131,16 +131,14 @@ export class StaffTableComponent implements OnInit {
       this.orderService.updateOrderDetail(f.id, orderDetailBodyData).subscribe(
         (res) => {
           console.log(res);
-          alert('Xác nhận thành công!')
-          this.router.navigate(['/staff/table']);
-          this.handleOnClick(this.tableId);
-
         }, (err) => {
           console.log(err);
-          
+
         }
       )
     })
+    this.router.navigate(['/staff/table']);
+    this.handleOnClick(this.tableId);
   }
 
 
@@ -155,29 +153,42 @@ export class StaffTableComponent implements OnInit {
       this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "DONE");
     }
     this.handleOnClick(this.tableId);
-    
-    
-    // const orderBodyData: OrderBodyData = {
-    //   id: this.order.id,
-    //   tableId: this.order.table.id,
-    //   userId: "67ef64b4cb41160882da5002",
-    //   totalPrice: this.order.totalPrice,
-    //   discountPrice: this.order.discountPrice,
-    //   finalPrice: 0,
-    //   paymentMethod: this.order.paymentMethod,
-    //   createdAt: this.order.createdAt,
-    //   paymentedAt: this.order.paymentedAt,
-    //   completedAt: this.order.completedAt,
-    //   status: this.order.status
-    // }
-    // this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
-    //   (res) => {
-    //     console.log(res);
-    //   }, (err) => {
-    //     console.log(err);
 
-    //   }
-    // )
+    this.orderService.getOrderDetail(this.order.id).subscribe(
+      (res) => {
+        let total = 0;
+        let discount = 0;
+        res.data.map(orderDetail => {
+          if (orderDetail.discount) {
+            discount += orderDetail.discount
+          }
+          total += orderDetail.totalPrice
+        })
+        const orderBodyData: OrderBodyData = {
+          id: this.order.id,
+          tableId: this.order.table.id,
+          userId: this.order.user.id,
+          totalPrice: total,
+          discountPrice: discount,
+          finalPrice: total - discount,
+          paymentMethod: this.order.paymentMethod,
+          createdAt: this.order.createdAt,
+          paymentedAt: this.order.paymentedAt,
+          completedAt: this.order.completedAt,
+          status: this.order.status
+        }
+        this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
+          (res) => {
+            console.log(res);
+          }, (err) => {
+            console.log(err);
+
+          }
+        )
+
+      }
+    )
+    
   }
 
 }

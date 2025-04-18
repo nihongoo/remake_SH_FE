@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Order, OrderBodyData, OrderDetail } from '../../../../shared/interfaces/order.interface';
 import { DatePipe } from '@angular/common';
 import { Table } from '../../../../shared/interfaces/table.interface';
@@ -13,7 +13,7 @@ import { Router } from '@angular/router';
   templateUrl: './bill-detail.component.html',
   styleUrl: './bill-detail.component.scss'
 })
-export class BillDetailComponent implements OnChanges {
+export class BillDetailComponent {
 
   @Input() order: Order = {
     id: "",
@@ -42,54 +42,6 @@ export class BillDetailComponent implements OnChanges {
     orderDetails: []
   };
 
-  table: Table = {
-    id: "",
-    name: "",
-    category: "NORMAL",
-    status: "UNSET"
-  }
-
-  listOrderDetail: OrderDetail[] = [];
-
-  orderDetail: OrderDetail = {
-    id: "",
-    orderId: "",
-    product: {
-      id: "",
-      category: {
-        id: "",
-        name_en: "",
-        name_vn: "",
-        category: undefined
-      },
-      name_en: "",
-      name_vn: "",
-      price: 0,
-      status: true,
-      description_en: "",
-      description_vn: "",
-      image: "",
-      unit: 0,
-      weight: ""
-    },
-    quantity: 0,
-    totalPrice: 0,
-    note: "",
-    status: 'PROCESSING'
-  }
-
-
-  constructor(private orderService: OrderService, private router: Router) { }
-
-  ngOnChanges(changes: SimpleChanges): void {
-    this.table = this.order.table;
-    console.log("order:", this.order);
-    if (this.order.id !== "") {
-      this.orderService.getOrderDetail(this.order.id).subscribe(
-        (res) => {
-          this.listOrderDetail = res.data;    
-        }
-      )
-    }
-  }
+  @Input() listOrderDetail: OrderDetail[] = [];
+  
 }

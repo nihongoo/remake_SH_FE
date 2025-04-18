@@ -14,6 +14,7 @@ import { Order } from '../../../../shared/interfaces/order.interface';
 export class StaffOrderComponent implements OnInit {
   constructor(private orderService: OrderService) { }
 
+  listOrder: Order[] = [];
   ngOnInit(): void {
     this.orderService.getOderObservable().subscribe(
       (res) => {
@@ -24,6 +25,5 @@ export class StaffOrderComponent implements OnInit {
 
     )
   }
-  listOrder: Order[] = [];
 
 }

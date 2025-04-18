@@ -1,6 +1,6 @@
 <div class="container-fluid">
     <legend class="text-center mt-4">Chi tiết đơn</legend>
-    <app-bill-detail [order]="order" class="bill"/>
+    <app-bill-detail [order]="order" [listOrderDetail]="listOrderDetail" class="bill"/>
 
     <div class="row w-100 payment justify-content-center gap-3">
         <div class="col-5 btn cash {{cash}}" (click)="handleClick('cash',order.id)">

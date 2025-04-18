@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CardComponent } from "../../components/card/card.component";
-import { OrderDetail } from '../../../shared/interfaces/order.interface';
+import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData, OrderResponse } from '../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { TableService } from '../../../shared/services/table/table.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-ordered-items',
@@ -11,45 +12,231 @@ import { TableService } from '../../../shared/services/table/table.service';
   templateUrl: './ordered-items.component.html',
   styleUrl: './ordered-items.component.scss'
 })
-export class OrderedItemsComponent implements OnInit{
+export class OrderedItemsComponent implements OnInit {
 
+  filterType: string = "non-ordered";
+  orderId: string = "";
   orderDetailList: OrderDetail[] = [];
   termOrderDetailList: OrderDetail[] = [];
   total: number = 0;
 
-  constructor(private orderService: OrderService, private tableService: TableService){}
+  orderResponse: OrderResponse = {
+    statusCode: 0,
+    message: "",
+    meta: "",
+    data: {
+      id: "",
+      completedAt: new Date(),
+      createdAt: new Date(),
+      finalPrice: 0,
+      orderDetails: [],
+      paymentedAt: new Date(),
+      paymentMethod: "TRANSFER",
+      discountPrice: 0,
+      status: "UNCHECKED",
+      table: {
+        id: '',
+        name: '',
+        category: 'VIP',
+        status: 'UNSET'
+      },
+      totalPrice: 0,
+      user: {
+        id: '',
+        name: '',
+        email: '',
+        password: '',
+        phone: '',
+        role: 'STAFF'
+      }
+
+    }
+  }
+
+
+  constructor(private orderService: OrderService, private tableService: TableService,private router: Router) { }
 
   ngOnInit(): void {
+    this.orderId = localStorage.getItem("orderId") || ""
+    if (this.orderId === null) {
+      console.log("required orderId");
+      return;
+    }
     const listOrderDetailTermString = localStorage.getItem("orderDetail")
-    if (listOrderDetailTermString!==null) {
+    if (listOrderDetailTermString !== null) {
       const listOrderDetailTerm = JSON.parse(listOrderDetailTermString);
       this.termOrderDetailList = listOrderDetailTerm;
       this.termOrderDetailList.map(orderDetail => {
         this.total += orderDetail.totalPrice;
-      }) 
+      })
     }
-    console.log(this.termOrderDetailList);
-    
 
-
-  }
-
-  createOrderDetail() {
+    this.getOrderById(this.orderId);
     
   }
 
-  getTable() {
+  createOrderDetail(termOrderDetailList: OrderDetail[]) {
+    const orderDetailListBody = termOrderDetailList.map(orderDetail => ({
+      id: orderDetail.id,
+      orderId: orderDetail.orderId,
+      productId: orderDetail.product.id,
+      quantity: orderDetail.quantity,
+      totalPrice: orderDetail.totalPrice,
+      note: orderDetail.note,
+      status: orderDetail.status,
+    }))
+    this.orderService.createOrderDetail(orderDetailListBody).subscribe(
+      (res) => {
+        if (this.getOrderById(this.orderId).data !== null) {
+          this.getAllOrderDetailByOrderId(this.orderId);
+        } else {
+          localStorage.removeItem("orderDetail")
+          this.createOrder()
+        }
+
+      }, (err) => {
+        console.log(err);
+
+      }
+    )
+  }
+
+  createOrder() {
+    if (this.orderId === null) {
+      console.log("create order required orderId");
+      return;
+    }
+    let discount = 0;
+    this.termOrderDetailList.map(termOrderDetail => {
+      if (termOrderDetail.discount) {
+        discount += termOrderDetail.discount;
+      }
+    })
+    const finalPrice = this.total - discount;
+    const orderBodyData: OrderBodyData = {
+      id: this.orderId,
+      tableId: "67ee0564fcb93d7020697950",
+      userId: "67ef64b4cb41160882da5002",
+      totalPrice: this.total,
+      discountPrice: discount,
+      finalPrice: finalPrice,
+      paymentMethod: "CASH",
+      createdAt: new Date(),
+      paymentedAt: new Date(),
+      completedAt: new Date(),
+      status: "UNCHECKED"
+    }
+    this.orderService.createOrder(orderBodyData).subscribe(
+      (res) => {
+        console.log(res);
+
+      }, (err) => {
+        console.log(err);
+
+      }
+    )
+
+  }
+
+  updateOrder() {
+    const order: Order = this.orderResponse.data
+    console.log(this.orderDetailList);
+    let total = 0;
+    let discount = 0;
+    this.orderDetailList.map(orderDetail => {
+      if (orderDetail.discount) {
+        discount+=orderDetail.discount
+      }
+      total += orderDetail.totalPrice;
+    })
+    const orderBodyData: OrderBodyData = {
+      id: order.id,
+      tableId: order.table.id,
+      userId: order.user.id,
+      totalPrice: total,
+      discountPrice: discount,
+      finalPrice: total-discount,
+      paymentMethod: order.paymentMethod,
+      createdAt: order.createdAt,
+      paymentedAt: order.paymentedAt,
+      completedAt: order.completedAt,
+      status: order.status
+    }
+    this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
+      (res) => {
+        console.log(res);
+        localStorage.removeItem("orderDetail")
+      }, (err) => {
+        console.log(err);
+        
+      }
+    )
     
+  }
+
+  getOrderById(orderId: string): OrderResponse {
+    this.orderService.getOderByIdObservable(orderId).subscribe(
+      (res) => {
+        this.orderResponse = res;
+        
+      }, (err) => {
+        console.log(err);
+      }
+    )
+
+    return this.orderResponse;
+  }
+
+  getAllOrderDetailByOrderId(orderId: string) {
+    this.orderService.getOrderDetail(orderId).subscribe(
+      (res) => {
+        this.orderDetailList = res.data
+        console.log(this.orderDetailList);
+        
+        this.updateOrder()
+      }, (err) => {
+        console.log(err);
+
+      }
+    )
   }
 
 
 
 
 
-  handleClick():void {
-    
+  handleClick(): void {
+    this.createOrderDetail(this.termOrderDetailList);
+
+
   }
   handleFilterClick(filterType: string) {
-    console.log(filterType);
+    let total = 0;
+    this.filterType = filterType;
+    this.orderService.getOrderDetail(this.orderId).subscribe(
+      (res) => {
+        this.orderDetailList = res.data
+        console.log(res);
+        
+        this.orderDetailList.map(orderDetail => {
+          total+=orderDetail.totalPrice
+        })
+        this.total = total
+        if (filterType === "non-ordered") {
+          total = 0
+          this.termOrderDetailList.map(orderDetail => {
+            total += orderDetail.totalPrice
+          })
+          this.total = total
+        }
+      }, (err) => {
+        console.log(err);
+      }
+    )
+    
+  }
+
+  handleRefresh() {
+    
   }
 }
