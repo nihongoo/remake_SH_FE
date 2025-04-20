@@ -12,19 +12,31 @@
     <div class="col-6 text-center">
       <p>Số lượng:</p>
       <div class="d-flex gap-3 justify-content-center">
-        <i class="bi bi-plus-circle-fill" [hidden]="processing" (click)="increase()"></i>
-        <span>{{orderDetail.quantity}}</span>
-        <i class="bi bi-dash-circle-fill" [hidden]="processing" (click)="decrease()"></i>
+        @if (filterType === "non-ordered") {
+          <i class="bi bi-plus-circle-fill" [hidden]="processing!=='PENDING'" (click)="increase(orderDetail.id)"></i>
+          <span>{{orderDetail.quantity}}</span>
+          <i class="bi bi-dash-circle-fill" [hidden]="processing!=='PENDING'" (click)="decrease(orderDetail.id)"></i>
+        }@else {
+          <i class="bi bi-plus-circle-fill" [hidden]="processing!=='PENDING'" (click)="increaseDb(orderDetail.id)"></i>
+          <span>{{orderDetail.quantity}}</span>
+          <i class="bi bi-dash-circle-fill" [hidden]="processing!=='PENDING'" (click)="decreaseDb(orderDetail.id)"></i>
+        }
       </div>
     </div>
   </mat-card-content>
   <mat-card-content class="row my-2 d-flex">
     <div class="col-6">
       <p>Trạng thái:</p>
-      <span><b>{{processing?"Processing":"Pending"}}</b></span>
+      <span><b>{{processing}}</b></span>
     </div>
-    <div class="col-6 d-flex justify-content-center align-self-center">
-      <p style="font-size: 20px;color: red;" class="delete-btn" [hidden]="processing" (click)="handleDeleteTerm()"><i class="bi bi-trash3-fill"></i>Xoá</p>  
-    </div>
+    @if (filterType === "non-ordered") {
+      <div class="col-6 d-flex justify-content-center align-self-center">
+        <p style="font-size: 20px;color: red;" class="delete-btn" [hidden]="processing!=='PENDING'" (click)="handleDeleteTerm()"><i class="bi bi-trash3-fill"></i>Xoá</p>  
+      </div>
+    }@else {
+      <div class="col-6 d-flex justify-content-center align-self-center">
+        <p style="font-size: 20px;color: red;" class="delete-btn" [hidden]="processing!=='PENDING'" (click)="handleDelete()"><i class="bi bi-trash3-fill"></i>Xoá</p>  
+      </div>
+    }
   </mat-card-content>
 </mat-card>

@@ -4,6 +4,7 @@ import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData, OrderResponse }
 import { OrderService } from '../../../shared/services/order/order.service';
 import { TableService } from '../../../shared/services/table/table.service';
 import { Router } from '@angular/router';
+import { Table } from '../../../shared/interfaces/table.interface';
 
 @Component({
   selector: 'app-ordered-items',
@@ -19,6 +20,12 @@ export class OrderedItemsComponent implements OnInit {
   orderDetailList: OrderDetail[] = [];
   termOrderDetailList: OrderDetail[] = [];
   total: number = 0;
+  table: Table = {
+    id: "",
+    category: "VIP",
+    name: "",
+    status: "UNSET"
+  }
 
   orderResponse: OrderResponse = {
     statusCode: 0,
@@ -62,6 +69,12 @@ export class OrderedItemsComponent implements OnInit {
       console.log("required orderId");
       return;
     }
+    const tableIdString = localStorage.getItem("tableId")||"";
+    this.tableService.getTableById(tableIdString).subscribe(
+      (res) => {
+        this.table = res.data
+      }
+    )
     const listOrderDetailTermString = localStorage.getItem("orderDetail")
     if (listOrderDetailTermString !== null) {
       const listOrderDetailTerm = JSON.parse(listOrderDetailTermString);
@@ -113,9 +126,10 @@ export class OrderedItemsComponent implements OnInit {
       }
     })
     const finalPrice = this.total - discount;
+    const tableId = localStorage.getItem("tableId")||""
     const orderBodyData: OrderBodyData = {
       id: this.orderId,
-      tableId: "67ee0564fcb93d7020697950",
+      tableId: tableId,
       userId: "67ef64b4cb41160882da5002",
       totalPrice: this.total,
       discountPrice: discount,
@@ -175,6 +189,7 @@ export class OrderedItemsComponent implements OnInit {
   }
 
   getOrderById(orderId: string): OrderResponse {
+    
     this.orderService.getOderByIdObservable(orderId).subscribe(
       (res) => {
         this.orderResponse = res;
@@ -236,7 +251,14 @@ export class OrderedItemsComponent implements OnInit {
     
   }
 
-  handleRefresh() {
-    
+  handleRefresh(orderDetailId: string) {
+    this.getOrderById(orderDetailId);
+    this.orderService.getOrderDetail(this.orderId).subscribe(
+      (res) => {
+        this.orderDetailList = res.data
+      }, (err) => {
+        console.log(err);
+      }
+    )
   }
 }

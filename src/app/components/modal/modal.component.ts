@@ -114,7 +114,12 @@ export class ModalComponent implements OnInit {
   }
 
   handleClick(): void {
-    this.createOrderDetail(this.product, this.quantity);
+    const tableId = localStorage.getItem('tableId');
+    if (tableId !== null && tableId !== "" ) {
+      this.createOrderDetail(this.product, this.quantity);
+    } else {
+      console.log("required tableID");
+    }
   }
 
   createOrderDetail(product: Product, quantity: number) {

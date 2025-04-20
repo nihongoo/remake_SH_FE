@@ -53,7 +53,7 @@ export class KitchenComponent implements OnInit {
               });
             }
           );
-        this.orderDetailListGroupBy = orderDetailList
+        this.orderDetailListGroupBy = orderDetailList.sort((a, b) => b.quantity - a.quantity);
 
 
       }, (err) => {

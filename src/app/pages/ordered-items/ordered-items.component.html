@@ -6,13 +6,13 @@
   @if(filterType==="non-ordered"){
     <div class="ordered-items-body">
       @for(orderDetail of termOrderDetailList;track orderDetail.id){
-        <app-card (refresh)="handleRefresh()" [orderDetailList]="termOrderDetailList" [orderDetail]="orderDetail" [processing]="orderDetail.status==='PROCESSING'"></app-card>
+        <app-card [filterType]="filterType" (refresh)="handleRefresh($event)" [orderDetailList]="termOrderDetailList" [orderDetail]="orderDetail" [processing]="orderDetail.status"></app-card>
       }
     </div>
   }@else{
     <div class="ordered-items-body">
       @for(orderDetail of orderDetailList;track orderDetail.id){
-        <app-card (refresh)="handleRefresh()" [order]="orderResponse.data" [orderDetail]="orderDetail" [processing]="orderDetail.status==='PROCESSING'"></app-card>
+        <app-card [filterType]="filterType" (refresh)="handleRefresh($event)" [order]="orderResponse.data" [orderDetail]="orderDetail" [processing]="orderDetail.status"></app-card>
       }
     </div>
   }
@@ -27,11 +27,11 @@
         </div>
       </div>
       <div class="col-6 d-flex justify-content-center">
-        <p><b>Bàn số: 12</b></p>
+        <p><b>Bàn: {{table.name}}</b></p>
       </div>
     </div>
     <div class="d-flex justify-content-center">
-      <button (click)="handleClick()">Đặt món</button>
+      <button (click)="handleClick()" [hidden]="filterType==='ordered'">Đặt món</button>
     </div>
     
   </div>

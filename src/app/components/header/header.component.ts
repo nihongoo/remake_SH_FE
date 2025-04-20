@@ -13,6 +13,7 @@ import { HeaderNavbarCardComponent } from "./header-navbar-card/header-navbar-ca
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent implements DoCheck, OnInit{
+  
   orderDetail: any[] = [];
   orderDetailNumber: number = 0;
   ngOnInit(): void {
