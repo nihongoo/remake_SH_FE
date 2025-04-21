@@ -20,11 +20,9 @@ export class LoginComponent {
   });
   
   handleSubmit() {
-    console.log(this.loginForm);
     
     this.userService.login(this.loginForm.value).subscribe(
       (res) => {
-        console.log(res);
         localStorage.setItem('token', res.token);
         localStorage.setItem('role', res.role);
         if (localStorage.getItem('role')==="KITCHEN") {

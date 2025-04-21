@@ -10,7 +10,7 @@
     </div>
 </div>
 <div class="box-list" [hidden]="!isModelOpen">
-    @for(orderDetail of orderDetailList.data;track orderDetail.id){
+    @for(orderDetail of orderDetailListSort;track orderDetail.id){
         <app-kitchen-list-food-model (refresh)="refresh()" [orderDetail]="orderDetail"/>
     }
 </div>

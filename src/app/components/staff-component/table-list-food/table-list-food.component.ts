@@ -47,14 +47,13 @@ export class TableListFoodComponent {
 
   constructor(private orderService: OrderService, private router: Router){}
   handleDelete() {
-    this.resfresh.emit(this.filterType)
-    // this.orderService.deleteOrderDetail(this.id).subscribe(
-    //   (res) => {
-    //     this.resfresh.emit(this.filterType)
-    //   }, (err) => {
-    //     console.log(err);
-    //   }
-    // );
+    this.orderService.deleteOrderDetail(this.id).subscribe(
+      (res) => {
+        this.resfresh.emit(this.filterType)
+      }, (err) => {
+        console.log(err);
+      }
+    );
   }
 
 }

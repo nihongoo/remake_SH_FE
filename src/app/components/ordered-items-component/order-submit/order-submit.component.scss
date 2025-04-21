@@ -1,0 +1,21 @@
+.ordered-items-footer {
+    background-color: #ffffff;
+    width: 100vw;
+    position: fixed;
+    bottom: 0px;
+
+    .divider {
+        margin: 0px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid black;
+    }
+
+    button {
+        width: 50%;
+        background: #132052;
+        color: white;
+        height: 4vh;
+        border-radius: 25px;
+    }
+
+}

@@ -5,11 +5,12 @@ import { Table } from '../../../../shared/interfaces/table.interface';
 import { Product } from '../../../../shared/interfaces/product.interface';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { Router } from '@angular/router';
+import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe';
 
 @Component({
   selector: 'app-bill-detail',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe,CustomCurrencyPipe],
   templateUrl: './bill-detail.component.html',
   styleUrl: './bill-detail.component.scss'
 })

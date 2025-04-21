@@ -3,29 +3,36 @@
   flex-direction: column;
   justify-content: space-between;
   position: relative;
-  .filter-order{
+
+  .filter-order {
     background-color: #132052;
     color: #ffffff;
-    .btn-1{
+
+    .btn-1 {
       height: 6vh;
       align-content: center;
     }
-    .btn-2{
+
+    .btn-2 {
       height: 6vh;
       align-content: center;
     }
-    .border-highlight{
+
+    .border-highlight {
       border: #ffffff 1px solid;
     }
   }
-  .ordered-items-body{
+
+  .ordered-items-body {
     margin-bottom: 20vh;
   }
+
   .ordered-items-footer {
     background-color: #ffffff;
     width: 100vw;
     position: fixed;
     bottom: 0px;
+
     .divider {
       margin: 0px;
       margin-bottom: 20px;

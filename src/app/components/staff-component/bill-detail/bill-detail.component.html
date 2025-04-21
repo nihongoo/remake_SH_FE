@@ -19,22 +19,22 @@
         <li class="row food">
           <p class="col-7 food-info left over-flow">- {{each.product.name_vn}}</p>
           <p class="col-1 food-info midle">x{{each.quantity}}</p>
-          <p class="col-4 food-info right">{{each.totalPrice}} vnd</p>
+          <p class="col-4 food-info right">{{each.totalPrice|customCurrency }} vnd</p>
         </li>
         }
       </ul>
     </div>
     <div class="row">
       <div class="col-7">Tổng tiền:</div>
-      <div class="col-5 money">{{order.totalPrice}} vnd</div>
+      <div class="col-5 money">{{order.totalPrice|customCurrency }} vnd</div>
     </div>
     <div class="row">
       <samp class="col-7"><cite>Chiết khấu:</cite></samp>
-      <samp class="col-5 money"><cite>{{-order.discountPrice}} vnd</cite></samp>
+      <samp class="col-5 money"><cite>{{-order.discountPrice|customCurrency }} vnd</cite></samp>
     </div>
     <div class="row">
       <strong class="col-7">Tổng tiền khách phải trả:</strong>
-      <strong class="col-5 money">{{order.finalPrice}} vnd</strong>
+      <strong class="col-5 money">{{order.finalPrice|customCurrency }} vnd</strong>
     </div>
   </div>
 </div>

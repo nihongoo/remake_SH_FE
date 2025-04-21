@@ -1,8 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData } from '../../../shared/interfaces/order.interface';
-import { OrderService } from '../../../shared/services/order/order.service';
+import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData } from '../../../../shared/interfaces/order.interface';
+import { OrderService } from '../../../../shared/services/order/order.service';
 
 @Component({
   selector: 'app-card',
@@ -13,7 +13,8 @@ import { OrderService } from '../../../shared/services/order/order.service';
 })
 export class CardComponent {
   @Input() filterType = "";
-  @Output() refresh = new EventEmitter<string>();
+  @Output() refresh = new EventEmitter<OrderDetail[]>();
+  @Output() refresh2 = new EventEmitter<OrderDetail[]>();
   @Input() processing = "";
   @Input() order: Order = {
     id: "",
@@ -79,22 +80,27 @@ export class CardComponent {
       f.id !== this.orderDetail.id
     )
     localStorage.setItem("orderDetail", JSON.stringify(newOrderDetailList))
+    this.refresh2.emit(newOrderDetailList);
   }
 
   handleDelete() {
     this.orderService.deleteOrderDetail(this.orderDetail.id).subscribe(
       (res) => {
-        this.updateOrder(this.order)
+        console.log("delete");
+        const newOrderDetailList = this.orderDetailList.filter(f => f.id!== this.orderDetail.id)
+        this.updateOrder(this.order, newOrderDetailList)
       }, (err) => {
         console.log(err);
       }
     )
   }
 
-  updateOrder(order: Order) {
+  updateOrder(order: Order,orderDetailList: OrderDetail[]) {
+    console.log("update",this.orderDetailList);
+    
     let total = 0;
     let discount = 0;
-    this.orderDetailList.map(orderDetail => {
+    orderDetailList.map(orderDetail => {
       if (orderDetail.discount) {
         discount += orderDetail.discount
       }
@@ -116,6 +122,7 @@ export class CardComponent {
     this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
       (res) => {
         console.log(res);
+        this.refresh.emit(orderDetailList);
 
       }, (err) => {
         console.log(err);
@@ -125,49 +132,15 @@ export class CardComponent {
 
   }
   decrease(orderDetailId: string) {
-    let orderDetailnew: OrderDetail = {
-      id: "",
-      orderId: "",
-      product: {
-        id: "",
-        category: {
-          id: "",
-          name_en: "",
-          name_vn: "",
-          category: undefined
-        },
-        name_en: "",
-        name_vn: "",
-        price: 0,
-        status: true,
-        description_en: "",
-        description_vn: "",
-        image: "",
-        unit: undefined,
-        weight: undefined
-      },
-      quantity: 0,
-      status: "PENDING",
-      totalPrice: 0,
-      discount: undefined,
-      note: undefined
-    }
     this.orderDetailList.map(orderDetail => {
       if (orderDetail.id === orderDetailId) {
         orderDetail.quantity -= 1;
         orderDetail.totalPrice = orderDetail.quantity * orderDetail.product.price
-        orderDetailnew = orderDetail;
       }
     })
-    if (orderDetailnew.quantity < 1) {
-      const newOrderDetailList = this.orderDetailList.filter(f => f.id != orderDetailnew.id)
-      console.log(newOrderDetailList);
-
-      localStorage.setItem("orderDetail", JSON.stringify(newOrderDetailList))
-    } else {
-      localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList))
-    }
-
+    localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList))
+    
+    this.refresh2.emit(this.orderDetailList)
   }
   increase(orderDetailId: string) {
     this.orderDetailList.map(orderDetail => {
@@ -177,52 +150,7 @@ export class CardComponent {
       }
     })
     localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList))
+    this.refresh2.emit(this.orderDetailList)
   }
-  decreaseDb(orderDetailId: string) {
-    const quantityNew = this.orderDetail.quantity - 1;
-    if (quantityNew < 1) {
-      this.handleDelete()
-    } else {
-
-      const orderDetail: OrderDetailBodyData = {
-        ...this.orderDetail,
-        productId: this.orderDetail.product.id,
-        quantity: quantityNew,
-        totalPrice: this.orderDetail.product.price * quantityNew
-      }
-      console.log("new order Detail after decrease:", orderDetail);
-      this.orderService.updateOrderDetail(orderDetailId, orderDetail).subscribe(
-        (res) => {
-          console.log(res);
-          this.refresh.emit(orderDetailId);
-          this.updateOrder(this.order);
-          this.refresh.emit(orderDetailId);
-        }, (err) => {
-          console.log(err);
-        }
-      )
-    }
-
-
-  }
-  increaseDb(OrderDetailId: string) {
-    const quantityNew = this.orderDetail.quantity + 1;
-    const orderDetail: OrderDetailBodyData = {
-      ...this.orderDetail,
-      productId: this.orderDetail.product.id,
-      quantity: quantityNew,
-      totalPrice: this.orderDetail.product.price * quantityNew
-    }
-    console.log("new order Detail after decrease:", orderDetail);
-    this.orderService.updateOrderDetail(OrderDetailId, orderDetail).subscribe(
-      (res) => {
-        console.log(res);
-        this.refresh.emit(OrderDetailId);
-        this.updateOrder(this.order);
-        this.refresh.emit(OrderDetailId);
-      }, (err) => {
-        console.log(err);
-      }
-    )
-  }
+  
 }

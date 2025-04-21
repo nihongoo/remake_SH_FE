@@ -1,8 +1,8 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { Product } from "../../../shared/interfaces/product.interface";
-import {OrderService} from "../../../shared/services/order/order.service";
-import {Order, OrderDetail} from "../../../shared/interfaces/order.interface";
+import { OrderService } from "../../../shared/services/order/order.service";
+import { Order, OrderDetail } from "../../../shared/interfaces/order.interface";
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -18,7 +18,7 @@ export class ModalComponent implements OnInit {
     @Inject(MAT_BOTTOM_SHEET_DATA) public product: Product,
     private readonly orderService: OrderService,
     private route: ActivatedRoute
-  ) {}
+  ) { }
 
   date: Date = new Date();
 
@@ -84,7 +84,7 @@ export class ModalComponent implements OnInit {
     const month = (this.date.getMonth() + 1).toString().padStart(2, '0');
     const day = this.date.getDate().toString().padStart(2, '0');
     const time = this.date.getTime().toString()
-    this.tableId = this.route.snapshot.queryParamMap.get('tableId')|| "";
+    this.tableId = this.route.snapshot.queryParamMap.get('tableId') || "";
 
     this.currentDate = year + month + day + time;
 
@@ -96,14 +96,14 @@ export class ModalComponent implements OnInit {
       localStorage.setItem("orderId", this.orderId);
     }
     if (!this.isAlreadyExisted("tableId")) {
-      localStorage.setItem("tableId",this.tableId)
+      localStorage.setItem("tableId", this.tableId)
     }
   }
 
   handleQuantityChange(id: string): number {
     if (id == 'minus') {
       if (this.quantity <= 0) {
-        return  this.quantity = 0;
+        return this.quantity = 0;
       }
       return this.quantity -= 1;
     } else if (id == 'plus') {
@@ -115,7 +115,7 @@ export class ModalComponent implements OnInit {
 
   handleClick(): void {
     const tableId = localStorage.getItem('tableId');
-    if (tableId !== null && tableId !== "" ) {
+    if (tableId !== null && tableId !== "") {
       this.createOrderDetail(this.product, this.quantity);
     } else {
       console.log("required tableID");
@@ -125,12 +125,12 @@ export class ModalComponent implements OnInit {
   createOrderDetail(product: Product, quantity: number) {
     const listString = localStorage.getItem("orderDetail");
     const orderId = localStorage.getItem("orderId");
-    if (listString===null||orderId===null) {
+    if (listString === null || orderId === null) {
       return;
     }
     const list = JSON.parse(listString);
     this.orderDetailList = list;
-    
+
     let isProductExist = false;
     this.orderDetailList.map((orderDetail) => {
       if (orderDetail.product.id === product.id) {
@@ -139,7 +139,7 @@ export class ModalComponent implements OnInit {
       }
     })
     if (!isProductExist) {
-      
+
       const orderDetailId = Date.now().toString();
       const orderDetail: OrderDetail = {
         id: orderDetailId,
@@ -149,22 +149,20 @@ export class ModalComponent implements OnInit {
         status: "PENDING",
         totalPrice: quantity * product.price
       }
-  
+
       this.orderDetailList.push(orderDetail);
       localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
     } else {
       this.orderDetailList.map(orderDetail => {
         if (orderDetail.product.id === product.id) {
           orderDetail.quantity += quantity
-          orderDetail.totalPrice = orderDetail.quantity*product.price
+          orderDetail.totalPrice = orderDetail.quantity * product.price
         }
       })
       localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
-      
+
     }
-    
-    console.log(this.orderDetailList);
-    
+
   }
 
   // createOrder(orderDetail: OrderDetail[]) {
@@ -195,7 +193,7 @@ export class ModalComponent implements OnInit {
   }
 
   private setOrderId() {
-    this.tableId = this.route.snapshot.queryParamMap.get('tableId')||""
+    this.tableId = this.route.snapshot.queryParamMap.get('tableId') || ""
     this.orderId = this.tableId + this.currentDate;
   }
 }

@@ -1,25 +1,28 @@
 import { Component, OnInit } from '@angular/core';
-import { CardComponent } from "../../components/card/card.component";
+import { CardComponent } from "../../components/ordered-items-component/card/card.component";
 import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData, OrderResponse } from '../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { TableService } from '../../../shared/services/table/table.service';
 import { Router } from '@angular/router';
 import { Table } from '../../../shared/interfaces/table.interface';
+import { OrderSubmitComponent } from "../../components/ordered-items-component/order-submit/order-submit.component";
 
 @Component({
   selector: 'app-ordered-items',
   standalone: true,
-  imports: [CardComponent],
+  imports: [CardComponent, OrderSubmitComponent],
   templateUrl: './ordered-items.component.html',
   styleUrl: './ordered-items.component.scss'
 })
 export class OrderedItemsComponent implements OnInit {
+
 
   filterType: string = "non-ordered";
   orderId: string = "";
   orderDetailList: OrderDetail[] = [];
   termOrderDetailList: OrderDetail[] = [];
   total: number = 0;
+  totalTerm: number = 0;
   table: Table = {
     id: "",
     category: "VIP",
@@ -61,7 +64,7 @@ export class OrderedItemsComponent implements OnInit {
   }
 
 
-  constructor(private orderService: OrderService, private tableService: TableService,private router: Router) { }
+  constructor(private orderService: OrderService, private tableService: TableService, private router: Router) { }
 
   ngOnInit(): void {
     this.orderId = localStorage.getItem("orderId") || ""
@@ -69,23 +72,27 @@ export class OrderedItemsComponent implements OnInit {
       console.log("required orderId");
       return;
     }
-    const tableIdString = localStorage.getItem("tableId")||"";
+    const tableIdString = localStorage.getItem("tableId") || "";
     this.tableService.getTableById(tableIdString).subscribe(
       (res) => {
         this.table = res.data
       }
     )
+    this.getOrderDetailListTerm();
+
+    this.getOrderById(this.orderId);
+
+  }
+
+  getOrderDetailListTerm() {
     const listOrderDetailTermString = localStorage.getItem("orderDetail")
     if (listOrderDetailTermString !== null) {
       const listOrderDetailTerm = JSON.parse(listOrderDetailTermString);
       this.termOrderDetailList = listOrderDetailTerm;
       this.termOrderDetailList.map(orderDetail => {
-        this.total += orderDetail.totalPrice;
+        this.totalTerm += orderDetail.totalPrice;
       })
     }
-
-    this.getOrderById(this.orderId);
-    
   }
 
   createOrderDetail(termOrderDetailList: OrderDetail[]) {
@@ -106,7 +113,6 @@ export class OrderedItemsComponent implements OnInit {
           localStorage.removeItem("orderDetail")
           this.createOrder()
         }
-
       }, (err) => {
         console.log(err);
 
@@ -125,8 +131,8 @@ export class OrderedItemsComponent implements OnInit {
         discount += termOrderDetail.discount;
       }
     })
-    const finalPrice = this.total - discount;
-    const tableId = localStorage.getItem("tableId")||""
+    const finalPrice = this.totalTerm - discount;
+    const tableId = localStorage.getItem("tableId") || ""
     const orderBodyData: OrderBodyData = {
       id: this.orderId,
       tableId: tableId,
@@ -142,8 +148,7 @@ export class OrderedItemsComponent implements OnInit {
     }
     this.orderService.createOrder(orderBodyData).subscribe(
       (res) => {
-        console.log(res);
-
+        this.termOrderDetailList = [];
       }, (err) => {
         console.log(err);
 
@@ -159,7 +164,7 @@ export class OrderedItemsComponent implements OnInit {
     let discount = 0;
     this.orderDetailList.map(orderDetail => {
       if (orderDetail.discount) {
-        discount+=orderDetail.discount
+        discount += orderDetail.discount
       }
       total += orderDetail.totalPrice;
     })
@@ -169,7 +174,7 @@ export class OrderedItemsComponent implements OnInit {
       userId: order.user.id,
       totalPrice: total,
       discountPrice: discount,
-      finalPrice: total-discount,
+      finalPrice: total - discount,
       paymentMethod: order.paymentMethod,
       createdAt: order.createdAt,
       paymentedAt: order.paymentedAt,
@@ -180,20 +185,22 @@ export class OrderedItemsComponent implements OnInit {
       (res) => {
         console.log(res);
         localStorage.removeItem("orderDetail")
+        this.termOrderDetailList = [];
       }, (err) => {
         console.log(err);
-        
+
       }
     )
-    
+
   }
 
   getOrderById(orderId: string): OrderResponse {
-    
+
     this.orderService.getOderByIdObservable(orderId).subscribe(
       (res) => {
         this.orderResponse = res;
         
+
       }, (err) => {
         console.log(err);
       }
@@ -207,7 +214,7 @@ export class OrderedItemsComponent implements OnInit {
       (res) => {
         this.orderDetailList = res.data
         console.log(this.orderDetailList);
-        
+
         this.updateOrder()
       }, (err) => {
         console.log(err);
@@ -222,8 +229,6 @@ export class OrderedItemsComponent implements OnInit {
 
   handleClick(): void {
     this.createOrderDetail(this.termOrderDetailList);
-
-
   }
   handleFilterClick(filterType: string) {
     let total = 0;
@@ -231,10 +236,9 @@ export class OrderedItemsComponent implements OnInit {
     this.orderService.getOrderDetail(this.orderId).subscribe(
       (res) => {
         this.orderDetailList = res.data
-        console.log(res);
-        
+
         this.orderDetailList.map(orderDetail => {
-          total+=orderDetail.totalPrice
+          total += orderDetail.totalPrice
         })
         this.total = total
         if (filterType === "non-ordered") {
@@ -248,17 +252,22 @@ export class OrderedItemsComponent implements OnInit {
         console.log(err);
       }
     )
-    
+
   }
 
-  handleRefresh(orderDetailId: string) {
-    this.getOrderById(orderDetailId);
-    this.orderService.getOrderDetail(this.orderId).subscribe(
-      (res) => {
-        this.orderDetailList = res.data
-      }, (err) => {
-        console.log(err);
-      }
-    )
+  handleRefresh(orderDetailListNew: OrderDetail[]) {
+    this.orderDetailList = orderDetailListNew;
+    this.total = 0
+    this.orderDetailList.map(orderDetail => {
+      this.total += orderDetail.totalPrice
+    })
+  }
+  handleRefresh2(orderDetailListNew: OrderDetail[]) {
+    this.termOrderDetailList = orderDetailListNew;
+    this.totalTerm = 0
+    this.termOrderDetailList.map(orderDetail => {
+      this.totalTerm += orderDetail.totalPrice
+    })
+    
   }
 }

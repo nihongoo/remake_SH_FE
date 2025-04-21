@@ -7,19 +7,22 @@
   <mat-card-content class="row my-2 d-flex">
     <div class="col-6">
       <p>Tổng:</p>
-      <span><b>{{orderDetail.totalPrice}}</b></span>
+      <span><b>{{orderDetail.totalPrice}} vnđ</b></span>
     </div>
     <div class="col-6 text-center">
       <p>Số lượng:</p>
       <div class="d-flex gap-3 justify-content-center">
         @if (filterType === "non-ordered") {
-          <i class="bi bi-plus-circle-fill" [hidden]="processing!=='PENDING'" (click)="increase(orderDetail.id)"></i>
+          <button class="btn-1" [hidden]="processing!=='PENDING'" (click)="increase(orderDetail.id)"><i class="bi bi-plus-circle-fill" ></i></button>
+          
           <span>{{orderDetail.quantity}}</span>
-          <i class="bi bi-dash-circle-fill" [hidden]="processing!=='PENDING'" (click)="decrease(orderDetail.id)"></i>
+
+          <button class="btn-1" [hidden]="processing!=='PENDING'" (click)="decrease(orderDetail.id)" [disabled]="orderDetail.quantity<=1"><i class="bi bi-dash-circle-fill" ></i></button>
+          
         }@else {
-          <i class="bi bi-plus-circle-fill" [hidden]="processing!=='PENDING'" (click)="increaseDb(orderDetail.id)"></i>
+          
           <span>{{orderDetail.quantity}}</span>
-          <i class="bi bi-dash-circle-fill" [hidden]="processing!=='PENDING'" (click)="decreaseDb(orderDetail.id)"></i>
+          
         }
       </div>
     </div>

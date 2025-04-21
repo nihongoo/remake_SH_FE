@@ -6,33 +6,17 @@
   @if(filterType==="non-ordered"){
     <div class="ordered-items-body">
       @for(orderDetail of termOrderDetailList;track orderDetail.id){
-        <app-card [filterType]="filterType" (refresh)="handleRefresh($event)" [orderDetailList]="termOrderDetailList" [orderDetail]="orderDetail" [processing]="orderDetail.status"></app-card>
+        <app-card [filterType]="filterType" (refresh2)="handleRefresh2($event)" [orderDetailList]="termOrderDetailList" [orderDetail]="orderDetail" [processing]="orderDetail.status"></app-card>
       }
     </div>
   }@else{
     <div class="ordered-items-body">
       @for(orderDetail of orderDetailList;track orderDetail.id){
-        <app-card [filterType]="filterType" (refresh)="handleRefresh($event)" [order]="orderResponse.data" [orderDetail]="orderDetail" [processing]="orderDetail.status"></app-card>
+        <app-card [filterType]="filterType" (refresh)="handleRefresh($event)" [orderDetailList]="orderDetailList" [order]="orderResponse.data" [orderDetail]="orderDetail" [processing]="orderDetail.status"></app-card>
       }
     </div>
   }
 
-  <div class="ordered-items-footer pb-5">
-    <hr class="divider" />
-    <div class="row">
-      <div class="col-6 d-flex justify-content-center">
-        <div>
-          <p><b>Tổng tiền:</b></p>
-          <p><b>{{total}} vnd</b></p>
-        </div>
-      </div>
-      <div class="col-6 d-flex justify-content-center">
-        <p><b>Bàn: {{table.name}}</b></p>
-      </div>
-    </div>
-    <div class="d-flex justify-content-center">
-      <button (click)="handleClick()" [hidden]="filterType==='ordered'">Đặt món</button>
-    </div>
-    
-  </div>
+<app-order-submit [filterType]="filterType" [totalTerm]="totalTerm" [table]="table" [total]="total" (submit)="handleClick()"/>
+
 </div>

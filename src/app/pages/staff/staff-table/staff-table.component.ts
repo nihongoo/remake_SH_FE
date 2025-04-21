@@ -116,7 +116,6 @@ export class StaffTableComponent implements OnInit {
   }
 
   handleSubmit() {
-    console.log(this.orderDetailListFilter);
     this.orderDetailListFilter.map(f => {
       const orderDetailBodyData: OrderDetailBodyData = {
         id: f.id,
@@ -130,15 +129,13 @@ export class StaffTableComponent implements OnInit {
       }
       this.orderService.updateOrderDetail(f.id, orderDetailBodyData).subscribe(
         (res) => {
-          console.log(res);
+          this.handleExitModel();
         }, (err) => {
           console.log(err);
 
         }
       )
     })
-    this.router.navigate(['/staff/table']);
-    this.handleOnClick(this.tableId);
   }
 
 
@@ -156,6 +153,8 @@ export class StaffTableComponent implements OnInit {
 
     this.orderService.getOrderDetail(this.order.id).subscribe(
       (res) => {
+        console.log("orderDetail list after delete:",res.data);
+        
         let total = 0;
         let discount = 0;
         res.data.map(orderDetail => {
