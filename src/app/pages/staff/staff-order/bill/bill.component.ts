@@ -89,11 +89,14 @@ export class BillComponent implements OnInit {
     this.orderService.updateOrderById(orderId, orderBodyData).subscribe(
       (res) => {
         console.log(res);
+        localStorage.removeItem("orderId");
+        localStorage.removeItem("orderDetail");
+        localStorage.removeItem("tableId");
         alert("Xác nhận thành công!");
         this.router.navigate(['/staff/order']);
       }, (err) => {
         console.log(err);
-      }
+      } 
     )
 
   }

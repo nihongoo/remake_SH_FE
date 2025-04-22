@@ -7,6 +7,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatBottomSheet} from '@angular/material/bottom-sheet';
 import {Product} from "../../../shared/interfaces/product.interface";
 import {Category, GroupCategory} from "../../../shared/interfaces/category.interface";
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -21,7 +22,9 @@ import {Category, GroupCategory} from "../../../shared/interfaces/category.inter
 export class HomeComponent implements OnInit {
   constructor (
     private readonly menuService: MenuService,
-    private readonly bottomSheet: MatBottomSheet
+    private readonly bottomSheet: MatBottomSheet,
+    private route: ActivatedRoute,
+    private router: Router
   ) { }
 
   data: MenuData = {
@@ -65,6 +68,10 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      const tableId = params['tableId'];
+    });
+    this.router.navigate([''], { queryParams: { tableId: 'vip1' } });
     this.menuService.getDataObservable().subscribe(
       (res) => {
         this.data = res;

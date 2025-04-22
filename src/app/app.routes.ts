@@ -13,7 +13,8 @@ import { StaffDashboardComponent } from './pages/staff/staff-dashboard/staff-das
 export const routes: Routes = [
     {
         path: '',
-        component: HomeComponent
+        component: HomeComponent,
+        
     },
     {
         path: 'orderedItems',

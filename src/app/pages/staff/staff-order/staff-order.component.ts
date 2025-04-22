@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { StaffOrderCardComponent } from "../../../components/staff-component/staff-order-card/staff-order-card.component";
-import { Router } from '@angular/router';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { Order } from '../../../../shared/interfaces/order.interface';
 
@@ -12,6 +11,7 @@ import { Order } from '../../../../shared/interfaces/order.interface';
   styleUrl: './staff-order.component.scss'
 })
 export class StaffOrderComponent implements OnInit {
+
   constructor(private orderService: OrderService) { }
 
   listOrder: Order[] = [];

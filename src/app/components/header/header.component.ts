@@ -23,16 +23,21 @@ export class HeaderComponent implements DoCheck, OnInit{
   }
 
   role = localStorage.getItem('role');
+  hidden = false;
   ngDoCheck(): void {
     if (localStorage.getItem('role')==="STAFF") {
       this.listFuction = this.staffFuction
+      this.hidden = true
     }
     if (localStorage.getItem('role') === "KITCHEN") {
       this.listFuction = this.kitchenFuction
+      this.hidden = true
     }
     if (localStorage.getItem('role') !== "STAFF" && localStorage.getItem('role') !== "KITCHEN") {
       this.listFuction = this.homeFuction
+      this.hidden = false
     }
+    
   }
   listFuction: any = [];
   staffFuction = [

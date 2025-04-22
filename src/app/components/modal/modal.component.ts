@@ -118,7 +118,8 @@ export class ModalComponent implements OnInit {
     if (tableId !== null && tableId !== "") {
       this.createOrderDetail(this.product, this.quantity);
     } else {
-      console.log("required tableID");
+      console.log("need tableId");
+      
     }
   }
 
@@ -152,6 +153,7 @@ export class ModalComponent implements OnInit {
 
       this.orderDetailList.push(orderDetail);
       localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
+      
     } else {
       this.orderDetailList.map(orderDetail => {
         if (orderDetail.product.id === product.id) {
