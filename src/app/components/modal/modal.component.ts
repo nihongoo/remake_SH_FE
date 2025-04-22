@@ -4,6 +4,9 @@ import { Product } from "../../../shared/interfaces/product.interface";
 import { OrderService } from "../../../shared/services/order/order.service";
 import { Order, OrderDetail } from "../../../shared/interfaces/order.interface";
 import { ActivatedRoute } from '@angular/router';
+import { ToasterService } from '../../toastr/toaster.service';
+import { TableService } from '../../../shared/services/table/table.service';
+import { TableBodyData } from '../../../shared/interfaces/table.interface';
 
 @Component({
   selector: 'app-modal',
@@ -17,7 +20,9 @@ export class ModalComponent implements OnInit {
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public product: Product,
     private readonly orderService: OrderService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toastrService: ToasterService,
+    private tableService: TableService,
   ) { }
 
   date: Date = new Date();
@@ -64,7 +69,7 @@ export class ModalComponent implements OnInit {
     table: {
       id: '',
       name: '',
-      category: 'VIP',
+      categoryId: '',
       status: 'UNSET'
     },
     totalPrice: 0,
@@ -85,19 +90,41 @@ export class ModalComponent implements OnInit {
     const day = this.date.getDate().toString().padStart(2, '0');
     const time = this.date.getTime().toString()
     this.tableId = this.route.snapshot.queryParamMap.get('tableId') || "";
+    if (this.tableId !== null && this.tableId !== "") {
+      this.tableService.getTableById(this.tableId).subscribe(
+        (res) => {
+          if (res.data.status === "SET") {
+            this.toastrService.warning('Thông báo', 'Bàn đã được đặt')
+            this.tableId = "";
+          }
+          else {
+            
+            if (!this.isAlreadyExisted("tableId")) {
+              localStorage.setItem("tableId", this.tableId)
+              const bodyTable: TableBodyData = {
+                id: res.data.id,
+                categoryId: res.data.categoryId,
+                name: res.data.name,
+                status: "SET"
+              }
+              this.tableService.updateTable(res.data.id, bodyTable).subscribe(
+                (res) => {
+                  console.log(res);
+                }, (err) => {
+                  console.log(err);
+                  
+                }
+              )
+            }
+          }
+        }
+      )
+    }
 
     this.currentDate = year + month + day + time;
 
-    this.setCurrentDate(this.currentDate);
-    if (!this.isAlreadyExisted("orderDetail")) {
-      localStorage.setItem("orderDetail", JSON.stringify([]));
-    }
-    if (!this.isAlreadyExisted("orderId")) {
-      localStorage.setItem("orderId", this.orderId);
-    }
-    if (!this.isAlreadyExisted("tableId")) {
-      localStorage.setItem("tableId", this.tableId)
-    }
+    
+    
   }
 
   handleQuantityChange(id: string): number {
@@ -114,11 +141,19 @@ export class ModalComponent implements OnInit {
   }
 
   handleClick(): void {
+    
     const tableId = localStorage.getItem('tableId');
     if (tableId !== null && tableId !== "") {
+      this.setCurrentDate(this.currentDate);
+      if (!this.isAlreadyExisted("orderDetail")) {
+        localStorage.setItem("orderDetail", JSON.stringify([]));
+      }
+      if (!this.isAlreadyExisted("orderId")) {
+        localStorage.setItem("orderId", this.orderId);
+      }
       this.createOrderDetail(this.product, this.quantity);
     } else {
-      console.log("need tableId");
+      this.toastrService.error("Lỗi!", "Vui lòng quét QR bàn");
       
     }
   }
@@ -153,6 +188,8 @@ export class ModalComponent implements OnInit {
 
       this.orderDetailList.push(orderDetail);
       localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
+      this.toastrService.success("Thông báo", "Thêm thành công!");
+      
       
     } else {
       this.orderDetailList.map(orderDetail => {
@@ -162,6 +199,7 @@ export class ModalComponent implements OnInit {
         }
       })
       localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
+      this.toastrService.success("Thông báo", "Thêm thành công!");
 
     }
 

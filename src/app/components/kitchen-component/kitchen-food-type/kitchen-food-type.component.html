@@ -11,6 +11,6 @@
 </div>
 <div class="box-list" [hidden]="!isModelOpen">
     @for(orderDetail of orderDetailListSort;track orderDetail.id){
-        <app-kitchen-list-food-model (refresh)="refresh()" [orderDetail]="orderDetail"/>
+        <app-kitchen-list-food-model (refresh)="refresh($event)" [orderDetail]="orderDetail"/>
     }
 </div>

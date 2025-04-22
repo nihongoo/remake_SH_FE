@@ -21,7 +21,7 @@ export class BillDetailComponent {
     table: {
       id: "",
       name: "",
-      category: "NORMAL",
+      categoryId: "",
       status: "UNSET"
     },
     user: {

@@ -13,7 +13,7 @@ export class KitchenListFoodModelComponent {
 
   constructor(private orderService: OrderService){}
 
-  @Output() refresh = new EventEmitter()
+  @Output() refresh = new EventEmitter<string>()
   @Input() orderDetail: OrderDetail = {
     id: "",
     orderId: "",
@@ -58,7 +58,7 @@ export class KitchenListFoodModelComponent {
     this.orderService.updateOrderDetail(orderDetail.id, orderDetailBodyData).subscribe(
       (res) => {
         console.log(res);
-        this.refresh.emit()
+        this.refresh.emit(orderDetail.id)
 
       }, (err) => {
         console.log(err);

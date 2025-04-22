@@ -29,7 +29,7 @@ export class CardComponent {
     table: {
       id: '',
       name: '',
-      category: 'VIP',
+      categoryId: '',
       status: 'UNSET'
     },
     totalPrice: 0,

@@ -11,8 +11,10 @@ import { OrderDetail, OrderDetailGroupBy } from '../../../../shared/interfaces/o
 })
 export class KitchenFoodTypeComponent implements OnInit{
   @Output() refreshToKitchen = new EventEmitter()
-  refresh() {
+  refresh(orderDetailId: string) {
     this.refreshToKitchen.emit();
+    const newListOrderDetail = this.orderDetailList.data.filter(f => f.id !== orderDetailId); 
+    this.orderDetailListSort = newListOrderDetail.sort((a, b) => b.quantity - a.quantity);
   }
   
   @Input() orderDetailList: OrderDetailGroupBy = {

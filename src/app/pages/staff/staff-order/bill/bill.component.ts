@@ -3,6 +3,7 @@ import { BillDetailComponent } from "../../../../components/staff-component/bill
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrderService } from '../../../../../shared/services/order/order.service';
 import { Order, OrderBodyData, OrderDetail } from '../../../../../shared/interfaces/order.interface';
+import { ToasterService } from '../../../../toastr/toaster.service';
 
 
 @Component({
@@ -20,7 +21,7 @@ export class BillComponent implements OnInit {
     table: {
       id: "",
       name: "",
-      category: "NORMAL",
+      categoryId: "",
       status: "UNSET"
     },
     user: {
@@ -44,7 +45,11 @@ export class BillComponent implements OnInit {
 
   listOrderDetail: OrderDetail[] = [];
 
-  constructor(private route: ActivatedRoute, private orderService: OrderService,private router: Router) {
+  constructor(private route: ActivatedRoute,
+    private orderService: OrderService,
+    private router: Router,
+    private toastrService: ToasterService
+  ) {
 
   }
 
@@ -89,10 +94,7 @@ export class BillComponent implements OnInit {
     this.orderService.updateOrderById(orderId, orderBodyData).subscribe(
       (res) => {
         console.log(res);
-        localStorage.removeItem("orderId");
-        localStorage.removeItem("orderDetail");
-        localStorage.removeItem("tableId");
-        alert("Xác nhận thành công!");
+        this.toastrService.success('Thông báo','Đã xác nhận thành công!')
         this.router.navigate(['/staff/order']);
       }, (err) => {
         console.log(err);

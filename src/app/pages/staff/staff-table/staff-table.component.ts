@@ -7,6 +7,7 @@ import { TableService } from '../../../../shared/services/table/table.service';
 import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData } from '../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { Router } from '@angular/router';
+import { ToasterService } from '../../../toastr/toaster.service';
 
 @Component({
   selector: 'app-staff-table',
@@ -29,7 +30,7 @@ export class StaffTableComponent implements OnInit {
     table: {
       id: '',
       name: '',
-      category: 'VIP',
+      categoryId: '',
       status: 'UNSET'
     },
     totalPrice: 0,
@@ -47,7 +48,10 @@ export class StaffTableComponent implements OnInit {
   orderDetailList: OrderDetail[] = [];
   orderDetailListFilter: OrderDetail[] = [];
   filterButton = 'pending-h';
-  constructor(private tableService: TableService, private orderService: OrderService, private router: Router) {
+  constructor(private tableService: TableService,
+    private orderService: OrderService,
+    private toastrService: ToasterService
+  ) {
 
   }
   categoryTableList: CategoryTable[] = [];
@@ -88,7 +92,6 @@ export class StaffTableComponent implements OnInit {
 
             }
           )
-          console.log("order", this.order);
         }
       }, (err) => {
         console.log(err);
@@ -129,13 +132,17 @@ export class StaffTableComponent implements OnInit {
       }
       this.orderService.updateOrderDetail(f.id, orderDetailBodyData).subscribe(
         (res) => {
+
+          
           this.handleExitModel();
+
         }, (err) => {
           console.log(err);
 
         }
       )
     })
+    this.toastrService.success('Thông báo', 'Xác nhận thành công!')
   }
 
 
@@ -178,7 +185,6 @@ export class StaffTableComponent implements OnInit {
         }
         this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
           (res) => {
-            console.log(res);
           }, (err) => {
             console.log(err);
 

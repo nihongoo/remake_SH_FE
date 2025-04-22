@@ -6,6 +6,7 @@ import { TableService } from '../../../shared/services/table/table.service';
 import { Router } from '@angular/router';
 import { Table } from '../../../shared/interfaces/table.interface';
 import { OrderSubmitComponent } from "../../components/ordered-items-component/order-submit/order-submit.component";
+import { ToasterService } from '../../toastr/toaster.service';
 
 @Component({
   selector: 'app-ordered-items',
@@ -25,7 +26,7 @@ export class OrderedItemsComponent implements OnInit {
   totalTerm: number = 0;
   table: Table = {
     id: "",
-    category: "VIP",
+    categoryId: "",
     name: "",
     status: "UNSET"
   }
@@ -47,7 +48,7 @@ export class OrderedItemsComponent implements OnInit {
       table: {
         id: '',
         name: '',
-        category: 'VIP',
+        categoryId: '',
         status: 'UNSET'
       },
       totalPrice: 0,
@@ -64,7 +65,10 @@ export class OrderedItemsComponent implements OnInit {
   }
 
 
-  constructor(private orderService: OrderService, private tableService: TableService, private router: Router) { }
+  constructor(private orderService: OrderService,
+    private tableService: TableService,
+    private toastrService: ToasterService
+  ) { }
 
   ngOnInit(): void {
     this.orderId = localStorage.getItem("orderId") || ""
@@ -149,6 +153,7 @@ export class OrderedItemsComponent implements OnInit {
     this.orderService.createOrder(orderBodyData).subscribe(
       (res) => {
         this.termOrderDetailList = [];
+        this.toastrService.success('Thông báo','Đặt thành công!')
       }, (err) => {
         console.log(err);
 
@@ -186,6 +191,7 @@ export class OrderedItemsComponent implements OnInit {
         console.log(res);
         localStorage.removeItem("orderDetail")
         this.termOrderDetailList = [];
+        this.toastrService.success('Thông báo', 'Đặt thành công!')
       }, (err) => {
         console.log(err);
 
@@ -199,6 +205,11 @@ export class OrderedItemsComponent implements OnInit {
     this.orderService.getOderByIdObservable(orderId).subscribe(
       (res) => {
         this.orderResponse = res;
+        if (res.data.status === "CHECKED") {
+          localStorage.removeItem("orderId");
+          localStorage.removeItem("orderDetail");
+          localStorage.removeItem("tableId");
+        }
         
 
       }, (err) => {
