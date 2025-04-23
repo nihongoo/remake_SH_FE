@@ -1,0 +1,11 @@
+.modal-content{
+    height: fit-content;
+    background-color: #ffffff;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    padding: 20px;
+}
+::ng-deep .mat-bottom-sheet-container {
+    background: none;
+    padding: 0px;
+}

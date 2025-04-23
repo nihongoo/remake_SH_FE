@@ -4,34 +4,10 @@
     @for (categoryTable of categoryTableList; track categoryTable.id) {
     <div><b>{{categoryTable.name}}</b></div>
     @for (table of categoryTable.table;track table.id) {
-    <button class="btn-table" (click)="handleOnClick(table.id)">
+    <button class="btn-table" (click)="handleTableOnClick(table)">
         <app-staff-table-card class="table-card col-4 mt-3" [id]="table.id" name="{{ table.name }}" />
     </button>
+    } 
     }
-    <hr>
-    }
-    <div class="barrier" [hidden]="!isModelOpen">
-    </div>
-
-    <div class="model" [hidden]="!isModelOpen">
-      <div class="exit-btn" (click)="handleExitModel()"></div>
-      <div class="list-foods">
-        <legend class="text-center">Danh sách món</legend>
-        <ul>
-
-          @for(orderDetail of orderDetailListFilter;track orderDetail.id){
-  
-            <app-table-list-food (resfresh)="handleRefresh($event)" [filterType]="filterButton" [id]="orderDetail.id" [name]="orderDetail.product.name_en" [quantity]="orderDetail.quantity  "/>
-          }
-        </ul>
-      </div>
-      <div class="btn-submit" (click)="handleSubmit()" [hidden]="filterButton!=='pending-h'">Xác nhận</div>
-      <div class="filter-bar row gap-0">
-        <button class="col-4 filter-btn btn-1" (click)="handleFilterClick('pending-h')"><div class="pending {{filterButton}}">Chờ xác nhận</div></button>
-        <button class="col-4 filter-btn btn-2" (click)="handleFilterClick('processing-h')"><div class="processing {{filterButton}}">Đang làm</div></button>
-        <button class="col-4 filter-btn btn-3" (click)="handleFilterClick('done-h')"><div class="done {{filterButton}}">Đã hoàn thành</div></button>
-      </div>
-    </div>
-    
   </div>
 </div>

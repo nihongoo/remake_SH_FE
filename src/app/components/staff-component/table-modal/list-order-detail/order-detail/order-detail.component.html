@@ -1,0 +1,17 @@
+<div class="order-detail-content">
+    <div class=" d-flex justify-content-between">
+        <div class="order-detail-info">
+            <div class="order-detail-item">
+                {{orderDetail?.product?.name_vn}}
+            </div>
+            <div class="order-detail-item">
+                SL: {{orderDetail?.quantity}}
+            </div>
+        </div>
+        <div class="remove-btn btn align-content-center" (click)="removeOrderDetail()" [hidden]="orderDetail?.status==='DONE'">
+            <i class="bi bi-trash3-fill" style="color: red;"></i>
+        </div>
+    </div>
+    <hr class="divider">
+</div>
+

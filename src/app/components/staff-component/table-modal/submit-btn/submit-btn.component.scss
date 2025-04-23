@@ -1,0 +1,10 @@
+.submit-button{
+    display: flex;
+    justify-content: center;
+    .btn{
+        position: fixed;
+        bottom: 5px;
+        background-color: #0D163A;
+        color: #ffffff;
+    }
+}

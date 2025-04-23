@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TableListFoodComponent } from './table-list-food.component';
+import { SubmitBtnComponent } from './submit-btn.component';
 
-describe('TableListFoodComponent', () => {
-  let component: TableListFoodComponent;
-  let fixture: ComponentFixture<TableListFoodComponent>;
+describe('SubmitBtnComponent', () => {
+  let component: SubmitBtnComponent;
+  let fixture: ComponentFixture<SubmitBtnComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TableListFoodComponent]
+      imports: [SubmitBtnComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(TableListFoodComponent);
+    fixture = TestBed.createComponent(SubmitBtnComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
