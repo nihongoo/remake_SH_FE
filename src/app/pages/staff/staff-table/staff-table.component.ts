@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { StaffTableCardComponent } from '../../../components/staff-component/staff-table-card/staff-table-card.component';
 
-import { CategoryTable } from '../../../../shared/interface';
+import { CategoryTable, Tables } from '../../../../shared/interface';
 import { TableListFoodComponent } from "../../../components/staff-component/table-list-food/table-list-food.component";
 import { TableService } from '../../../../shared/services/table/table.service';
 import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData } from '../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { Router } from '@angular/router';
 import { ToasterService } from '../../../toastr/toaster.service';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
 
 @Component({
   selector: 'app-staff-table',
@@ -50,7 +51,8 @@ export class StaffTableComponent implements OnInit {
   filterButton = 'pending-h';
   constructor(private tableService: TableService,
     private orderService: OrderService,
-    private toastrService: ToasterService
+    private toastrService: ToasterService,
+    private readonly bottomSheet: MatBottomSheet,
   ) {
 
   }
@@ -66,6 +68,11 @@ export class StaffTableComponent implements OnInit {
   }
 
   isModelOpen = false;
+
+  handleTableOnClick(table: Tables) {
+    console.log(table);
+    
+  }
   handleOnClick(tableId: string) {
     this.tableId = tableId;
     this.isModelOpen = true;
@@ -148,7 +155,6 @@ export class StaffTableComponent implements OnInit {
 
 
   handleRefresh(filterButton: string) {
-    console.log(filterButton);
     if (this.filterButton === "pending-h") {
       this.orderDetailListFilter = this.orderDetailList.filter(f => f.status === "PENDING");
     } else if (this.filterButton === "processing-h") {
@@ -160,7 +166,6 @@ export class StaffTableComponent implements OnInit {
 
     this.orderService.getOrderDetail(this.order.id).subscribe(
       (res) => {
-        console.log("orderDetail list after delete:",res.data);
         
         let total = 0;
         let discount = 0;

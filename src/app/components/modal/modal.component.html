@@ -11,15 +11,15 @@
     }
     <div class="row">
       <div class="col">
-        <span class="col-header">Total</span>
+        <span class="col-header">Tổng tiền</span>
 
         <div class="modal-item-price">
-          <span>{{product.price * quantity}}</span>
+          <span>{{(product.price * quantity) | customCurrency}} vnđ</span>
         </div>
       </div>
 
       <div class="col">
-        <span class="col-header">Table No. 12</span>
+        <span class="col-header">Bàn: {{table?.name}}</span>
 
         <div class="modal-item-quantity">
           <i class="bi bi-dash-circle" (click)="handleQuantityChange('minus')"></i>
@@ -33,9 +33,9 @@
     <div class="row">
       <div class="form-outline">
         <i class="bi bi-pencil-square"></i>
-        <input type="text" class="input-field" placeholder="Chú thích">
+        <input type="text" class="input-field" placeholder="Chú thích" [(ngModel)]="note">
       </div>
-      <button (click)="handleClick()">Order</button>
+      <button (click)="handleClick()">Thêm món</button>
     </div>
   </div>
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { OrderDetail, OrderDetailBodyData } from '../../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../../shared/services/order/order.service';
 
@@ -9,10 +9,10 @@ import { OrderService } from '../../../../../shared/services/order/order.service
   templateUrl: './kitchen-list-food-model.component.html',
   styleUrl: './kitchen-list-food-model.component.scss'
 })
-export class KitchenListFoodModelComponent {
+export class KitchenListFoodModelComponent implements OnInit{
 
   constructor(private orderService: OrderService){}
-
+  
   @Output() refresh = new EventEmitter<string>()
   @Input() orderDetail: OrderDetail = {
     id: "",
@@ -42,29 +42,49 @@ export class KitchenListFoodModelComponent {
     status: "PROCESSING"
   };
   open = "";
-  openArrow = ""
-  handleSubmit(orderDetail: OrderDetail) {
-    console.log("submit", orderDetail);
-    const orderDetailBodyData: OrderDetailBodyData = {
-      id: orderDetail.id,
-      orderId: orderDetail.orderId,
-      productId: orderDetail.product.id,
-      discount: orderDetail.discount,
-      note: orderDetail.note,
-      quantity: orderDetail.quantity,
-      totalPrice: orderDetail.totalPrice,
-      status: "DONE",
+  openArrow = "";
+
+  quantityNotDone = 0;
+
+  ngOnInit(): void {
+    let quantityString = localStorage.getItem(this.orderDetail.id);
+    if (quantityString === null) {
+      localStorage.setItem(this.orderDetail.id, JSON.stringify(this.orderDetail.quantity))
     }
-    this.orderService.updateOrderDetail(orderDetail.id, orderDetailBodyData).subscribe(
-      (res) => {
-        console.log(res);
-        this.refresh.emit(orderDetail.id)
-
-      }, (err) => {
-        console.log(err);
-
+    quantityString = localStorage.getItem(this.orderDetail.id);
+    if (quantityString === null) {
+      return;
+    }
+    this.quantityNotDone = JSON.parse(quantityString);
+    console.log(this.quantityNotDone);
+    
+  }
+  handleSubmit(orderDetail: OrderDetail) {
+    if (this.quantityNotDone > 1) {
+      this.quantityNotDone -= 1;
+      localStorage.setItem(this.orderDetail.id, JSON.stringify(this.quantityNotDone));
+    } else {
+      localStorage.removeItem(this.orderDetail.id)
+      const orderDetailBodyData: OrderDetailBodyData = {
+        id: orderDetail.id,
+        orderId: orderDetail.orderId,
+        productId: orderDetail.product.id,
+        discount: orderDetail.discount,
+        note: orderDetail.note,
+        quantity: orderDetail.quantity,
+        totalPrice: orderDetail.totalPrice,
+        status: "DONE",
       }
-    )
+      this.orderService.updateOrderDetail(orderDetail.id, orderDetailBodyData).subscribe(
+        (res) => {
+          this.refresh.emit(orderDetail.id)
+          
+        }, (err) => {
+          console.log(err);
+          
+        }
+      )
+    }
     
   }
   handleClick() {

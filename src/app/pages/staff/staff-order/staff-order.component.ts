@@ -19,7 +19,6 @@ export class StaffOrderComponent implements OnInit {
     this.orderService.getOderObservable().subscribe(
       (res) => {
         this.listOrder = res.data;
-        console.log(this.listOrder);
 
       }
 

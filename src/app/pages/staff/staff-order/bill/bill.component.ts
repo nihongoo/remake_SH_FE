@@ -59,7 +59,6 @@ export class BillComponent implements OnInit {
       this.orderService.getOderByIdObservable(id).subscribe(
         (res) => {
           this.order = res.data
-          console.log(this.order);
           this.getOrderDetail(this.order.id)
         },
         (err) => {
@@ -93,7 +92,6 @@ export class BillComponent implements OnInit {
     }
     this.orderService.updateOrderById(orderId, orderBodyData).subscribe(
       (res) => {
-        console.log(res);
         this.toastrService.success('Thông báo','Đã xác nhận thành công!')
         this.router.navigate(['/staff/order']);
       }, (err) => {
@@ -132,7 +130,6 @@ export class BillComponent implements OnInit {
     }
     this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
       (res) => {
-        console.log(res);
       }, (err) => {
         console.log(err);
 

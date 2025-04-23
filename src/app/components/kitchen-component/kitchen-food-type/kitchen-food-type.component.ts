@@ -14,7 +14,7 @@ export class KitchenFoodTypeComponent implements OnInit{
   refresh(orderDetailId: string) {
     this.refreshToKitchen.emit();
     const newListOrderDetail = this.orderDetailList.data.filter(f => f.id !== orderDetailId); 
-    this.orderDetailListSort = newListOrderDetail.sort((a, b) => b.quantity - a.quantity);
+    this.orderDetailListSort = newListOrderDetail.sort();
   }
   
   @Input() orderDetailList: OrderDetailGroupBy = {
@@ -24,7 +24,7 @@ export class KitchenFoodTypeComponent implements OnInit{
   };
   orderDetailListSort: OrderDetail[] = [];
   ngOnInit(): void {
-    this.orderDetailListSort = this.orderDetailList.data.sort((a, b) => b.quantity - a.quantity);
+    this.orderDetailListSort = this.orderDetailList.data.sort();
   }
   
   

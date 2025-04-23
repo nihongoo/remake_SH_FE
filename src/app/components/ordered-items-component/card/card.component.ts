@@ -74,7 +74,6 @@ export class CardComponent {
   constructor(private orderService: OrderService) { }
 
   handleDeleteTerm() {
-    console.log(1);
 
     const newOrderDetailList = this.orderDetailList.filter(f =>
       f.id !== this.orderDetail.id
@@ -86,7 +85,6 @@ export class CardComponent {
   handleDelete() {
     this.orderService.deleteOrderDetail(this.orderDetail.id).subscribe(
       (res) => {
-        console.log("delete");
         const newOrderDetailList = this.orderDetailList.filter(f => f.id!== this.orderDetail.id)
         this.updateOrder(this.order, newOrderDetailList)
       }, (err) => {
@@ -96,7 +94,6 @@ export class CardComponent {
   }
 
   updateOrder(order: Order,orderDetailList: OrderDetail[]) {
-    console.log("update",this.orderDetailList);
     
     let total = 0;
     let discount = 0;
@@ -121,7 +118,6 @@ export class CardComponent {
     }
     this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
       (res) => {
-        console.log(res);
         this.refresh.emit(orderDetailList);
 
       }, (err) => {

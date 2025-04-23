@@ -1,15 +1,15 @@
 @if (name === "Đăng xuất") {
 <div class="card-funtion row" (click)="logout()">
-  <div class="col-3">
+  <div class="col-3 d-flex align-items-center justify-content-center">
     <i [className]="className" style="font-size: 26px"></i>
   </div>
-  <div class="col-9">{{ name }}</div>
+  <div class="col-9 d-flex align-items-center justify-content-center">{{ name }}</div>
 </div>
 }@else {
-    <div class="card-funtion row" [routerLink]="[link]">
-      <div class="col-3">
+    <div class="card-funtion d-flex p-0" [routerLink]="[link]" (click)="handleCloseModel()">
+      <div class="col-3 d-flex align-items-center justify-content-center">
         <i [className]="className" style="font-size: 26px"></i>
       </div>
-      <div class="col-9">{{ name }}</div>
+      <div class="col-9 d-flex align-items-center justify-content-center">{{ name }}</div>
     </div>
 }

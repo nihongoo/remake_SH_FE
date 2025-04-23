@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
 @Component({
@@ -12,11 +12,17 @@ export class HeaderNavbarCardComponent {
   @Input() className = '';
   @Input() name = '';
   @Input() link = '';
+  @Output() closeModel = new EventEmitter()
 
   constructor(private router: Router){}
   logout() {
     localStorage.removeItem('role');
     localStorage.removeItem('token');
+    this.handleCloseModel();
     this.router.navigate(['/'])
+  }
+
+  handleCloseModel() {
+    this.closeModel.emit();
   }
 }

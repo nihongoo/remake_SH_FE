@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { Order, OrderBodyData, OrderDetail } from '../../../../shared/interfaces/order.interface';
@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
   templateUrl: './table-list-food.component.html',
   styleUrl: './table-list-food.component.scss'
 })
-export class TableListFoodComponent {
+export class TableListFoodComponent implements OnInit{
   @Input() order: Order = {
     id: "",
     table: {
@@ -35,7 +35,7 @@ export class TableListFoodComponent {
     createdAt: new Date,
     paymentedAt: new Date,
     completedAt: new Date,
-    status: "CHECKED",
+    status: "UNCHECKED",
     orderDetails: []
   };
   @Input() listOrderDetail: OrderDetail[] = []; 
@@ -45,7 +45,14 @@ export class TableListFoodComponent {
   @Output() resfresh = new EventEmitter<string>();
   @Input() filterType = ""
 
+  hidden: boolean = false;
+
   constructor(private orderService: OrderService, private router: Router){}
+  ngOnInit(): void {
+    if (this.filterType !== "pending-h" && this.filterType !== "processing-h"){
+      this.hidden = true;
+    }
+  }
   handleDelete() {
     this.orderService.deleteOrderDetail(this.id).subscribe(
       (res) => {

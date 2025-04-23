@@ -6,12 +6,14 @@ import { Order, OrderDetail } from "../../../shared/interfaces/order.interface";
 import { ActivatedRoute } from '@angular/router';
 import { ToasterService } from '../../toastr/toaster.service';
 import { TableService } from '../../../shared/services/table/table.service';
-import { TableBodyData } from '../../../shared/interfaces/table.interface';
+import { Table } from '../../../shared/interfaces/table.interface';
+import { FormsModule } from '@angular/forms';
+import { CustomCurrencyPipe } from '../../../shared/pipes/customCurrency.pipe';
 
 @Component({
   selector: 'app-modal',
   standalone: true,
-  imports: [],
+  imports: [FormsModule, CustomCurrencyPipe],
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.scss'
 })
@@ -24,6 +26,8 @@ export class ModalComponent implements OnInit {
     private toastrService: ToasterService,
     private tableService: TableService,
   ) { }
+
+  note: string = "";
 
   date: Date = new Date();
 
@@ -54,8 +58,12 @@ export class ModalComponent implements OnInit {
     },
     quantity: 0,
     status: "PENDING",
-    totalPrice: 0
+    totalPrice: 0,
+    note: "",
+    discount:0,
   }
+
+  table?: Table;
 
   order: Order = {
     id: "",
@@ -90,36 +98,12 @@ export class ModalComponent implements OnInit {
     const day = this.date.getDate().toString().padStart(2, '0');
     const time = this.date.getTime().toString()
     this.tableId = this.route.snapshot.queryParamMap.get('tableId') || "";
-    if (this.tableId !== null && this.tableId !== "") {
-      this.tableService.getTableById(this.tableId).subscribe(
-        (res) => {
-          if (res.data.status === "SET") {
-            this.toastrService.warning('Thông báo', 'Bàn đã được đặt')
-            this.tableId = "";
-          }
-          else {
-            
-            if (!this.isAlreadyExisted("tableId")) {
-              localStorage.setItem("tableId", this.tableId)
-              const bodyTable: TableBodyData = {
-                id: res.data.id,
-                categoryId: res.data.categoryId,
-                name: res.data.name,
-                status: "SET"
-              }
-              this.tableService.updateTable(res.data.id, bodyTable).subscribe(
-                (res) => {
-                  console.log(res);
-                }, (err) => {
-                  console.log(err);
-                  
-                }
-              )
-            }
-          }
-        }
-      )
-    }
+    localStorage.setItem("tableId", this.tableId);
+    this.tableService.getTableById(this.tableId).subscribe(
+      (res) => {
+        this.table = res.data
+      }
+    )
 
     this.currentDate = year + month + day + time;
 
@@ -129,8 +113,8 @@ export class ModalComponent implements OnInit {
 
   handleQuantityChange(id: string): number {
     if (id == 'minus') {
-      if (this.quantity <= 0) {
-        return this.quantity = 0;
+      if (this.quantity <= 1) {
+        return this.quantity = 1;
       }
       return this.quantity -= 1;
     } else if (id == 'plus') {
@@ -183,7 +167,8 @@ export class ModalComponent implements OnInit {
         product: product,
         quantity: quantity,
         status: "PENDING",
-        totalPrice: quantity * product.price
+        totalPrice: quantity * product.price,
+        note: this.note
       }
 
       this.orderDetailList.push(orderDetail);

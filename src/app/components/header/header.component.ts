@@ -17,9 +17,7 @@ export class HeaderComponent implements DoCheck, OnInit{
   orderDetail: any[] = [];
   orderDetailNumber: number = 0;
   ngOnInit(): void {
-    const orderDetailString = localStorage.getItem("orderDetail") || "[]";
-    this.orderDetail = JSON.parse(orderDetailString);
-    this.orderDetail.map(f => this.orderDetailNumber++);
+    
   }
 
   role = localStorage.getItem('role');
@@ -37,7 +35,11 @@ export class HeaderComponent implements DoCheck, OnInit{
       this.listFuction = this.homeFuction
       this.hidden = false
     }
-    
+    const orderDetailString = localStorage.getItem("orderDetail") || "[]";
+    this.orderDetail = JSON.parse(orderDetailString);
+    let detailNumber = 0
+    this.orderDetail.map(f => detailNumber++);
+    this.orderDetailNumber = detailNumber;
   }
   listFuction: any = [];
   staffFuction = [
@@ -85,17 +87,21 @@ export class HeaderComponent implements DoCheck, OnInit{
 
   isModelOpen = false;
   handleClickNavbar() {
-    this.isModelOpen = true;
+    if (this.isModelOpen === true) {
+      this.isModelOpen = false;
+    } else {
+      this.isModelOpen = true;
+      
+    }
   }
   languages: string[] = ["EN", "VN"];
-  language = this.languages[0];
+  language = this.languages[1];
 
   onDropdownChange(value: string) {
     this.language = value
   }
-  handleMouseLeave() {
+  handleCloseModel() {
     this.isModelOpen = false;
-    
   }
 
 }

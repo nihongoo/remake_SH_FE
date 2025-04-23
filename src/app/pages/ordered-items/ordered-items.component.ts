@@ -205,7 +205,7 @@ export class OrderedItemsComponent implements OnInit {
     this.orderService.getOderByIdObservable(orderId).subscribe(
       (res) => {
         this.orderResponse = res;
-        if (res.data.status === "CHECKED") {
+        if (res.data?.status === "CHECKED") {
           localStorage.removeItem("orderId");
           localStorage.removeItem("orderDetail");
           localStorage.removeItem("tableId");
@@ -224,7 +224,6 @@ export class OrderedItemsComponent implements OnInit {
     this.orderService.getOrderDetail(orderId).subscribe(
       (res) => {
         this.orderDetailList = res.data
-        console.log(this.orderDetailList);
 
         this.updateOrder()
       }, (err) => {
@@ -279,6 +278,8 @@ export class OrderedItemsComponent implements OnInit {
     this.termOrderDetailList.map(orderDetail => {
       this.totalTerm += orderDetail.totalPrice
     })
+    console.log(this.totalTerm);
+    
     
   }
 }

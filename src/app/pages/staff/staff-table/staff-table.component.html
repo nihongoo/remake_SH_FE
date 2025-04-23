@@ -27,9 +27,9 @@
       </div>
       <div class="btn-submit" (click)="handleSubmit()" [hidden]="filterButton!=='pending-h'">Xác nhận</div>
       <div class="filter-bar row gap-0">
-        <button class="col-4 filter-btn btn-1" (click)="handleFilterClick('pending-h')"><div class="pending {{filterButton}}">Pending</div></button>
-        <button class="col-4 filter-btn btn-2" (click)="handleFilterClick('processing-h')"><div class="processing {{filterButton}}">Processing</div></button>
-        <button class="col-4 filter-btn btn-3" (click)="handleFilterClick('done-h')"><div class="done {{filterButton}}">Done</div></button>
+        <button class="col-4 filter-btn btn-1" (click)="handleFilterClick('pending-h')"><div class="pending {{filterButton}}">Chờ xác nhận</div></button>
+        <button class="col-4 filter-btn btn-2" (click)="handleFilterClick('processing-h')"><div class="processing {{filterButton}}">Đang làm</div></button>
+        <button class="col-4 filter-btn btn-3" (click)="handleFilterClick('done-h')"><div class="done {{filterButton}}">Đã hoàn thành</div></button>
       </div>
     </div>
     
