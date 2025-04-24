@@ -2,135 +2,31 @@
     padding-top: 6vh;
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 30px;
-
-    .row {
-        display: flex;
-        gap: 10%;
-
-        .btn-table {
-            padding: 0;
-            width: 100px;
-            height: 100px;
-            border: none;
-            border-radius: 25px;
-        }
-    }
-
-    .model {
-        position: fixed;
-        bottom: 0px;
-        width: 100vw;
-        height: 50vh;
-        background-color: rgb(255, 255, 255);
-        border-radius: 25px 25px;
-        overflow-y: scroll;
-
-
-        .exit-btn {
-            position: fixed;
-            right: 40%;
-            margin-top: 1vh;
-            width: 20%;
-            height: 1.5vh;
-            background-color: #9F9797;
-            border-radius: 25px;
-        }
-
-        .filter-bar {
-            position: fixed;
-            width: 100%;
-            bottom: 0px;
-
-            .btn-1 {
-                background-color: #d9d9d9;
-                padding: 0;
-
-                .pending {
-                    padding: 7%;
-                    height: 100%;
-                    background-color: #00000083;
-                }
-
-                .pending-h {
-                    padding: 7%;
-                    height: 100%;
-                    background-color: #00000000;
-                }
-            }
-
-            .btn-2 {
-                background-color: #F2DD6F;
-                padding: 0;
-
-                .processing {
-                    padding: 7%;
-                    height: 100%;
-                    background-color: #00000083;
-                }
-
-                .processing-h {
-                    padding: 7%;
-                    height: 100%;
-                    background-color: #00000000;
-                }
-            }
-
-            .btn-3 {
-                background-color: #9CEB82;
-                padding: 0;
-
-                .done {
-                    padding: 7%;
-                    height: 100%;
-                    background-color: #00000083;
-                }
-
-                .done-h {
-                    padding: 7%;
-                    height: 100%;
-                    background-color: #00000000;
-                }
-            }
-
-            .filter-btn {
-                height: 45px;
-                border: none;
-                text-align: center;
-            }
-        }
-
-        .list-foods {
-            margin-top: 20px;
-            margin-bottom: 150px;
-        }
-        ul{
-            padding: 0;
-        }
-        
-
-        .btn-submit {
-            position: fixed;
-            right: 7.5%;
-            bottom: 50px;
-            padding-top: 1vh;
-            border-radius: 8px;
-            background-color: #9CEB82;
+    background: #010231;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(1, 2, 49, 1) 0%, rgba(19, 20, 88, 1) 100%);
+    .row{
+        .table-category {
+            border-left: #FFFFFF 2px solid;
             color: #FFFFFF;
-            text-align: center;
-            width: 85vw;
-            height: 5vh;
+            padding-left: 10px;
         }
+        .list-table{
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5%;
 
+            .btn-table {
+                padding: 0;
+                width: 77.5px;
+                height: 77.5px;
+                border: none;
+                border-radius: 15px;
+                margin-bottom: 5%;
+            }
+        }
+    
     }
-}
 
-.barrier {
-    position: fixed;
-    top: 0;
-    background-color: #C7C7C7;
-    height: 60vh;
-    width: 100vw;
-    opacity: 0.3;
 }

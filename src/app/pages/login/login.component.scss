@@ -1,33 +1,83 @@
 .login {
-    margin-top: 5rem;
     display: flex;
+    height: 96.4%;
     justify-content: center;
-    align-items: center;
-    
-    .form {
-        border-top: solid 1px;
-        border-left: solid 1px;
-        border-radius: 15px;
-        padding: 10px;
-        box-shadow: 5px 5px 5px #0D163A;
-        
+    background: #132052;
+    background: linear-gradient(90deg, rgba(19, 32, 82, 1) 21%, rgba(23, 53, 163, 1) 83%);
 
-        .form-input{
+    .form-login {
+        display: block;
+        margin-top: auto;
+        margin-bottom: auto;
+        background-color: #192a6e;
+        border: #ffffff 1px solid;
+        border-radius: 10px;
+        padding-left: 40px;
+        padding-right: 40px;
+        padding-bottom: 25px;
+        height: fit-content;
+
+        .img-circle {
+            margin-top: 25px;
+            margin-bottom: 20px;
+            border-radius: 50px;
+            display: flex;
             justify-content: center;
-            input{
-                width: 100%;
-                border-radius: 5px;
-                padding: 8px;
+
+            img {
+                width: 60px;
+                height: auto;
             }
         }
 
-        .label {
-            width: 100%;
+        input,
+        input::placeholder {
+            background-color: inherit;
+            color: #ffffff;
+        }
+        input::placeholder{
+            font-size: 13px;
+            opacity: 0.5;
         }
 
-        .btn-login {
-            margin-top: 1rem;
-            width: 50%;
+        label {
+            color: #ffffff;
+        }
+
+        .btn {
+            margin-top: 20px;
+            color: #ffffff;
+            border: #ffffff 1px solid;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
         }
     }
 }
+
+// .form {
+//     border-top: solid 1px;
+//     border-left: solid 1px;
+//     border-radius: 15px;
+//     padding: 10px;
+//     box-shadow: 5px 5px 5px #0D163A;
+
+
+//     .form-input{
+//         justify-content: center;
+//         input{
+//             width: 100%;
+//             border-radius: 5px;
+//             padding: 8px;
+//         }
+//     }
+
+//     .label {
+//         width: 100%;
+//     }
+
+//     .btn-login {
+//         margin-top: 1rem;
+//         width: 50%;
+//     }
+// }

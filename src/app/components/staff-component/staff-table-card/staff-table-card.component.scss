@@ -8,7 +8,7 @@
     align-items: center;
     font-weight: bold;
     padding-top: 2vh;
-    border-radius: 25px;
+    border-radius: 15px;
 
     .badge {
         position: absolute;
@@ -17,4 +17,7 @@
         height: 24px;
         padding-top: 7%;
     }
+}
+.hasOrdered{
+    background-color: #ffffff;
 }

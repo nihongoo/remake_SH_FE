@@ -1,13 +1,20 @@
 <div class="container">
-
-  <div class="row w-100 justify-content-center">
+  <div class="row">
     @for (categoryTable of categoryTableList; track categoryTable.id) {
-    <div><b>{{categoryTable.name}}</b></div>
-    @for (table of categoryTable.table;track table.id) {
-    <button class="btn-table" (click)="handleTableOnClick(table)">
-        <app-staff-table-card class="table-card col-4 mt-3" [id]="table.id" name="{{ table.name }}" />
-    </button>
-    } 
+    <div>
+      <b class="table-category">{{ categoryTable.name }}</b> <br />
+      <div class="list-table">
+        @for (table of categoryTable.table;track table.id) {
+        <button class="btn-table" (click)="handleTableOnClick(table)">
+          <app-staff-table-card
+            class="table-card col-4 mt-3"
+            [id]="table.id"
+            name="{{ table.name }}"
+          />
+        </button>
+        }
+      </div>
+    </div>
     }
   </div>
 </div>
