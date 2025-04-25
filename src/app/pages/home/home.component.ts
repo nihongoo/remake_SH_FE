@@ -8,6 +8,8 @@ import {MatBottomSheet} from '@angular/material/bottom-sheet';
 import {Product} from "../../../shared/interfaces/product.interface";
 import {Category, GroupCategory} from "../../../shared/interfaces/category.interface";
 import { ActivatedRoute, Router } from '@angular/router';
+import { TableService } from '../../../shared/services/table/table.service';
+import { ToasterService } from '../../toastr/toaster.service';
 
 @Component({
   selector: 'app-home',
@@ -24,12 +26,16 @@ export class HomeComponent implements OnInit {
     private readonly menuService: MenuService,
     private readonly bottomSheet: MatBottomSheet,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private tableService: TableService,
+    private toastrService: ToasterService
   ) { }
 
   data: MenuData = {
     background: []
   };
+
+  tableId: string = "";
 
   categories: Category[] = [];
 
@@ -68,10 +74,12 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe(params => {
-      const tableId = params['tableId'];
-    });
-    this.router.navigate([''], { queryParams: { tableId: 'vip1' } });
+    const tableId:string = this.route.snapshot.queryParamMap.get('tableId')||""
+    const tableIdLocal = localStorage.getItem('tableId');
+    if (!tableIdLocal) {
+      this.getTableUnset(tableId);
+    }
+    this.router.navigate([''], { queryParams: { tableId: tableIdLocal } });
     this.menuService.getDataObservable().subscribe(
       (res) => {
         this.data = res;
@@ -106,6 +114,15 @@ export class HomeComponent implements OnInit {
     )
 
     
+  }
+  getTableUnset(tableId: string) {
+    this.tableService.getTableById(tableId).subscribe(
+      (res) => {
+        if (res.data.status === "SET") {
+          this.toastrService.warning('Thông báo','Bàn đã được đặt! Mời quý khách chọn bàn khác!')
+        }
+      }
+    )
   }
 
   handleGroupCategories () {

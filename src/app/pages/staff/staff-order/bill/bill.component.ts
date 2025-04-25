@@ -4,6 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { OrderService } from '../../../../../shared/services/order/order.service';
 import { Order, OrderBodyData, OrderDetail } from '../../../../../shared/interfaces/order.interface';
 import { ToasterService } from '../../../../toastr/toaster.service';
+import { TableService } from '../../../../../shared/services/table/table.service';
+import { Tables } from '../../../../../shared/interface';
 
 
 @Component({
@@ -48,7 +50,8 @@ export class BillComponent implements OnInit {
   constructor(private route: ActivatedRoute,
     private orderService: OrderService,
     private router: Router,
-    private toastrService: ToasterService
+    private toastrService: ToasterService,
+    private tableService: TableService
   ) {
 
   }
@@ -72,15 +75,15 @@ export class BillComponent implements OnInit {
     }
 
   }
-  
-  
 
-  
+
+
+
   handleSubmit(orderId: string) {
     const orderBodyData: OrderBodyData = {
       id: orderId,
       tableId: this.order.table.id,
-      userId: "67ef64b4cb41160882da5002",
+      userId: this.order.user.id,
       totalPrice: this.order.totalPrice,
       discountPrice: this.order.discountPrice,
       finalPrice: this.order.finalPrice,
@@ -92,23 +95,33 @@ export class BillComponent implements OnInit {
     }
     this.orderService.updateOrderById(orderId, orderBodyData).subscribe(
       (res) => {
-        this.toastrService.success('Thông báo','Đã xác nhận thành công!')
-        this.router.navigate(['/staff/order']);
+        const tableUpdate: Tables = {
+          ...this.order.table,
+          status: "UNSET"
+        }
+        this.tableService.updateTable(this.order.table.id, tableUpdate).subscribe(
+          (res) => {
+            console.log("update table", res);
+            this.toastrService.success('Thông báo', 'Đã xác nhận thành công!')
+            this.router.navigate(['/staff/order']);
+
+
+          }, (err) => {
+            console.log(err);
+
+          }
+        )
       }, (err) => {
         console.log(err);
-      } 
+      }
     )
 
   }
   handleClick(payment: string, orderId: string) {
-
-
-
-
     const orderBodyData: OrderBodyData = {
       id: orderId,
       tableId: this.order.table.id,
-      userId: "67ef64b4cb41160882da5002",
+      userId: this.order.user.id,
       totalPrice: this.order.totalPrice,
       discountPrice: this.order.discountPrice,
       finalPrice: this.order.finalPrice,
@@ -130,11 +143,13 @@ export class BillComponent implements OnInit {
     }
     this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
       (res) => {
+        console.log("update order");
+
       }, (err) => {
         console.log(err);
-
       }
     );
+
 
   }
 
@@ -144,7 +159,7 @@ export class BillComponent implements OnInit {
         this.listOrderDetail = res.data
       }, (err) => {
         console.log(err);
-        
+
       }
     )
   }

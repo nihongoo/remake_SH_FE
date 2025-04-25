@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from "./components/header/header.component";
 import { ToastrComponent } from "./toastr/toastr.component";
+import { ToasterService } from './toastr/toaster.service';
 
 @Component({
   selector: 'app-root',

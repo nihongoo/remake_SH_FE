@@ -1,22 +1,15 @@
-<div class="order row mt-2">
-  <div class="col-4 info">
-    <div class="left box">
-      <legend>ID</legend>
-      <p class="info-body">
-        {{id}}
-      </p>
+<div class="order mt-5">
+  <div class="order-content">
+    <div class="left-content">
+      <div class="left-content-name mb-3">
+        Bàn: {{table}}
+      </div>
+      <div class="left-content-price">
+        Tổng tiền: {{total | customCurrency }} vnđ
+      </div>
     </div>
-  </div>
-  <div class="col-4 info">
-    <div class="box">
-      <legend>Bàn</legend>
-      <p class="info-body">{{table}}</p>
-    </div>
-  </div>
-  <div class="col-4 info">
-    <div class="right box">
-      <legend>Tổng tiền</legend>
-      <p class="info-body">{{total|customCurrency}} vnd</p>
+    <div class="right-content">
+      <img src="/SafeHouseHomeIcon.png" alt="SafeHouseHomeIcon">
     </div>
   </div>
 </div>

@@ -1,6 +1,7 @@
 import { Component, DoCheck, Input, OnChanges, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { HeaderNavbarCardComponent } from "./header-navbar-card/header-navbar-card.component";
+import { OrderService } from '../../../shared/services/order/order.service';
 
 @Component({
   selector: 'app-header',
@@ -16,52 +17,58 @@ export class HeaderComponent implements DoCheck, OnInit{
   
   orderDetail: any[] = [];
   orderDetailNumber: number = 0;
-  ngOnInit(): void {
-    
+  constructor(private orderService: OrderService) { }
+  numberOrder: number = 0;
+  ngOnInit(): void {  
+    if (this.role === "STAFF") {
+      this.orderService.getOderObservable().subscribe(
+        (res) => {
+          res.data.map(order => this.numberOrder += 1);
+        }
+      )
+    }
   }
 
   role = localStorage.getItem('role');
   hidden = false;
   ngDoCheck(): void {
-    if (localStorage.getItem('role')==="STAFF") {
-      this.listFuction = this.staffFuction
-      this.hidden = true
-    }
-    if (localStorage.getItem('role') === "KITCHEN") {
-      this.listFuction = this.kitchenFuction
-      this.hidden = true
-    }
-    if (localStorage.getItem('role') !== "STAFF" && localStorage.getItem('role') !== "KITCHEN") {
-      this.listFuction = this.homeFuction
-      this.hidden = false
-    }
     const orderDetailString = localStorage.getItem("orderDetail") || "[]";
     this.orderDetail = JSON.parse(orderDetailString);
     let detailNumber = 0
     this.orderDetail.map(f => detailNumber++);
     this.orderDetailNumber = detailNumber;
+    if (localStorage.getItem('role')==="STAFF") {
+      this.listFuction = this.staffFuction
+      this.role = "STAFF"
+      this.hidden = false
+    }
+    if (localStorage.getItem('role') === "KITCHEN") {
+      this.role = "KITCHEN"
+      this.listFuction = this.kitchenFuction
+      this.hidden = true
+    }
+    if (localStorage.getItem('role') !== "STAFF" && localStorage.getItem('role') !== "KITCHEN") {
+      this.role = ""
+      this.listFuction = this.homeFuction
+      this.hidden = false
+    }
   }
   listFuction: any = [];
   staffFuction = [
     {
       id: 1,
-      name: "Dashboard",
-      link: "/staff"
-    },
-    {
-      id: 2,
       name: "Bàn",
       className: "fa-solid fa-utensils",
       link: "/staff/table"
     },
     {
-      id: 3,
+      id: 2,
       name: "Đơn",
       className: "bi bi-card-checklist",
       link: "/staff/order"
     },
     {
-      id: 4,
+      id: 3,
       name: "Đăng xuất",
       className: "bi bi-person-fill",
     }

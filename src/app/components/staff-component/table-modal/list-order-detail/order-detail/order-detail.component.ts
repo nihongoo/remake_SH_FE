@@ -12,7 +12,8 @@ import { OrderService } from '../../../../../../shared/services/order/order.serv
 export class OrderDetailComponent {
   @Input() orderDetail?: OrderDetail;
   @Output() refresh = new EventEmitter<string>();
-
+  popUpOpen = true;
+  
   constructor(private orderService: OrderService){}
   removeOrderDetail() {
     if (!this.orderDetail) {
@@ -20,10 +21,17 @@ export class OrderDetailComponent {
     }
     this.orderService.deleteOrderDetail(this.orderDetail?.id).subscribe(
       (res) => {
+        this.closePopUp();
         this.refresh.emit(this.orderDetail?.id);
       }, (err) => {
         console.log(err);
       }
     );
+  }
+  popUp() {
+    this.popUpOpen = false
+  }
+  closePopUp() {
+    this.popUpOpen = true
   }
 }

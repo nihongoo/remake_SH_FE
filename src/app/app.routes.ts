@@ -8,7 +8,6 @@ import { RegisterComponent } from './pages/register/register.component';
 import { StaffOrderComponent } from './pages/staff/staff-order/staff-order.component';
 import { BillComponent } from './pages/staff/staff-order/bill/bill.component';
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
-import { StaffDashboardComponent } from './pages/staff/staff-dashboard/staff-dashboard.component';
 
 export const routes: Routes = [
     {
@@ -30,7 +29,8 @@ export const routes: Routes = [
         children: [
             {
                 path: '',
-                component: StaffDashboardComponent
+                redirectTo: 'table',
+                pathMatch: 'full'
             },
             {
                 path: 'table',

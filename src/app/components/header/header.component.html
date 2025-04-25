@@ -1,39 +1,61 @@
 <div class="container">
   <div class="row">
     <div class="col">
-      <i class="bi bi-list" style="font-size: 30px" (click)="handleClickNavbar()"></i>
+      <i
+        class="bi bi-list"
+        style="font-size: 30px"
+        (click)="handleClickNavbar()"
+      ></i>
       <button class="home" [routerLink]="['/']">
-        <img src="SafeHouseHomeIcon.png" alt="safehouseIcon.png">
+        <img src="SafeHouseHomeIcon.png" alt="safehouseIcon.png" />
       </button>
-
     </div>
     <div class="col left">
       <div class="dropdown">
-        <button class="dropdown-toggle" style="margin-right: 20px;" data-bs-toggle="dropdown">
-          {{language}}
+        <button
+          class="dropdown-toggle"
+          style="margin-right: 20px"
+          data-bs-toggle="dropdown"
+        >
+          {{ language }}
         </button>
-        <ul class="dropdown-menu" >
+        <ul class="dropdown-menu">
           @for (item of languages; track $index) {
-            <li class="languages-item">
-              <span  class="dropdown-item" (click)="onDropdownChange(item)">{{item}}</span>
-            </li>
+          <li class="languages-item">
+            <span class="dropdown-item" (click)="onDropdownChange(item)">{{
+              item
+            }}</span>
+          </li>
           }
         </ul>
       </div>
-
-      <button [routerLink]="['/orderedItems']" [hidden]="hidden">
-        <img class="img-fluid" src="restaurant.png" alt="restaurant.png">
-        <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">{{orderDetailNumber}}</span>
+      @if (role === "STAFF") {
+      <button [routerLink]="['/staff/order']" [hidden]="hidden">
+        <i class="bi bi-card-text" style="font-size: 26px;"></i>
+        <span
+          class="top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          >{{ numberOrder }}</span
+        >
       </button>
-
+      }@else {
+      <button [routerLink]="['/orderedItems']" [hidden]="hidden">
+        <img class="img-fluid" src="restaurant.png" alt="restaurant.png" />
+        <span
+          class="top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          >{{ orderDetailNumber }}</span
+        >
+      </button>
+      }
     </div>
   </div>
-  
-
 </div>
 <div class="model" [hidden]="!isModelOpen">
   @for (item of listFuction; track $index) {
-    <app-header-navbar-card (closeModel)="handleCloseModel()" [name]="item.name" [className]="item.className" [link]="item.link"/>
+  <app-header-navbar-card
+    (closeModel)="handleCloseModel()"
+    [name]="item.name"
+    [className]="item.className"
+    [link]="item.link"
+  />
   }
-  
 </div>

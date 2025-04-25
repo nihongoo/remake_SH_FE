@@ -9,6 +9,7 @@ import { TableService } from '../../../shared/services/table/table.service';
 import { Table } from '../../../shared/interfaces/table.interface';
 import { FormsModule } from '@angular/forms';
 import { CustomCurrencyPipe } from '../../../shared/pipes/customCurrency.pipe';
+import { Tables } from '../../../shared/interface';
 
 @Component({
   selector: 'app-modal',
@@ -60,7 +61,7 @@ export class ModalComponent implements OnInit {
     status: "PENDING",
     totalPrice: 0,
     note: "",
-    discount:0,
+    discount: 0,
   }
 
   table?: Table;
@@ -97,18 +98,24 @@ export class ModalComponent implements OnInit {
     const month = (this.date.getMonth() + 1).toString().padStart(2, '0');
     const day = this.date.getDate().toString().padStart(2, '0');
     const time = this.date.getTime().toString()
-    this.tableId = this.route.snapshot.queryParamMap.get('tableId') || "";
-    localStorage.setItem("tableId", this.tableId);
-    this.tableService.getTableById(this.tableId).subscribe(
-      (res) => {
-        this.table = res.data
-      }
-    )
+
+    const tableId = this.route.snapshot.queryParamMap.get('tableId');
+    if (tableId !== null) {
+      this.tableService.getTableById(tableId).subscribe(
+        (res) => {
+            this.table = res.data
+        }, (err) => {
+          console.log(err);
+
+        }
+      )
+
+    }
 
     this.currentDate = year + month + day + time;
 
-    
-    
+
+
   }
 
   handleQuantityChange(id: string): number {
@@ -125,9 +132,7 @@ export class ModalComponent implements OnInit {
   }
 
   handleClick(): void {
-    
-    const tableId = localStorage.getItem('tableId');
-    if (tableId !== null && tableId !== "") {
+    if (this.isTableIdExisted()) {
       this.setCurrentDate(this.currentDate);
       if (!this.isAlreadyExisted("orderDetail")) {
         localStorage.setItem("orderDetail", JSON.stringify([]));
@@ -137,8 +142,31 @@ export class ModalComponent implements OnInit {
       }
       this.createOrderDetail(this.product, this.quantity);
     } else {
-      this.toastrService.error("Lỗi!", "Vui lòng quét QR bàn");
-      
+      this.toastrService.info('Thông báo','Vui lòng quét mã QR bàn!')
+    }
+  }
+
+  isTableIdExisted() {
+    const tableIdLocal = localStorage.getItem('tableId')
+    if (this.table?.status === "UNSET"&&!tableIdLocal) {
+      localStorage.setItem('tableId', this.table.id)
+      const tableUpdate: Tables = {
+        ...this.table,
+        status: "SET"
+      }
+      this.tableService.updateTable(this.table.id, tableUpdate).subscribe(
+        (res) => {
+        }, (err) => {
+          console.log(err);
+          
+        }
+      )
+    }
+    const tableId = localStorage.getItem('tableId')
+    if (tableId) {
+      return true;
+    } else {
+      return false;
     }
   }
 
@@ -174,8 +202,8 @@ export class ModalComponent implements OnInit {
       this.orderDetailList.push(orderDetail);
       localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
       this.toastrService.success("Thông báo", "Thêm thành công!");
-      
-      
+
+
     } else {
       this.orderDetailList.map(orderDetail => {
         if (orderDetail.product.id === product.id) {

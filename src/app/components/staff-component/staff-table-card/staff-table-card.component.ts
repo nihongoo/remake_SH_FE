@@ -20,7 +20,6 @@ export class StaffTableCardComponent implements OnChanges{
     this.orderService.getOrderByTableId(this.id).subscribe(
       (res) => {
         this.message = res.message;
-        console.log(this.message);
       }
     )
   }
