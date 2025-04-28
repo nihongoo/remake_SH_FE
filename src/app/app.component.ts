@@ -1,8 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from "./components/header/header.component";
 import { ToastrComponent } from "./toastr/toastr.component";
-import { ToasterService } from './toastr/toaster.service';
+import { UserService } from '../shared/services/user/user.service';
 
 @Component({
   selector: 'app-root',
@@ -11,8 +11,7 @@ import { ToasterService } from './toastr/toaster.service';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
-export class AppComponent {
-  
+export class AppComponent{
   title = 'SafeHouse';
 
 }

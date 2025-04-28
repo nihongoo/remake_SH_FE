@@ -1,7 +1,8 @@
-import { Component, DoCheck, Input, OnChanges, OnInit } from '@angular/core';
+import { Component, DoCheck, OnChanges, OnInit, SimpleChanges} from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { HeaderNavbarCardComponent } from "./header-navbar-card/header-navbar-card.component";
 import { OrderService } from '../../../shared/services/order/order.service';
+import { UserService } from '../../../shared/services/user/user.service';
 
 @Component({
   selector: 'app-header',
@@ -13,42 +14,34 @@ import { OrderService } from '../../../shared/services/order/order.service';
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
-export class HeaderComponent implements DoCheck, OnInit{
+export class HeaderComponent implements OnInit, DoCheck{
   
+  role = ""
   orderDetail: any[] = [];
   orderDetailNumber: number = 0;
-  constructor(private orderService: OrderService) { }
+  constructor(private orderService: OrderService,private userService: UserService) { }
   numberOrder: number = 0;
-  ngOnInit(): void {  
-    if (this.role === "STAFF") {
-      this.orderService.getOderObservable().subscribe(
-        (res) => {
-          res.data.map(order => this.numberOrder += 1);
-        }
-      )
-    }
+  ngOnInit(): void {
   }
 
-  role = localStorage.getItem('role');
   hidden = false;
   ngDoCheck(): void {
     const orderDetailString = localStorage.getItem("orderDetail") || "[]";
+    const role = localStorage.getItem('role') || "";
+    this.role = role
     this.orderDetail = JSON.parse(orderDetailString);
     let detailNumber = 0
     this.orderDetail.map(f => detailNumber++);
     this.orderDetailNumber = detailNumber;
-    if (localStorage.getItem('role')==="STAFF") {
+    if (role ==="STAFF") {
       this.listFuction = this.staffFuction
-      this.role = "STAFF"
       this.hidden = false
     }
-    if (localStorage.getItem('role') === "KITCHEN") {
-      this.role = "KITCHEN"
+    if (role === "KITCHEN") {
       this.listFuction = this.kitchenFuction
       this.hidden = true
     }
-    if (localStorage.getItem('role') !== "STAFF" && localStorage.getItem('role') !== "KITCHEN") {
-      this.role = ""
+    if (role !== "STAFF" && localStorage.getItem('role') !== "KITCHEN") {
       this.listFuction = this.homeFuction
       this.hidden = false
     }

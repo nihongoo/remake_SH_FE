@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, RouterOutlet} from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
+import { UserService } from '../../../shared/services/user/user.service';
 
 @Component({
   selector: 'app-staff',
@@ -8,15 +9,19 @@ import { Router, RouterOutlet} from '@angular/router';
   templateUrl: './staff.component.html',
   styleUrl: './staff.component.scss'
 })
-export class StaffComponent implements OnInit{
-  constructor(private router: Router){}
+export class StaffComponent implements OnInit {
+  constructor(private router: Router, private userService: UserService) { }
   ngOnInit(): void {
-    if (localStorage.getItem('role')==="KITCHEN") {
-      this.router.navigate(['kitchen'])
-    }else if (localStorage.getItem('role')!=="STAFF") {
-      this.router.navigate([''])
-    }
+    this.userService.getCurrentUser().subscribe(
+      (res) => {
+        if (res.data.role === "KITCHEN") {
+          this.router.navigate(['/kitchen'])
+        }
+      }, (err) => {
+        this.router.navigate(['/'])
+      }
+    )
   }
-  
+
 
 }

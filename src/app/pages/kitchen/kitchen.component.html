@@ -1,9 +1,9 @@
 
-<div>
+<div class="list-order-detail pt-2">
     <h4 class="text-center">Danh sách món</h4>
-</div>
-<div>
-  @for(orderDetailList of orderDetailListGroupBy;track orderDetailList.name){
-  <app-kitchen-food-type (refreshToKitchen)="handleRefresh()" [orderDetailList]="orderDetailList" />
-  }
+    <div>
+      @for(orderDetailList of orderDetailListGroupBy;track orderDetailList.name){
+      <app-kitchen-food-type (refreshToKitchen)="handleRefresh()" [orderDetailList]="orderDetailList" />
+      }
+    </div>
 </div>

@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { OrderDetail, OrderDetailGroupBy } from '../../../shared/interfaces/order.interface';
 import { from, groupBy, mergeMap, of, toArray, zip } from 'rxjs';
+import { UserService } from '../../../shared/services/user/user.service';
 
 @Component({
   selector: 'app-kitchen',
@@ -22,13 +23,20 @@ export class KitchenComponent implements OnInit {
 
 
 
-  constructor(private router: Router, private orderService: OrderService) { }
+  constructor(private router: Router,
+    private orderService: OrderService,
+    private userService: UserService
+  ) { }
   ngOnInit(): void {
-    if (localStorage.getItem('role') === "STAFF") {
-      this.router.navigate(['staff'])
-    } else if (localStorage.getItem('role') !== "KITCHEN") {
-      this.router.navigate([''])
-    }
+    this.userService.getCurrentUser().subscribe(
+      (res) => {
+        if (res.data.role === "STAFF") {
+          this.router.navigate(['/staff'])
+        }
+      }, (err) => {
+        this.router.navigate(['/'])
+      }
+    )
     this.getAllOrderDetailByStatus();
   }
 

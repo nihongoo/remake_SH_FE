@@ -25,6 +25,7 @@ export class KitchenFoodTypeComponent implements OnInit{
   orderDetailListSort: OrderDetail[] = [];
   ngOnInit(): void {
     this.orderDetailListSort = this.orderDetailList.data.sort();
+    localStorage.setItem("listOrderDetail", JSON.stringify([]));
   }
   
   

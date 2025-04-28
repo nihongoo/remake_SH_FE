@@ -74,12 +74,12 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const tableId:string = this.route.snapshot.queryParamMap.get('tableId')||""
-    const tableIdLocal = localStorage.getItem('tableId');
-    if (!tableIdLocal) {
+    const tableId = this.route.snapshot.queryParamMap.get('tableId')
+    
+    if (tableId) {
       this.getTableUnset(tableId);
     }
-    this.router.navigate([''], { queryParams: { tableId: tableIdLocal } });
+    this.router.navigate([''], { queryParams: { tableId: tableId } });
     this.menuService.getDataObservable().subscribe(
       (res) => {
         this.data = res;

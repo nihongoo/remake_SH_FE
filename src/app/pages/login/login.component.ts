@@ -14,7 +14,7 @@ import { Router } from '@angular/router';
 export class LoginComponent {
   constructor(private readonly userService: UserService, private router: Router){}
   loginForm: FormGroup = new FormGroup({
-    email: new FormControl('',[Validators.required,Validators.email]),
+    username: new FormControl('',[Validators.required,Validators.email]),
     password: new FormControl('',[Validators.required])
 
   });
@@ -23,22 +23,24 @@ export class LoginComponent {
     
     this.userService.login(this.loginForm.value).subscribe(
       (res) => {
-        localStorage.setItem('token', res.token);
-        localStorage.setItem('role', res.role);
-        if (localStorage.getItem('role')==="KITCHEN") {
-          this.router.navigate(['kitchen']);
-        }
-        if (localStorage.getItem('role')==="STAFF") {
-          this.router.navigate(['staff']);
-        }
-        
-        
+        localStorage.setItem('token', res.data.access_token)
+        this.userService.getCurrentUser().subscribe(
+          (res) => {
+            localStorage.setItem('role', res.data.role);
+            if (res.data.role === "STAFF") {
+              this.router.navigate(['staff'])
+            }else if (res.data.role === "KITCHEN") {
+              this.router.navigate(['kitchen'])
+            }
+          }
+        )
       },
       (err) => {
         console.log("denied");
         
       }
     )
+    
     
   }
 }

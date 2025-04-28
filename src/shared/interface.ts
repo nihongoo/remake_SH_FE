@@ -30,12 +30,16 @@ export interface RegisterForm {
   role: string
 }
 
-export interface ResponseLogin{
-  token: string;
-  type: string;
-  id: string;
-  name: string;
-  role: string;
+export interface ResponseLogin extends ApiResponse{
+  data: {
+    user: {
+      type: string;
+      id: string;
+      name: "";
+      role: "";
+    },
+    access_token: string;
+  }
 }
 
 export interface ResponseRegister extends ApiResponse {

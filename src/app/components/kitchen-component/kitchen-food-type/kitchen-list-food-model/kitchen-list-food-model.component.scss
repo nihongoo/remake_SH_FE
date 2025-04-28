@@ -1,6 +1,7 @@
 .board {
-    border: black 1px solid;
     border-radius: 5px;
+    background-color: #EEEEEE;
+    opacity: 0.8;
     padding: 0;
     .food-card {
         padding: 10px;
@@ -11,11 +12,10 @@
             top: 0px;
             right: 0px;
             height: 100%;
-            background-color: #C6FFB9;
+            background-color: transparent;
             border-radius: 5px 5px 5px 5px;
             border: none;
-            .arrow-btn{
-                background-color: #ffffff;
+            .arrow-btn{ 
                 border-radius: 0px 5px 5px 0px;
             }
             .submit-btn{
@@ -26,6 +26,7 @@
             }
             .open{
                 width: 200px;
+                background-color: #1ace53;
             }
             .open-arrow{
                 background-color: rgb(207, 204, 204);

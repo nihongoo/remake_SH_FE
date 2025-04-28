@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
 import { ToasterService } from '../../../toastr/toaster.service';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { TableModalComponent } from '../../../components/staff-component/table-modal/table-modal.component';
+import { UserService } from '../../../../shared/services/user/user.service';
 
 @Component({
   selector: 'app-staff-table',
@@ -51,7 +52,6 @@ export class StaffTableComponent implements OnInit {
   filterButton = 'pending-h';
   constructor(private tableService: TableService,
     private orderService: OrderService,
-    private toastrService: ToasterService,
     private readonly bottomSheet: MatBottomSheet,
   ) {
 
@@ -64,6 +64,7 @@ export class StaffTableComponent implements OnInit {
         this.categoryTableList = res.data
       }
     )
+    
 
   }
 

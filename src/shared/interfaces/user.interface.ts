@@ -1,3 +1,4 @@
+import { ApiResponse } from "../interface";
 import {UserRoleType} from "../types/user.type";
 
 export interface User {
@@ -9,3 +10,11 @@ export interface User {
   role: UserRoleType;
 }
 
+export interface CurrentUserResponse extends ApiResponse {
+  data: {
+    type: string;
+    id: string;
+    name: string;
+    role: string;
+  }
+}

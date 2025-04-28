@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { UserService } from '../../../../shared/services/user/user.service';
 
 @Component({
   selector: 'app-header-navbar-card',
@@ -14,12 +15,22 @@ export class HeaderNavbarCardComponent {
   @Input() link = '';
   @Output() closeModel = new EventEmitter()
 
-  constructor(private router: Router){}
+  constructor(private router: Router,private userService: UserService){}
   logout() {
-    localStorage.removeItem('role');
-    localStorage.removeItem('token');
-    this.handleCloseModel();
-    this.router.navigate(['/'])
+    
+    this.userService.logout().subscribe(
+      (res) => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('role');
+        console.log(res);
+        
+        this.handleCloseModel();
+        this.router.navigate(['/'])
+      }, (err) => {
+        console.log(err);
+        
+      }
+    )
   }
 
   handleCloseModel() {
