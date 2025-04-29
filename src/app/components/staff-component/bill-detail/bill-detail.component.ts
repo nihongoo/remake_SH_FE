@@ -1,10 +1,7 @@
-import { Component, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
-import { Order, OrderBodyData, OrderDetail } from '../../../../shared/interfaces/order.interface';
+import { Component, EventEmitter, Input, Output} from '@angular/core';
+import { Order, OrderDetail } from '../../../../shared/interfaces/order.interface';
 import { DatePipe } from '@angular/common';
-import { Table } from '../../../../shared/interfaces/table.interface';
-import { Product } from '../../../../shared/interfaces/product.interface';
-import { OrderService } from '../../../../shared/services/order/order.service';
-import { Router } from '@angular/router';
+
 import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe';
 
 @Component({
@@ -15,7 +12,8 @@ import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe
   styleUrl: './bill-detail.component.scss'
 })
 export class BillDetailComponent {
-
+  @Input() isModalOpen = false;
+  @Output() openModalSubmit = new EventEmitter();
   @Input() order: Order = {
     id: "",
     table: {
@@ -42,7 +40,10 @@ export class BillDetailComponent {
     status: "CHECKED",
     orderDetails: []
   };
-
+  
   @Input() listOrderDetail: OrderDetail[] = [];
   
+  handleOpenModalSubmit() {
+    this.openModalSubmit.emit()
+  }
 }

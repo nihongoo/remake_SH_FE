@@ -6,11 +6,18 @@
     .food-card {
         padding: 10px;
         position: relative;
+        .content{
+            .quantity{
+                margin-right: 30px;
+                font-weight: 600;
+                text-decoration: underline;
+            }
+        }
         .model {
             padding: 0;
             position: absolute;
             top: 0px;
-            right: 0px;
+            right: 10px;
             height: 100%;
             background-color: transparent;
             border-radius: 5px 5px 5px 5px;

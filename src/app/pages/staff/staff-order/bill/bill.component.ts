@@ -6,16 +6,20 @@ import { Order, OrderBodyData, OrderDetail } from '../../../../../shared/interfa
 import { ToasterService } from '../../../../toastr/toaster.service';
 import { TableService } from '../../../../../shared/services/table/table.service';
 import { Tables } from '../../../../../shared/interface';
+import { FormsModule } from '@angular/forms';
 
 
 @Component({
   selector: 'app-bill',
   standalone: true,
-  imports: [BillDetailComponent],
+  imports: [BillDetailComponent,FormsModule],
   templateUrl: './bill.component.html',
   styleUrl: './bill.component.scss'
 })
 export class BillComponent implements OnInit {
+
+  
+  
   cash = "cash-h";
   bank = "";
   order: Order = {
@@ -44,41 +48,47 @@ export class BillComponent implements OnInit {
     status: "CHECKED",
     orderDetails: []
   };
-
+  isOpen = false;
+  customerPay = 0;
+  payBackCustomer = 0;
+  
   listOrderDetail: OrderDetail[] = [];
-
+  
   constructor(private route: ActivatedRoute,
     private orderService: OrderService,
     private router: Router,
     private toastrService: ToasterService,
     private tableService: TableService
   ) {
-
+    
   }
-
+  
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id')
     if (id) {
-      this.orderService.getOderByIdObservable(id).subscribe(
-        (res) => {
-          this.order = res.data
-          this.getOrderDetail(this.order.id)
-        },
-        (err) => {
-          console.log(err);
-
-        }
-      )
+      this.getOrderById(id);
     } else {
       console.log("id is null");
-
+      
     }
-
+    
   }
+  
+  getOrderById(id: string) {
+    this.orderService.getOderByIdObservable(id).subscribe(
+      (res) => {
+        this.order = res.data
+        this.payBackCustomer = this.customerPay - this.order.finalPrice;
+        this.getOrderDetail(this.order.id)
+      },
+      (err) => {
+        console.log(err);
 
-
-
-
+      }
+    )
+  }
+  
+  
   handleSubmit(orderId: string) {
     const orderBodyData: OrderBodyData = {
       id: orderId,
@@ -104,18 +114,18 @@ export class BillComponent implements OnInit {
             console.log("update table", res);
             this.toastrService.success('Thông báo', 'Đã xác nhận thành công!')
             this.router.navigate(['/staff/order']);
-
-
+            
+            
           }, (err) => {
             console.log(err);
-
+            
           }
         )
       }, (err) => {
         console.log(err);
       }
     )
-
+    
   }
   handleClick(payment: string, orderId: string) {
     const orderBodyData: OrderBodyData = {
@@ -131,7 +141,7 @@ export class BillComponent implements OnInit {
       completedAt: this.order.completedAt,
       status: this.order.status
     }
-
+    
     if (payment === "cash") {
       orderBodyData.paymentMethod = "CASH";
       this.cash = "cash-h";
@@ -143,25 +153,34 @@ export class BillComponent implements OnInit {
     }
     this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
       (res) => {
-        console.log("update order");
-
+        this.getOrderById(orderBodyData.id);
       }, (err) => {
         console.log(err);
       }
     );
-
-
+    
+    
   }
-
+  
   getOrderDetail(orderId: string) {
     this.orderService.getOrderDetail(orderId).subscribe(
       (res) => {
         this.listOrderDetail = res.data
       }, (err) => {
         console.log(err);
-
+        
       }
     )
   }
-
+  openModalSubmit() {
+    this.isOpen = !this.isOpen;
+  }
+  
+  handleIncreaseCustomerPay(number: number) {
+    this.customerPay += number;
+    this.payBackCustomer = this.customerPay-this.order.finalPrice;
+  }
+  calculatePayment() {
+    this.payBackCustomer = this.customerPay - this.order.finalPrice;
+  }
 }

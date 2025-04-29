@@ -1,29 +1,37 @@
-.container-fluid {
+.order-info {
+    background-color: #ffffff;
     overflow: scroll;
     overflow-x: hidden;
-    .body-bill{
-        margin-bottom: 31vh;
+    border-radius: 15px;
+    padding: 10px;
+    .title-order{
+        margin-bottom: 20px;
+        h5{
+            margin: 0;
+        }
+        .date{
+
+        }
     }
-    ul {
-        padding: 0 13px;
-        list-style: none;
-
-        li {
-            padding-top: 15px;
-            border-bottom: black 1px solid;
-
-            .food-info {
-                padding: 0;
+    .body-bill{
+        margin-bottom: 20vh;
+        .list-order-detail{
+            margin-top: 20px;
+            border-bottom: #000000 3px solid;
+            .table-head{
+                border-bottom: #000000 3px solid;
             }
         }
-
-        .midle {
-            text-align: center;
-        }
-
-        .right {
-            text-align: end;
-        }
+    }
+    .order-btn{
+        background-color: #3CFF49;
+        border-radius: 10px;
+        border: #000000 1px solid;
+        width: 100%;
+        font-weight: 600;
+    }
+    .order-btn:active{
+        background-color: #3cff4918;
     }
 }
 

@@ -1,40 +1,55 @@
-<div class="container-fluid">
+<div class="order-info">
+  <div class="title-order text-center mt-4 d-block">
+    <h5 class="w-100">Hoá đơn bán hàng</h5>
+    <div class="date">{{ order.createdAt | date : "dd-MM-yyy hh:mm:ss" }}</div>
+  </div>
   <div class="body-bill">
     <div class="row">
-      <div class="col-2">ID:</div>
-      <div class="col-10 over-flow">{{ order.id }}</div>
+      <div class="col-4">Mã hóa đơn:</div>
+      <div class="col-8 over-flow">{{ order.id }}</div>
     </div>
     <div class="row">
       <div class="col-2">Bàn:</div>
       <div class="col-10">{{ order.table.name }}</div>
     </div>
     <div class="row">
-      <div class="col-6">Thời gian tạo đơn:</div>
-      <div class="col-6">{{ order.createdAt | date:'dd-MM-yyy hh:mm:ss'}}</div>
+      <div class="col-4">Người bán:</div>
+      <div class="col-8">{{ order.user.name }}</div>
     </div>
-    <div>
-      <div>Danh sách món:</div>
-      <ul>
-        @for(each of listOrderDetail;track each.id){
-        <li class="row food">
-          <p class="col-7 food-info left over-flow">- {{each.product.name_vn}}</p>
-          <p class="col-1 food-info midle">x{{each.quantity}}</p>
-          <p class="col-4 food-info right">{{each.totalPrice|customCurrency }} vnd</p>
-        </li>
-        }
-      </ul>
-    </div>
+    <table class="w-100 text-center list-order-detail">
+      <tr class="table-head">
+        <th>Sản phẩm</th>
+        <th>Số lượng</th>
+        <th>Đơn giá</th>
+        <th>Tổng</th>
+      </tr>
+      @for(each of listOrderDetail;track each.id){
+      <tr>
+        <td>{{each.product.name_vn}}</td>
+        <td>{{ each.quantity }}</td>
+        <td>{{each.product.price | customCurrency}} vnđ</td>
+        <td>{{ each.totalPrice | customCurrency }} vnđ</td>
+      </tr>
+      }
+    </table>
+    <ul>
+    </ul>
     <div class="row">
       <div class="col-7">Tổng tiền:</div>
-      <div class="col-5 money">{{order.totalPrice|customCurrency }} vnd</div>
+      <div class="col-5 money">{{ order.totalPrice | customCurrency }} vnđ</div>
     </div>
     <div class="row">
       <samp class="col-7"><cite>Chiết khấu:</cite></samp>
-      <samp class="col-5 money"><cite>{{-order.discountPrice|customCurrency }} vnd</cite></samp>
+      <samp class="col-5 money"
+        ><cite>-{{order.discountPrice | customCurrency }} vnđ</cite></samp
+      >
     </div>
     <div class="row">
       <strong class="col-7">Tổng tiền khách phải trả:</strong>
-      <strong class="col-5 money">{{order.finalPrice|customCurrency }} vnd</strong>
+      <strong class="col-5 money"
+        >{{ order.finalPrice | customCurrency }} vnd</strong
+      >
     </div>
   </div>
+  <button class="btn order-btn" (click)="handleOpenModalSubmit()" [disabled]="isModalOpen">Thanh toán</button>
 </div>

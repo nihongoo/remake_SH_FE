@@ -11,8 +11,9 @@ import { OrderService } from '../../../../../shared/services/order/order.service
 })
 export class KitchenListFoodModelComponent implements OnInit{
 
-  constructor(private orderService: OrderService){}
+  constructor(private orderService: OrderService) { }
   
+  @Output() decreaseQuantity = new EventEmitter();
   @Output() refresh = new EventEmitter<string>()
   @Input() orderDetail: OrderDetail = {
     id: "",
@@ -57,13 +58,14 @@ export class KitchenListFoodModelComponent implements OnInit{
     }
     this.quantityNotDone = JSON.parse(quantityString);
     console.log(this.quantityNotDone);
-    
   }
   handleSubmit(orderDetail: OrderDetail) {
     if (this.quantityNotDone > 1) {
       this.quantityNotDone -= 1;
+      this.decreaseQuantity.emit()
       localStorage.setItem(this.orderDetail.id, JSON.stringify(this.quantityNotDone));
     } else {
+      this.decreaseQuantity.emit()
       localStorage.removeItem(this.orderDetail.id)
       const orderDetailBodyData: OrderDetailBodyData = {
         id: orderDetail.id,
