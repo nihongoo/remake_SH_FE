@@ -19,6 +19,7 @@ import { UserService } from '../../../../shared/services/user/user.service';
   styleUrl: './staff-table.component.scss'
 })
 export class StaffTableComponent implements OnInit {
+  changes = false;
   tableId: string = '';
   order: Order = {
     id: "",
@@ -64,8 +65,6 @@ export class StaffTableComponent implements OnInit {
         this.categoryTableList = res.data
       }
     )
-    
-
   }
 
   isModelOpen = false;
@@ -79,7 +78,12 @@ export class StaffTableComponent implements OnInit {
             (res) => {
               this.orderDetailList = res.data;
               this.order.orderDetails = res.data;
-              this.bottomSheet.open(TableModalComponent, { data: this.order });
+              const ref = this.bottomSheet.open(TableModalComponent, { data: this.order });
+              ref.afterDismissed().subscribe(
+                () => {
+                  this.changes = true;
+                }
+              )
             }, (err) => {
               console.log(err);
 

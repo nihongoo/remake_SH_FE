@@ -78,6 +78,8 @@ export class BillComponent implements OnInit {
     this.orderService.getOderByIdObservable(id).subscribe(
       (res) => {
         this.order = res.data
+        
+        this.customerPay = this.order.finalPrice
         this.payBackCustomer = this.customerPay - this.order.finalPrice;
         this.getOrderDetail(this.order.id)
       },
@@ -166,6 +168,7 @@ export class BillComponent implements OnInit {
     this.orderService.getOrderDetail(orderId).subscribe(
       (res) => {
         this.listOrderDetail = res.data
+        
       }, (err) => {
         console.log(err);
         

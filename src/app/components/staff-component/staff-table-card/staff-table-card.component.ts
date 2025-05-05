@@ -11,15 +11,35 @@ import { OrderService } from '../../../../shared/services/order/order.service';
 export class StaffTableCardComponent implements OnChanges{
   @Input() name = '';
   @Input() id = '';
-  message: string = "";
-  
+  @Input() status: string = "";
+  @Input() change = false;
+  hasOrder = false;
   constructor(private orderService: OrderService){}
 
   ngOnChanges(changes: SimpleChanges): void {
-    changes['id'];
+    console.log("changing");
+    
     this.orderService.getOrderByTableId(this.id).subscribe(
       (res) => {
-        this.message = res.message;
+        if (res.data !== null) {
+          this.orderService.getOrderDetail(res.data[0].id).subscribe(
+            (res) => {
+              res.data.map(orderdetail => {
+                if (orderdetail.status === "PENDING") {
+                  this.hasOrder = true;
+                } else {
+                  this.hasOrder = false;
+                }
+              })
+            }, (err) => {
+              console.log(err);
+              
+            }
+          )
+        }
+      }, (err) => {
+        console.log(err);
+        
       }
     )
   }

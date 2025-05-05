@@ -16,19 +16,25 @@
       <div class="col-4">Người bán:</div>
       <div class="col-8">{{ order.user.name }}</div>
     </div>
-    <table class="w-100 text-center list-order-detail">
+    <div class="d-flex">
+      <label for="" class="customer">Người mua:</label>
+      <input type="text" id="customer" class="customer-name">
+    </div>
+    <table class="w-100 list-order-detail">
       <tr class="table-head">
-        <th>Sản phẩm</th>
-        <th>Số lượng</th>
         <th>Đơn giá</th>
-        <th>Tổng</th>
+        <th class="text-center">Số lượng</th>
+        <th class="text-center">Tổng</th>
       </tr>
       @for(each of listOrderDetail;track each.id){
+      <tr>{{each.product.name_vn}}</tr>
       <tr>
-        <td>{{each.product.name_vn}}</td>
-        <td>{{ each.quantity }}</td>
-        <td>{{each.product.price | customCurrency}} vnđ</td>
-        <td>{{ each.totalPrice | customCurrency }} vnđ</td>
+        <td>
+          <p>{{each.product.price | customCurrency}} </p>
+          <small class="discount" [hidden]="each.discount===0">-{{each.discount}}</small>
+        </td>
+        <td class="text-center">{{ each.quantity }}</td>
+        <td class="text-center">{{ each.totalPrice | customCurrency }} </td>
       </tr>
       }
     </table>
@@ -36,18 +42,18 @@
     </ul>
     <div class="row">
       <div class="col-7">Tổng tiền:</div>
-      <div class="col-5 money">{{ order.totalPrice | customCurrency }} vnđ</div>
+      <div class="col-5 money">{{ order.totalPrice | customCurrency }} </div>
     </div>
     <div class="row">
-      <samp class="col-7"><cite>Chiết khấu:</cite></samp>
-      <samp class="col-5 money"
-        ><cite>-{{order.discountPrice | customCurrency }} vnđ</cite></samp
+      <div class="col-7">Chiết khấu:</div>
+      <div class="col-5 money"
+        >-{{order.discountPrice | customCurrency }} </div
       >
     </div>
     <div class="row">
       <strong class="col-7">Tổng tiền khách phải trả:</strong>
       <strong class="col-5 money"
-        >{{ order.finalPrice | customCurrency }} vnd</strong
+        >{{ order.finalPrice | customCurrency }}</strong
       >
     </div>
   </div>

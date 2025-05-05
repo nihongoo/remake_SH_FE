@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import { Order, OrderDetail } from '../../../../shared/interfaces/order.interface';
 import { DatePipe } from '@angular/common';
 
@@ -11,7 +11,8 @@ import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe
   templateUrl: './bill-detail.component.html',
   styleUrl: './bill-detail.component.scss'
 })
-export class BillDetailComponent {
+export class BillDetailComponent{
+
   @Input() isModalOpen = false;
   @Output() openModalSubmit = new EventEmitter();
   @Input() order: Order = {

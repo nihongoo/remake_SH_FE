@@ -1,5 +1,5 @@
 .order-info {
-    background-color: #ffffff;
+    background-color: #EAEAEA;
     overflow: scroll;
     overflow-x: hidden;
     border-radius: 15px;
@@ -21,6 +21,17 @@
             .table-head{
                 border-bottom: #000000 3px solid;
             }
+            p{
+                margin: 0;
+            }
+            .discount{
+                opacity: 0.8;
+            }
+        }
+        .customer-name{
+            border: none;
+            border-radius: 10px;
+            padding-left: 10px;
         }
     }
     .order-btn{

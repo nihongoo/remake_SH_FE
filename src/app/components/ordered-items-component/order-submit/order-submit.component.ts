@@ -1,12 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Order, OrderBodyData } from '../../../../shared/interfaces/order.interface';
-import { OrderService } from '../../../../shared/services/order/order.service';
 import { Table } from '../../../../shared/interfaces/table.interface';
+import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe';
 
 @Component({
   selector: 'app-order-submit',
   standalone: true,
-  imports: [],
+  imports: [CustomCurrencyPipe],
   templateUrl: './order-submit.component.html',
   styleUrl: './order-submit.component.scss'
 })

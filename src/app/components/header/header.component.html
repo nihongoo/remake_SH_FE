@@ -6,8 +6,10 @@
         style="font-size: 30px"
         (click)="handleClickNavbar()"
       ></i>
-      <button class="home" [routerLink]="['/']">
-        <img src="SafeHouseHomeIcon.png" alt="safehouseIcon.png" />
+    </div>
+    <div class="col middle d-flex justify-content-center">
+      <button class="d-flex justify-content-center" [routerLink]="['/']">
+        <img src="SafeHouseHomeIcon.png" alt="safehouseIcon.png" class="ml-0"/>
       </button>
     </div>
     <div class="col left">
@@ -29,9 +31,13 @@
           }
         </ul>
       </div>
-      @if (role === "STAFF") {
+      <button [routerLink]="['/orderedItems']" [hidden]="hidden" class="button-order">
+        <img class="img-fluid" src="restaurant.png" alt="restaurant.png" />
+        <span class="report-number badge rounded-pill bg-danger">{{ orderDetailNumber }}</span>
+      </button>
+      <!-- @if (role === "STAFF") {
       <button [routerLink]="['/staff/order']" [hidden]="hidden">
-        <i class="bi bi-card-text" style="font-size: 26px;"></i>
+        <i class="bi bi-card-text" style="font-size: 26px"></i>
         <span
           class="top-0 start-100 translate-middle badge rounded-pill bg-danger"
           >{{ numberOrder }}</span
@@ -45,7 +51,7 @@
           >{{ orderDetailNumber }}</span
         >
       </button>
-      }
+      } -->
     </div>
   </div>
 </div>

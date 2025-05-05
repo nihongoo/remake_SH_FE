@@ -70,9 +70,9 @@ export class HeaderComponent implements OnInit, DoCheck{
   homeFuction = [
     {
       id: 1,
-      name: "Đăng nhập",
+      name: "Chọn món",
       className: "bi bi-person-fill",
-      link: "/login"
+      link: "/"
     }
   ]
 

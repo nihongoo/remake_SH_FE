@@ -1,4 +1,4 @@
-.container{
+.container {
   background: #132052;
   max-width: 100%;
 }
@@ -10,12 +10,13 @@ i {
 .col {
   display: flex;
   align-items: center;
+
   .home {
     margin-left: 20px;
   }
 }
 
-.left{
+.left {
   justify-content: end;
 }
 
@@ -29,21 +30,34 @@ button {
   background-color: #132052;
   border: none;
   border-radius: 25px;
+
+
   :hover {
     cursor: pointer;
     background-color: #09143D;
   }
 }
 
+.button-order {
+  position: relative;
+  .report-number {
+    position: absolute;
+    top: 0px;
+    right: -10px;
+  }
+}
+
 .dropdown-menu {
   padding: 0;
-  .dropdown-item:hover{
+
+  .dropdown-item:hover {
     cursor: pointer;
     background-color: #969BAD;
     border-radius: 5px;
   }
 }
-.model{
+
+.model {
   position: absolute;
   z-index: 2;
   background-color: #09143D;

@@ -129,11 +129,13 @@ export class OrderedItemsComponent implements OnInit {
       console.log("create order required orderId");
       return;
     }
+    let total = 0;
     let discount = 0;
     this.termOrderDetailList.map(termOrderDetail => {
       if (termOrderDetail.discount) {
         discount += termOrderDetail.discount;
       }
+      total += termOrderDetail.totalPrice;
     })
     const finalPrice = this.totalTerm - discount;
     const tableId = localStorage.getItem("tableId") || ""
@@ -141,7 +143,7 @@ export class OrderedItemsComponent implements OnInit {
       id: this.orderId,
       tableId: tableId,
       userId: "67ef64b4cb41160882da5002",
-      totalPrice: this.total,
+      totalPrice: total,
       discountPrice: discount,
       finalPrice: finalPrice,
       paymentMethod: "CASH",

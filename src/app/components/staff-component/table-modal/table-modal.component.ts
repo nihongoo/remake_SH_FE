@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { Order, OrderDetail } from '../../../../shared/interfaces/order.interface';
-import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
+import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { MatTabsModule } from '@angular/material/tabs';
 import { ListOrderDetailComponent } from "./list-order-detail/list-order-detail.component";
 import { SubmitBtnComponent } from "./submit-btn/submit-btn.component";
@@ -17,7 +17,8 @@ export class TableModalComponent implements OnInit {
   pendingList: OrderDetail[] = [];
   processingList: OrderDetail[] = [];
   doneList: OrderDetail[] = [];
-  constructor(@Inject(MAT_BOTTOM_SHEET_DATA) public order: Order,) { }
+  constructor(@Inject(MAT_BOTTOM_SHEET_DATA) public order: Order,
+    private bottomSheetRef: MatBottomSheetRef<TableModalComponent>) { }
   ngOnInit(): void {
     this.orderDetailList = this.order.orderDetails
     this.setFilterList();
@@ -30,6 +31,7 @@ export class TableModalComponent implements OnInit {
   handleRefresh(orderDetailList: OrderDetail[]) {
     this.orderDetailList = orderDetailList
     this.setFilterList();
+    this.bottomSheetRef.dismiss()
   }
 
 }
