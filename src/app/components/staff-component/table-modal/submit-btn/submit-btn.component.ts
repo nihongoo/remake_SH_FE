@@ -12,6 +12,9 @@ import { isEmpty } from 'rxjs';
   styleUrl: './submit-btn.component.scss'
 })
 export class SubmitBtnComponent {
+handleCancel() {
+throw new Error('Method not implemented.');
+}
   @Input() orderDetailList: OrderDetail[] = [];
   @Input() orderDetailListNonFilter: OrderDetail[] = [];
   @Output() refresh = new EventEmitter<OrderDetail[]>();

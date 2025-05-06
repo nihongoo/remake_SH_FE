@@ -3,7 +3,6 @@ import { CardComponent } from "../../components/ordered-items-component/card/car
 import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData, OrderResponse } from '../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { TableService } from '../../../shared/services/table/table.service';
-import { Router } from '@angular/router';
 import { Table } from '../../../shared/interfaces/table.interface';
 import { OrderSubmitComponent } from "../../components/ordered-items-component/order-submit/order-submit.component";
 import { ToasterService } from '../../toastr/toaster.service';
@@ -111,7 +110,7 @@ export class OrderedItemsComponent implements OnInit {
     }))
     this.orderService.createOrderDetail(orderDetailListBody).subscribe(
       (res) => {
-        if (this.getOrderById(this.orderId).data !== null) {
+        if (this.getOrderById(this.orderId).data.createdAt !== null) {
           this.getAllOrderDetailByOrderId(this.orderId);
         } else {
           localStorage.removeItem("orderDetail")
@@ -152,7 +151,7 @@ export class OrderedItemsComponent implements OnInit {
       completedAt: new Date(),
       status: "UNCHECKED"
     }
-    this.orderService.createOrder(orderBodyData).subscribe(
+    this.orderService.updateOrderById(this.orderId,orderBodyData).subscribe(
       (res) => {
         this.termOrderDetailList = [];
         this.toastrService.success('Thông báo','Đặt thành công!')

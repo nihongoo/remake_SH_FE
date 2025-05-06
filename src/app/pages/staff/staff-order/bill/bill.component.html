@@ -4,8 +4,10 @@
 
     <div class="w-100 payment container-fluid mt-2" [hidden]="!isOpen">
         <div class="payment-method d-flex gap-2">
-            <div class="btn cash-btn {{order.paymentMethod === 'CASH'&&'active'}}" (click)="handleClick('cash',order.id)">Tiền mặt</div>
-            <div class="btn transfer-btn {{order.paymentMethod === 'TRANSFER'&&'active'}}" (click)="handleClick('bank',order.id)">Chuyển khoản</div>
+            <div class="btn payment-btn {{order.paymentMethod === 'CASH'&&'active'}}" (click)="handleClick('cash',order.id)">Tiền mặt</div>
+            <div class="btn payment-btn {{order.paymentMethod === 'TRANSFER'&&'active'}}" (click)="handleClick('bank',order.id)">Chuyển khoản</div>
+            <div class="btn payment-btn {{order.paymentMethod === 'CREDIT'&&'active'}}" (click)="handleClick('credit',order.id)">Quẹt thẻ</div>
+            <div class="btn payment-btn {{order.paymentMethod === 'DEBIT'&&'active'}}" (click)="handleClick('debit',order.id)">Ghi nợ</div>
         </div>
         <div class="payment-customer gap-2" >
             <div class="customer-pay d-block">
@@ -45,7 +47,7 @@
         </div>
         <div class="submit-order">
             <div class="btn btn-cancel" (click)="openModalSubmit()">Hủy</div>
-            <button class="btn btn-submit" (click)="handleSubmit(order.id)" [disabled]="payBackCustomer<0 || customerPay === 0">Xác Nhận</button>
+            <button class="btn btn-submit" (click)="handleSubmit(order.id)" [disabled]="payBackCustomer < 0 && order.paymentMethod !== 'DEBIT'">Xác Nhận</button>
         </div>
         <!-- <div class="col-5 btn cash {{cash}}" (click)="handleClick('cash',order.id)">
             Tiền mặt

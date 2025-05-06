@@ -3,13 +3,11 @@ import { StaffTableCardComponent } from '../../../components/staff-component/sta
 
 import { CategoryTable, Tables } from '../../../../shared/interface';
 import { TableService } from '../../../../shared/services/table/table.service';
-import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData } from '../../../../shared/interfaces/order.interface';
+import { Order, OrderDetail,} from '../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../shared/services/order/order.service';
-import { Router } from '@angular/router';
-import { ToasterService } from '../../../toastr/toaster.service';
+
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { TableModalComponent } from '../../../components/staff-component/table-modal/table-modal.component';
-import { UserService } from '../../../../shared/services/user/user.service';
 
 @Component({
   selector: 'app-staff-table',
@@ -79,11 +77,6 @@ export class StaffTableComponent implements OnInit {
               this.orderDetailList = res.data;
               this.order.orderDetails = res.data;
               const ref = this.bottomSheet.open(TableModalComponent, { data: this.order });
-              ref.afterDismissed().subscribe(
-                () => {
-                  this.changes = true;
-                }
-              )
             }, (err) => {
               console.log(err);
 

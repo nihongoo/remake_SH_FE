@@ -1,20 +1,45 @@
 .order-detail-content {
     margin-bottom: 20px;
     position: relative;
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 10px;
 
-    .divider {
-        margin: 0;
+
+    .order-detail-info {
+        .order-detail-item {
+            font-family: Inter;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 25px;
+        }
     }
 
-    .order-detail-item {
-        font-family: Abhaya Libre;
-        font-size: 19px;
-        line-height: 25px;
+    .order-detail-quantity {
+        align-self: center;
+        gap: 7px;
+        font-size: large;
+        font-weight: bold;
+
+        .left {
+            border: none;
+            background-color: inherit;
+            border-right: #C2C2C2 1px solid;
+            padding-right: 5px;
+        }
+
+        .right {
+            border: none;
+            background-color: inherit;
+            border-left: #C2C2C2 1px solid;
+            padding-left: 5px;
+        }
     }
-    .pop-up{
+
+    .pop-up {
         position: absolute;
         z-index: 2;
-        top:-5px;
+        top: -5px;
         right: 35px;
         border: #000000 1px solid;
         border-radius: 10px;

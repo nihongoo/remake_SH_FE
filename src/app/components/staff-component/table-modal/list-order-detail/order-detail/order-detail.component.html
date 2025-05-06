@@ -1,26 +1,42 @@
 <div class="order-detail-content">
   <div class="d-flex justify-content-between">
-    <div class="order-detail-info">
+    <div class="order-detail-info col-8">
       <div class="order-detail-item">
-        {{ orderDetail?.product?.name_vn }}
+        {{ orderDetail.product.name_vn }}
       </div>
-      <div class="order-detail-item">SL: {{ orderDetail?.quantity }}</div>
+      <div class="order-detail-note">Ghi chú: {{ orderDetail.note }}</div>
+    </div>
+    <div class="order-detail-quantity justify-content-center d-flex col-2">
+      <button
+        class="btn-quantity left"
+        [hidden]="orderDetail.status !== 'PENDING'"
+        (click)="handleChangeQuantity('minus')"
+        [disabled]="disableQuantity"
+      >
+        -
+      </button>
+      {{ orderDetail.quantity }}
+      <button
+        class="btn-quantity right"
+        [hidden]="orderDetail.status !== 'PENDING'"
+        (click)="handleChangeQuantity('plus')"
+      >
+        +
+      </button>
     </div>
     <div class="pop-up" [hidden]="popUpOpen">
-        <div class="pop-up-button d-flex mt-1 gap-1">
-            <div class="btn btn-danger" (click)="removeOrderDetail()">Xóa</div>
-            <div class="btn btn-secondary" (click)="closePopUp()">Hủy</div>
-        </div>
+      <div class="pop-up-button d-flex mt-1 gap-1">
+        <div class="btn btn-danger" (click)="removeOrderDetail()">Xóa</div>
+        <div class="btn btn-secondary" (click)="closePopUp()">Hủy</div>
+      </div>
     </div>
     <button
-      class="remove-btn btn align-content-center"
+      class="remove-btn btn align-content-center col-2"
       (click)="popUp()"
-      [hidden]="orderDetail?.status === 'DONE'"
+      [hidden]="orderDetail.status === 'DONE'"
       [disabled]="!popUpOpen"
     >
-      <i class="bi bi-trash3-fill" style="color: red"></i>
+      <i class="bi bi-trash3-fill" style="color: red; font-size: 19px"></i>
     </button>
   </div>
-  <hr class="divider" />
 </div>
-

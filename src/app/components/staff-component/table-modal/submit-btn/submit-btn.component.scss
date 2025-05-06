@@ -1,10 +1,21 @@
-.submit-button{
+.button-bar {
     display: flex;
     justify-content: center;
-    .btn{
-        position: fixed;
-        bottom: 5px;
-        background-color: #0D163A;
+    position: fixed;
+    bottom: 5px;
+    width: calc(100vw - 40px);
+    gap: 10px;
+
+    .btn-submit {
+        background-color: #7CFF85;
         color: #ffffff;
+        width: 60%;
+    }
+
+    .btn-cancel {
+        background-color: inherit;
+        border: #D30000 1px solid;
+        color: #D30000;
+        width: 40%;
     }
 }

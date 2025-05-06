@@ -55,4 +55,8 @@ export class OrderService {
     return this.httpService.post<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + api.method.create,orderDetailList);
   }
 
+  getTotalPrice(id: string) {
+    return this.httpService.get<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + "/" + "getTotalPrice" + "/" + id)
+  }
+
 }

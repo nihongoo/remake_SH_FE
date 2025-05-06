@@ -18,7 +18,7 @@
     </div>
     <div class="d-flex">
       <label for="" class="customer">Người mua:</label>
-      <input type="text" id="customer" class="customer-name">
+      <input type="text" id="customer" class="customer-name" />
     </div>
     <table class="w-100 list-order-detail">
       <tr class="table-head">
@@ -27,35 +27,54 @@
         <th class="text-center">Tổng</th>
       </tr>
       @for(each of listOrderDetail;track each.id){
-      <tr>{{each.product.name_vn}}</tr>
+      <tr>
+        {{
+          each.product.name_vn
+        }}
+      </tr>
       <tr>
         <td>
-          <p>{{each.product.price | customCurrency}} </p>
-          <small class="discount" [hidden]="each.discount===0">-{{each.discount}}</small>
+          <p>{{ each.product.price | customCurrency }}</p>
+          <small class="discount" [hidden]="each.discount === 0"
+            >-{{ each.discount }}</small
+          >
         </td>
         <td class="text-center">{{ each.quantity }}</td>
-        <td class="text-center">{{ each.totalPrice | customCurrency }} </td>
+        <td class="text-center">{{ each.totalPrice | customCurrency }}</td>
       </tr>
       }
     </table>
-    <ul>
-    </ul>
+    <ul></ul>
     <div class="row">
-      <div class="col-7">Tổng tiền:</div>
-      <div class="col-5 money">{{ order.totalPrice | customCurrency }} </div>
+      <div class="col-7">Tổng giá:</div>
+      <div class="col-5 money">{{ order.totalPrice | customCurrency }}</div>
+    </div>
+    <div class="row">
+      <div class="col-7">Tiền khuyến mãi:</div>
+      <div class="col-5 money">-{{ order.discountPrice | customCurrency }}</div>
     </div>
     <div class="row">
       <div class="col-7">Chiết khấu:</div>
-      <div class="col-5 money"
-        >-{{order.discountPrice | customCurrency }} </div
-      >
-    </div>
-    <div class="row">
-      <strong class="col-7">Tổng tiền khách phải trả:</strong>
-      <strong class="col-5 money"
-        >{{ order.finalPrice | customCurrency }}</strong
-      >
+      <div class="col-5 money">
+        <input
+          type="number"
+          name=""
+          id=""
+          class="money-percent"
+          placeholder="%"
+        />
+      </div>
     </div>
   </div>
-  <button class="btn order-btn" (click)="handleOpenModalSubmit()" [disabled]="isModalOpen">Thanh toán</button>
+  <div class="row">
+    <strong class="col-7">Khách phải trả: </strong>
+    <strong class="col-5 money">{{ order.finalPrice | customCurrency }}</strong>
+  </div>
+  <button
+    class="btn order-btn"
+    (click)="handleOpenModalSubmit()"
+    [disabled]="isModalOpen"
+  >
+    Thanh toán
+  </button>
 </div>

@@ -2,7 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { Product } from "../../../shared/interfaces/product.interface";
 import { OrderService } from "../../../shared/services/order/order.service";
-import { Order, OrderDetail } from "../../../shared/interfaces/order.interface";
+import { Order, OrderBodyData, OrderDetail } from "../../../shared/interfaces/order.interface";
 import { ActivatedRoute } from '@angular/router';
 import { ToasterService } from '../../toastr/toaster.service';
 import { TableService } from '../../../shared/services/table/table.service';
@@ -94,10 +94,26 @@ export class ModalComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const year = this.date.getFullYear();
-    const month = (this.date.getMonth() + 1).toString().padStart(2, '0');
-    const day = this.date.getDate().toString().padStart(2, '0');
-    const time = this.date.getTime().toString()
+    if (localStorage.getItem("orderId")===null) {
+      const orderBodyData: OrderBodyData = {
+        id: "",
+        tableId: "",
+        userId: "67ef64b4cb41160882da5002",
+        totalPrice: 0,
+        discountPrice: 0,
+        finalPrice: 0,
+        paymentMethod: "CASH",
+        createdAt: new Date(),
+        paymentedAt: new Date(),
+        completedAt: new Date(),
+        status: "UNCHECKED"
+      }
+      this.orderService.createOrder(orderBodyData).subscribe(
+        (res) => {
+          this.orderId = res.data.id;
+        }
+      )
+    }
 
     const tableId = this.route.snapshot.queryParamMap.get('tableId');
     if (tableId !== null) {
@@ -111,8 +127,6 @@ export class ModalComponent implements OnInit {
       )
 
     }
-
-    this.currentDate = year + month + day + time;
 
 
 
@@ -133,7 +147,6 @@ export class ModalComponent implements OnInit {
 
   handleClick(): void {
     if (this.isTableIdExisted()) {
-      this.setCurrentDate(this.currentDate);
       if (!this.isAlreadyExisted("orderDetail")) {
         localStorage.setItem("orderDetail", JSON.stringify([]));
       }
@@ -240,13 +253,6 @@ export class ModalComponent implements OnInit {
     return true;
   }
 
-  setCurrentDate(date: string) {
-    this.currentDate = date;
-    this.setOrderId();
-  }
 
-  private setOrderId() {
-    this.tableId = this.route.snapshot.queryParamMap.get('tableId') || ""
-    this.orderId = this.tableId + this.currentDate;
-  }
+
 }

@@ -1,4 +1,4 @@
-export type PaymentType = "CASH" | "TRANSFER";
+export type PaymentType = "CASH" | "TRANSFER" | "CREDIT" | "DEBIT";
 
 export type CheckType = "CHECKED" | "UNCHECKED";
 

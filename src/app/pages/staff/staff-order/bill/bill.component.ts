@@ -17,11 +17,6 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './bill.component.scss'
 })
 export class BillComponent implements OnInit {
-
-  
-  
-  cash = "cash-h";
-  bank = "";
   order: Order = {
     id: "",
     table: {
@@ -78,7 +73,6 @@ export class BillComponent implements OnInit {
     this.orderService.getOderByIdObservable(id).subscribe(
       (res) => {
         this.order = res.data
-        
         this.customerPay = this.order.finalPrice
         this.payBackCustomer = this.customerPay - this.order.finalPrice;
         this.getOrderDetail(this.order.id)
@@ -146,12 +140,12 @@ export class BillComponent implements OnInit {
     
     if (payment === "cash") {
       orderBodyData.paymentMethod = "CASH";
-      this.cash = "cash-h";
-      this.bank = "";
-    } else {
+    } else if(payment === "bank") {
       orderBodyData.paymentMethod = "TRANSFER";
-      this.bank = "bank-h";
-      this.cash = "";
+    } else if (payment === "credit") {
+      orderBodyData.paymentMethod = "CREDIT";
+    } else if (payment === "debit") {
+      orderBodyData.paymentMethod = "DEBIT";
     }
     this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
       (res) => {

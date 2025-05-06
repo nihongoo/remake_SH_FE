@@ -35,9 +35,10 @@
         }
     }
     .order-btn{
-        background-color: #3CFF49;
+        margin-top: 10px;
+        background-color: #7CFF85;
+        color: #ffffff;
         border-radius: 10px;
-        border: #000000 1px solid;
         width: 100%;
         font-weight: 600;
     }
@@ -48,6 +49,12 @@
 
 .money {
     text-align: end;
+    .money-percent{
+        border: none;
+        border-radius: 5px;
+        width: 50%;
+        text-align: center;
+    }
 }
 
 .over-flow {
