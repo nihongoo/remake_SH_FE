@@ -3,6 +3,7 @@ export interface Category {
   name_en: string;
   name_vn: string;
   category?: Category;
+  destination: undefined;
 }
 
 export interface GroupCategory extends Category {

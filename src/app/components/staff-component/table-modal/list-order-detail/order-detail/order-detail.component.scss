@@ -5,47 +5,81 @@
     padding: 10px;
     border-radius: 10px;
 
+    .content {
+        position: relative;
 
-    .order-detail-info {
-        .order-detail-item {
-            font-family: Inter;
-            font-size: 14px;
+        .order-detail-info {
+            .order-detail-item {
+                font-family: Inter;
+                font-size: 14px;
+                font-weight: bold;
+                line-height: 25px;
+            }
+        }
+
+        .order-detail-quantity {
+            align-self: center;
+            gap: 7px;
+            font-size: large;
             font-weight: bold;
-            line-height: 25px;
+
+            .left {
+                border: none;
+                background-color: inherit;
+                border-right: #C2C2C2 1px solid;
+                padding-right: 5px;
+            }
+
+            .right {
+                border: none;
+                background-color: inherit;
+                border-left: #C2C2C2 1px solid;
+                padding-left: 5px;
+            }
+        }
+
+
+        .pop-up {
+            position: absolute;
+            z-index: 2;
+            top: -5px;
+            right: 35px;
+            border: #000000 1px solid;
+            border-radius: 10px;
+            text-align: center;
+            background-color: rgb(255, 255, 255);
+            padding: 5px;
+        }
+
+        .submit-slide {
+            position: absolute;
+            height: 100%;
+            right: 0px;
+            align-content: center;
+            padding: 1px;
+            align-items: center;
+            display: flex;
+            .open-button{
+                padding-left: 0;
+                padding-right: 0;
+                border-radius: 0;
+            }
+            .button-submit{
+                background-color: #7CFF85;
+                color: #ffffff; 
+                border: none;
+                width: 0px;
+            }
+            .open{
+                width: 100px;
+                transition: 500ms;
+            }
+            .rotate-arrow{
+                transform: rotate(180deg);
+            }
         }
     }
 
-    .order-detail-quantity {
-        align-self: center;
-        gap: 7px;
-        font-size: large;
-        font-weight: bold;
 
-        .left {
-            border: none;
-            background-color: inherit;
-            border-right: #C2C2C2 1px solid;
-            padding-right: 5px;
-        }
-
-        .right {
-            border: none;
-            background-color: inherit;
-            border-left: #C2C2C2 1px solid;
-            padding-left: 5px;
-        }
-    }
-
-    .pop-up {
-        position: absolute;
-        z-index: 2;
-        top: -5px;
-        right: 35px;
-        border: #000000 1px solid;
-        border-radius: 10px;
-        text-align: center;
-        background-color: rgb(255, 255, 255);
-        padding: 5px;
-    }
 
 }

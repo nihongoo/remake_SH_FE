@@ -110,7 +110,7 @@ export class OrderedItemsComponent implements OnInit {
     }))
     this.orderService.createOrderDetail(orderDetailListBody).subscribe(
       (res) => {
-        if (this.getOrderById(this.orderId).data.createdAt !== null) {
+        if (this.getOrderById(this.orderId).data.completedAt !== null) {
           this.getAllOrderDetailByOrderId(this.orderId);
         } else {
           localStorage.removeItem("orderDetail")

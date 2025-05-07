@@ -53,7 +53,8 @@ export class CardComponent {
         id: "",
         name_en: "",
         name_vn: "",
-        category: undefined
+        category: undefined,
+        destination: undefined
       },
       name_en: "",
       name_vn: "",

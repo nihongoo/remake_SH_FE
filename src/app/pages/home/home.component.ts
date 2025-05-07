@@ -48,7 +48,8 @@ export class HomeComponent implements OnInit {
   category: Category = {
     id: "",
     name_en: "",
-    name_vn: ""
+    name_vn: "",
+    destination: undefined
   };
 
   backgrounds: Background[] = [];
@@ -59,7 +60,8 @@ export class HomeComponent implements OnInit {
     category: {
       id: '',
       name_en: '',
-      name_vn: ''
+      name_vn: '',
+      destination: undefined
     },
     id: "",
     name_en: "",

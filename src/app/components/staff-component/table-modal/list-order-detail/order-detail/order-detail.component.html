@@ -1,5 +1,5 @@
 <div class="order-detail-content">
-  <div class="d-flex justify-content-between">
+  <div class="content d-flex justify-content-between">
     <div class="order-detail-info col-8">
       <div class="order-detail-item">
         {{ orderDetail.product.name_vn }}
@@ -24,19 +24,29 @@
         +
       </button>
     </div>
+    <div class="submit-slide" [hidden]="orderDetail.status!=='PROCESSING'">
+      <div class="open-button btn {{openSubmitBtn&&'rotate-arrow'}}" (click)="openSubmit()">
+        <i class="bi bi-chevron-left "></i>
+      </div>
+      <div class="button-submit text-center {{openSubmitBtn&&'open'}}" (click)="handleSubmit(orderDetail)" [hidden]="!openSubmitBtn">
+        <i class="bi bi-check2" style="font-size: 36px;"></i>
+      </div>
+    </div>
     <div class="pop-up" [hidden]="popUpOpen">
       <div class="pop-up-button d-flex mt-1 gap-1">
         <div class="btn btn-danger" (click)="removeOrderDetail()">Xóa</div>
         <div class="btn btn-secondary" (click)="closePopUp()">Hủy</div>
       </div>
     </div>
-    <button
-      class="remove-btn btn align-content-center col-2"
-      (click)="popUp()"
-      [hidden]="orderDetail.status === 'DONE'"
-      [disabled]="!popUpOpen"
-    >
-      <i class="bi bi-trash3-fill" style="color: red; font-size: 19px"></i>
-    </button>
+    <div class="button-right align-content-center col-2 text-end">
+      <button
+        class="remove-btn btn align-content-center"
+        (click)="popUp()"
+        [hidden]="orderDetail.status !== 'PENDING'"
+        [disabled]="!popUpOpen"
+      >
+        <i class="bi bi-trash3-fill" style="color: red; font-size: 19px"></i>
+      </button>
+    </div>
   </div>
 </div>

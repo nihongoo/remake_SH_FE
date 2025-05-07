@@ -19,45 +19,50 @@ export class TableModalComponent implements OnInit {
   processingList: OrderDetail[] = [];
   doneList: OrderDetail[] = [];
   constructor(@Inject(MAT_BOTTOM_SHEET_DATA) public order: Order,
-    private bottomSheetRef: MatBottomSheetRef<TableModalComponent>,private orderService: OrderService) { }
+    private bottomSheetRef: MatBottomSheetRef<TableModalComponent>, private orderService: OrderService) { }
   ngOnInit(): void {
-    this.orderDetailList = this.order.orderDetails    
+    this.orderDetailList = this.order.orderDetails
     this.setFilterList();
   }
   setFilterList() {
     this.pendingList = this.orderDetailList.filter(f => f.status === "PENDING")
-    console.log("pending",this.pendingList);
+    console.log("pending", this.pendingList);
     this.processingList = this.orderDetailList.filter(f => f.status === "PROCESSING")
     this.doneList = this.orderDetailList.filter(f => f.status === "DONE")
   }
-  handleRefresh(orderDetailList: OrderDetail[]) {
-    this.orderDetailList = orderDetailList;
-    let total = 0;
-    let discount = 0;
-    orderDetailList.map(orderDetail => {
-      if (orderDetail.discount) {
-        discount += orderDetail.discount
-      }
-      total += orderDetail.totalPrice
-    })
-    const orderData: OrderBodyData = {
-      ...this.order,
-      tableId: this.order.table.id,
-      userId: this.order.user.id,
-      totalPrice: total,
-      discountPrice: discount,
-      finalPrice: total - discount
-    }
-    this.orderService.updateOrderById(this.order.id, orderData).subscribe(
-      (res) => {
-        console.log("res order",res);
-        
-      }, (err) => {
-        console.log(err);
-      }
 
+  getOrderDetail(id: string) {
+    this.orderService.getOrderDetail(id).subscribe(
+      (res) => {
+        this.orderDetailList = res.data;
+        this.setFilterList();
+      }
     )
-    this.setFilterList();
+  }
+
+  handleRefresh() {
+    this.orderService.getTotalPrice(this.order.id).subscribe(
+      (res) => { 
+        const orderData: OrderBodyData = {
+          ...this.order,
+          tableId: this.order.table.id,
+          userId: this.order.user.id,
+          totalPrice: res.data.totalPrice,
+          discountPrice: res.data.discountPrice,
+          finalPrice: res.data.totalPrice - res.data.discountPrice
+        }
+        this.orderService.updateOrderById(this.order.id, orderData).subscribe(
+          (res) => {
+            this.getOrderDetail(this.order.id)
+          }, (err) => {
+            console.log(err);
+          }
+    
+        )
+        
+      }
+    )
+    
   }
 
 }

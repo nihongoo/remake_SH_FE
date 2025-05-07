@@ -19,7 +19,8 @@ export class MenuComponent implements OnChanges{
   @Input() category: Category = {
     id: "",
     name_en: "",
-    name_vn: ""
+    name_vn: "",
+    destination: undefined
   };
 
   @Output() selectProductEvent = new EventEmitter<Product>();

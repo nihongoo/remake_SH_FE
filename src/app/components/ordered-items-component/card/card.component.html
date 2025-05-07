@@ -13,11 +13,11 @@
       <p>Số lượng:</p>
       <div class="d-flex gap-3 justify-content-center">
         @if (filterType === "non-ordered") {
-          <button class="btn-1" [hidden]="processing!=='PENDING'" (click)="increase(orderDetail.id)"><i class="bi bi-plus-circle-fill" ></i></button>
           
-          <span>{{orderDetail.quantity}}</span>
-
           <button class="btn-1" [hidden]="processing!=='PENDING'" (click)="decrease(orderDetail.id)" [disabled]="orderDetail.quantity<=1"><i class="bi bi-dash-circle-fill" ></i></button>
+          <span>{{orderDetail.quantity}}</span>
+          
+          <button class="btn-1" [hidden]="processing!=='PENDING'" (click)="increase(orderDetail.id)"><i class="bi bi-plus-circle-fill" ></i></button>
           
         }@else {
           

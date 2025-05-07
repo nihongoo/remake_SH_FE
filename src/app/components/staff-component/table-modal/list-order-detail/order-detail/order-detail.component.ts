@@ -11,6 +11,9 @@ import { OrderService } from '../../../../../../shared/services/order/order.serv
 })
 export class OrderDetailComponent {
 
+
+  openSubmitBtn = false;
+
   disableQuantity = false;
 
   @Input() orderDetail: OrderDetail = {
@@ -22,7 +25,8 @@ export class OrderDetailComponent {
         id: "",
         name_en: "",
         name_vn: "",
-        category: undefined
+        category: undefined,
+        destination: undefined
       },
       name_en: "",
       name_vn: "",
@@ -40,7 +44,7 @@ export class OrderDetailComponent {
     discount: 0,
     note: undefined
   };
-  @Output() refresh = new EventEmitter<string>();
+  @Output() refresh = new EventEmitter();
   popUpOpen = true;
 
   constructor(private orderService: OrderService) { }
@@ -53,7 +57,7 @@ export class OrderDetailComponent {
     this.orderService.deleteOrderDetail(this.orderDetail?.id).subscribe(
       (res) => {
         this.closePopUp();
-        this.refresh.emit(this.orderDetail?.id);
+        this.refresh.emit();
       }, (err) => {
         console.log(err);
       }
@@ -67,7 +71,7 @@ export class OrderDetailComponent {
   }
   handleChangeQuantity(change: string) {
     if (change === "minus") {
-      if (this.orderDetail.quantity <=1) {
+      if (this.orderDetail.quantity <= 1) {
         this.disableQuantity = true;
       } else {
         this.orderDetail.quantity--;
@@ -88,14 +92,14 @@ export class OrderDetailComponent {
       (res) => {
         this.getOrderById(orderDetail.orderId)
       }, (err) => {
-        console.log(err);  
+        console.log(err);
       }
     )
   }
   getOrderById(id: string) {
     this.orderService.getOderByIdObservable(id).subscribe(
       (res) => {
-        this.updateOrder(id,res.data);
+        this.updateOrder(res.data.id, res.data);
       }, (err) => {
         console.log(err);
       }
@@ -104,25 +108,43 @@ export class OrderDetailComponent {
   updateOrder(id: string, order: Order) {
     this.orderService.getTotalPrice(id).subscribe(
       (res) => {
-        console.log(res);
-        
-        // const orderUpdate: OrderBodyData = {
-        //   ...order,
-        //   tableId: order.table.id,
-        //   userId: order.user.id,
-        // }
-        // this.orderService.updateOrderById(id, orderUpdate).subscribe(
-        //   (res) => {
-        //     console.log(res);
-            
-        //   }, (err) => {
-        //     console.log(err);
-            
-        //   }
-        // )
+        const orderUpdate: OrderBodyData = {
+          ...order,
+          tableId: order.table.id,
+          userId: order.user.id,
+          totalPrice: res.data.totalPrice,
+          discountPrice: res.data.discountPrice,
+          finalPrice: res.data.totalPrice - res.data.discountPrice
+        }
+        this.orderService.updateOrderById(id, orderUpdate).subscribe(
+          (res) => {
+            console.log(res);
+
+          }, (err) => {
+            console.log(err);
+
+          }
+        )
       }, (err) => {
         console.log(err);
-        
+
+      }
+    )
+  }
+  openSubmit() {
+    this.openSubmitBtn = !this.openSubmitBtn
+  }
+  handleSubmit(orderDetail: OrderDetail) {
+    const orderDetailBodyData: OrderDetailBodyData = {
+      ...orderDetail,
+      productId: orderDetail.product.id,
+      status: "DONE"
+    }
+    this.orderService.updateOrderDetail(orderDetail.id, orderDetailBodyData).subscribe(
+      (res) => {
+        this.refresh.emit();
+      }, (err) => {
+        console.log(err);
       }
     )
   }

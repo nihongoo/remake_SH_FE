@@ -72,3 +72,10 @@ export interface OrderDetailGroupBy{
   data: OrderDetail[];
   quantity: number;
 }
+
+export interface TotalAndDiscount extends ApiResponse{
+  data: {
+    totalPrice: number;
+    discountPrice: number;
+  }
+}

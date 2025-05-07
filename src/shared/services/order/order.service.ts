@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import {ListOrderResponse, Order, OrderBodyData, OrderDetail, OrderDetailBodyData, OrderDetailResponse, OrderResponse} from '../../interfaces/order.interface';
+import {ListOrderResponse, Order, OrderBodyData, OrderDetail, OrderDetailBodyData, OrderDetailResponse, OrderResponse, TotalAndDiscount} from '../../interfaces/order.interface';
 import { Observable } from 'rxjs';
 import {api} from "../../api";
 
@@ -55,8 +55,8 @@ export class OrderService {
     return this.httpService.post<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + api.method.create,orderDetailList);
   }
 
-  getTotalPrice(id: string) {
-    return this.httpService.get<OrderDetailResponse>(api.apiUrl + api.type.orderDetail + "/" + "getTotalPrice" + "/" + id)
+  getTotalPrice(id: string): Observable<TotalAndDiscount> {
+    return this.httpService.get<TotalAndDiscount>(api.apiUrl + api.type.orderDetail + "/" + "getTotalPrice" + "/" + id)
   }
 
 }

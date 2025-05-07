@@ -54,7 +54,8 @@ export class ModalComponent implements OnInit {
       category: {
         id: '',
         name_en: '',
-        name_vn: ''
+        name_vn: '',
+        destination: undefined
       }
     },
     quantity: 0,

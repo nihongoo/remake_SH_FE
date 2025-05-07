@@ -3,7 +3,7 @@
     @for (orderDetail of orderDetailList; track orderDetail.id) {
     <app-order-detail
       [orderDetail]="orderDetail"
-      (refresh)="handleRemoveOrderDetail($event)"
+      (refresh)="handleRemoveOrderDetail()"
     ></app-order-detail>
     }
   </div>

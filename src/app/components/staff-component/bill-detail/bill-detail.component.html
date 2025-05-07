@@ -73,8 +73,8 @@
   <button
     class="btn order-btn"
     (click)="handleOpenModalSubmit()"
-    [disabled]="isModalOpen"
+    [disabled]="isModalOpen || !orderComplete"
   >
-    Thanh toán
+    {{orderComplete?"Thanh toán":"Đang phục vụ"}}
   </button>
 </div>

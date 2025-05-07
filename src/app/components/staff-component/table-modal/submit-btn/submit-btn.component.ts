@@ -12,14 +12,12 @@ import { isEmpty } from 'rxjs';
   styleUrl: './submit-btn.component.scss'
 })
 export class SubmitBtnComponent {
-handleCancel() {
-throw new Error('Method not implemented.');
-}
+
   @Input() orderDetailList: OrderDetail[] = [];
   @Input() orderDetailListNonFilter: OrderDetail[] = [];
   @Output() refresh = new EventEmitter<OrderDetail[]>();
 
-  constructor(private orderService: OrderService,private toastrService: ToasterService){}
+  constructor(private orderService: OrderService, private toastrService: ToasterService) { }
 
   handleSubmit() {
     if (this.orderDetailList.length === 0) {
@@ -55,5 +53,7 @@ throw new Error('Method not implemented.');
     this.toastrService.success('Thông báo', 'Xác nhận thành công!')
     this.refresh.emit(this.orderDetailListNonFilter)
   }
-
+  handleCancel() {
+    
+  }
 }

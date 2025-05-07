@@ -26,6 +26,7 @@ export class KitchenListFoodModelComponent implements OnInit{
         name_en: "",
         name_vn: "",
         category: undefined,
+        destination: undefined
       },
       name_en: "",
       name_vn: "",

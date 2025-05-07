@@ -13,8 +13,8 @@ export class ListOrderDetailComponent {
   @Input() orderDetailList: OrderDetail[] = [];
   @Input() orderDetailListNonFilter: OrderDetail[] = [];
   @Output() refreshModal = new EventEmitter<OrderDetail[]>();
-  handleRemoveOrderDetail(orderDetailId: string) {
-    const newOrderDetail = this.orderDetailListNonFilter.filter(f => f.id !== orderDetailId)
-    this.refreshModal.emit(newOrderDetail);
+  handleRemoveOrderDetail() {
+    this.refreshModal.emit();
   }
 }
+

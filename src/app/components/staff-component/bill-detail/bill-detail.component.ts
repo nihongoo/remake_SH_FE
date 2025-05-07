@@ -3,6 +3,7 @@ import { Order, OrderDetail } from '../../../../shared/interfaces/order.interfac
 import { DatePipe } from '@angular/common';
 
 import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe';
+import { OrderService } from '../../../../shared/services/order/order.service';
 
 @Component({
   selector: 'app-bill-detail',
@@ -11,7 +12,8 @@ import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe
   templateUrl: './bill-detail.component.html',
   styleUrl: './bill-detail.component.scss'
 })
-export class BillDetailComponent{
+export class BillDetailComponent implements OnChanges{
+  
 
   @Input() isModalOpen = false;
   @Output() openModalSubmit = new EventEmitter();
@@ -41,8 +43,15 @@ export class BillDetailComponent{
     status: "CHECKED",
     orderDetails: []
   };
-  
+  orderComplete = true;
   @Input() listOrderDetail: OrderDetail[] = [];
+  ngOnChanges(changes: SimpleChanges): void {
+    this.listOrderDetail.forEach(orderDetail => {
+      if (orderDetail.status !== "DONE") {
+        this.orderComplete = false;
+      }
+    });
+  }
   
   handleOpenModalSubmit() {
     this.openModalSubmit.emit()
