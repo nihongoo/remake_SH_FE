@@ -1,6 +1,6 @@
 <div class="container-fluid pt-3">
     
-    <app-bill-detail [isModalOpen]="isOpen" (openModalSubmit)="openModalSubmit()" [order]="order" [listOrderDetail]="listOrderDetail" class="bill"/>
+    <app-bill-detail [isModalOpen]="isOpen" (reloadOrder)="handleReloadOrder()" (refresh)="minusFinalPrice($event)" (openModalSubmit)="openModalSubmit()" [order]="order" [listOrderDetail]="listOrderDetail" class="bill"/>
 
     <div class="w-100 payment container-fluid mt-2" [hidden]="!isOpen">
         <div class="payment-method d-flex gap-2">

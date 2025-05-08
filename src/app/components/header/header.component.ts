@@ -35,7 +35,7 @@ export class HeaderComponent implements OnInit, DoCheck{
     this.orderDetailNumber = detailNumber;
     if (role ==="STAFF") {
       this.listFuction = this.staffFuction
-      this.hidden = false
+      this.hidden = true
     }
     if (role === "KITCHEN") {
       this.listFuction = this.kitchenFuction

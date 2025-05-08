@@ -12,11 +12,14 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-bill',
   standalone: true,
-  imports: [BillDetailComponent,FormsModule],
+  imports: [BillDetailComponent, FormsModule],
   templateUrl: './bill.component.html',
   styleUrl: './bill.component.scss'
 })
 export class BillComponent implements OnInit {
+
+
+  newFinalPrice = 0;
   order: Order = {
     id: "",
     table: {
@@ -47,35 +50,39 @@ export class BillComponent implements OnInit {
   isOpen = false;
   customerPay = 0;
   payBackCustomer = 0;
-  
+
   listOrderDetail: OrderDetail[] = [];
-  
+
   constructor(private route: ActivatedRoute,
     private orderService: OrderService,
     private router: Router,
     private toastrService: ToasterService,
     private tableService: TableService
   ) {
-    
+
   }
-  
+
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id')
     if (id) {
       this.getOrderById(id);
     } else {
       console.log("id is null");
-      
+
     }
-    
+
   }
-  
+
   getOrderById(id: string) {
     this.orderService.getOderByIdObservable(id).subscribe(
       (res) => {
-        this.order = res.data
-        this.customerPay = this.order.finalPrice
-        this.payBackCustomer = this.customerPay - this.order.finalPrice;
+        this.order = res.data;
+
+        if (this.newFinalPrice === 0) {
+          this.customerPay = this.order.finalPrice
+          this.payBackCustomer = this.customerPay - this.order.finalPrice;
+        }
+
         this.getOrderDetail(this.order.id)
       },
       (err) => {
@@ -84,8 +91,8 @@ export class BillComponent implements OnInit {
       }
     )
   }
-  
-  
+
+
   handleSubmit(orderId: string) {
     const orderBodyData: OrderBodyData = {
       id: orderId,
@@ -94,7 +101,7 @@ export class BillComponent implements OnInit {
       customerId: "0123456789",
       totalPrice: this.order.totalPrice,
       discountPrice: this.order.discountPrice,
-      finalPrice: this.order.finalPrice,
+      finalPrice: this.newFinalPrice,
       paymentMethod: this.order.paymentMethod,
       createdAt: this.order.createdAt,
       paymentedAt: this.order.paymentedAt,
@@ -112,18 +119,18 @@ export class BillComponent implements OnInit {
             console.log("update table", res);
             this.toastrService.success('Thông báo', 'Đã xác nhận thành công!')
             this.router.navigate(['/staff/order']);
-            
-            
+
+
           }, (err) => {
             console.log(err);
-            
+
           }
         )
       }, (err) => {
         console.log(err);
       }
     )
-    
+
   }
   handleClick(payment: string, orderId: string) {
     const orderBodyData: OrderBodyData = {
@@ -140,10 +147,10 @@ export class BillComponent implements OnInit {
       completedAt: this.order.completedAt,
       status: this.order.status
     }
-    
+
     if (payment === "cash") {
       orderBodyData.paymentMethod = "CASH";
-    } else if(payment === "bank") {
+    } else if (payment === "bank") {
       orderBodyData.paymentMethod = "TRANSFER";
     } else if (payment === "credit") {
       orderBodyData.paymentMethod = "CREDIT";
@@ -157,30 +164,38 @@ export class BillComponent implements OnInit {
         console.log(err);
       }
     );
-    
-    
+
+
   }
-  
+
   getOrderDetail(orderId: string) {
     this.orderService.getOrderDetail(orderId).subscribe(
       (res) => {
-        this.listOrderDetail = res.data.sort((a,b)=>parseInt(a.id)-parseInt(b.id))
-        
+        this.listOrderDetail = res.data.sort((a, b) => parseInt(a.id) - parseInt(b.id))
+
       }, (err) => {
         console.log(err);
-        
+
       }
     )
   }
   openModalSubmit() {
     this.isOpen = !this.isOpen;
   }
-  
+
   handleIncreaseCustomerPay(number: number) {
     this.customerPay += number;
-    this.payBackCustomer = this.customerPay-this.order.finalPrice;
+    this.payBackCustomer = this.customerPay - this.newFinalPrice;
   }
   calculatePayment() {
-    this.payBackCustomer = this.customerPay - this.order.finalPrice;
+    this.payBackCustomer = this.customerPay - this.newFinalPrice;
+  }
+  minusFinalPrice($event: number) {
+    this.newFinalPrice = $event;
+    this.customerPay = this.newFinalPrice
+    console.log(this.newFinalPrice);
+  }
+  handleReloadOrder() {
+    this.getOrderById(this.order.id);
   }
 }

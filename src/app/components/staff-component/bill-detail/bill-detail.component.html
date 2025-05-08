@@ -1,80 +1,99 @@
-<div class="order-info">
-  <div class="title-order text-center mt-4 d-block">
-    <h5 class="w-100">Hoá đơn bán hàng</h5>
-    <div class="date">{{ order.createdAt | date : "dd-MM-yyy hh:mm:ss" }}</div>
-  </div>
-  <div class="body-bill">
-    <div class="row">
-      <div class="col-4">Mã hóa đơn:</div>
-      <div class="col-8 over-flow">{{ order.id }}</div>
+<div class="box">
+  <div class="order-info">
+    <div class="title-order text-center mt-4 d-block">
+      <h5 class="w-100">Hoá đơn bán hàng</h5>
+      <div class="date">
+        {{ order.createdAt | date : "dd-MM-yyy hh:mm:ss" }}
+      </div>
     </div>
-    <div class="row">
-      <div class="col-2">Bàn:</div>
-      <div class="col-10">{{ order.table.name }}</div>
-    </div>
-    <div class="row">
-      <div class="col-4">Người bán:</div>
-      <div class="col-8">{{ order.user.name }}</div>
-    </div>
-    <!-- <div class="d-flex">
+    <div class="body-bill">
+      <div class="row">
+        <div class="col-4">Mã hóa đơn:</div>
+        <div class="col-8 over-flow">{{ order.id }}</div>
+      </div>
+      <div class="row">
+        <div class="col-2">Bàn:</div>
+        <div class="col-10">{{ order.table.name }}</div>
+      </div>
+      <div class="row">
+        <div class="col-4">Người bán:</div>
+        <div class="col-8">{{ order.user.name }}</div>
+      </div>
+      <!-- <div class="d-flex">
       <label for="" class="customer">Người mua:</label>
       <input type="text" id="customer" class="customer-name" />
     </div> -->
-    <table class="w-100 list-order-detail">
-      <tr class="table-head">
-        <th>Đơn giá</th>
-        <th class="text-center">Số lượng</th>
-        <th class="text-center">Tổng</th>
-      </tr>
-      @for(each of listOrderDetail;track each.id){
-      <tr>
-        {{
-          each.product.name_vn
-        }}
-      </tr>
-      <tr>
-        <td>
-          <p>{{ each.product.price | customCurrency }}</p>
-          <small class="discount" [hidden]="each.discount === 0"
-            >-{{ each.discount }}</small
-          >
-        </td>
-        <td class="text-center">{{ each.quantity }}</td>
-        <td class="text-center">{{ each.totalPrice | customCurrency }}</td>
-      </tr>
-      }
-    </table>
-    <ul></ul>
-    <div class="row">
-      <div class="col-7">Tổng giá:</div>
-      <div class="col-5 money">{{ order.totalPrice | customCurrency }}</div>
-    </div>
-    <div class="row">
-      <div class="col-7">Tiền khuyến mãi:</div>
-      <div class="col-5 money">-{{ order.discountPrice | customCurrency }}</div>
-    </div>
-    <!-- <div class="row">
-      <div class="col-7">Chiết khấu:</div>
-      <div class="col-5 money">
-        <input
-          type="number"
-          name=""
-          id=""
-          class="money-percent"
-          placeholder="%"
-        />
+      <table class="w-100 list-order-detail">
+        <tr class="table-head">
+          <th>Đơn giá</th>
+          <th class="text-center">Số lượng</th>
+          <th class="text-end">Tổng</th>
+        </tr>
+        @for(each of listOrderDetail;track each.id){
+        <tr>
+          {{
+            each.product.name_vn
+          }}
+        </tr>
+        <tr class="border-bottom border-dark">
+          <td>
+            <p>{{ each.product.price | customCurrency }}</p>
+            <small class="discount" [hidden]="each.discount === 0"
+              >-{{ each.discount }}</small
+            >
+          </td>
+          <td class="text-center">{{ each.quantity }}</td>
+          <td class="text-end" (click)="handleOpenModal(each)">
+            {{ each.totalPrice | customCurrency }}
+          </td>
+        </tr>
+        }
+      </table>
+
+      <div class="row">
+        <div class="col-7">Tổng giá:</div>
+        <div class="col-5 money">{{ order.totalPrice | customCurrency }}</div>
       </div>
-    </div> -->
+      <div class="row">
+        <div class="col-7">Tiền khuyến mãi:</div>
+        <div class="col-5 money">
+          -{{ order.discountPrice | customCurrency }}
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-7">Chiết khấu:</div>
+        <div class="col-5 money">
+          <input
+            type="number"
+            name=""
+            value="0"
+            id=""
+            class="money-percent"
+            placeholder="%"
+            [(ngModel)]="coupond"
+            (change)="handleRefresh()"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <strong class="col-7">Khách phải trả: </strong>
+      <strong class="col-5 money">{{ newFinalPrice | customCurrency }}</strong>
+    </div>
+    <button
+      class="btn order-btn"
+      (click)="handleOpenModalSubmit()"
+      [disabled]="isModalOpen || !orderComplete"
+    >
+      {{ orderComplete ? "Thanh toán" : "Đang phục vụ" }}
+    </button>
   </div>
-  <div class="row">
-    <strong class="col-7">Khách phải trả: </strong>
-    <strong class="col-5 money">{{ order.finalPrice | customCurrency }}</strong>
+
+  <div class="modal-gift p-2 text-white" [hidden]="!isOpen">
+    <input type="number" [(ngModel)]="newTotalPrice">
+    <div class="btn-submit d-flex justify-content-evenly mt-4">
+      <button (click)="closeModal()">Hủy</button>
+      <button (click)="handleChangeTotalPrice(updateOrderDetail)">Xác nhận</button>
+    </div>
   </div>
-  <button
-    class="btn order-btn"
-    (click)="handleOpenModalSubmit()"
-    [disabled]="isModalOpen || !orderComplete"
-  >
-    {{orderComplete?"Thanh toán":"Đang phục vụ"}}
-  </button>
 </div>

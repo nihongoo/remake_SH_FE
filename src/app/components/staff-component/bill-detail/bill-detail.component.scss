@@ -1,64 +1,90 @@
-.order-info {
-    background-color: #EAEAEA;
-    overflow: scroll;
-    overflow-x: hidden;
-    border-radius: 15px;
-    padding: 10px;
-    .title-order{
-        margin-bottom: 20px;
-        h5{
-            margin: 0;
-        }
-        .date{
+.box {
+    position: relative;
 
-        }
-    }
-    .body-bill{
-        margin-bottom: 20vh;
-        .list-order-detail{
-            margin-top: 20px;
-            border-bottom: #000000 3px solid;
-            .table-head{
-                border-bottom: #000000 3px solid;
-            }
-            p{
+    .order-info {
+        background-color: #EAEAEA;
+        overflow: scroll;
+        overflow-x: hidden;
+        border-radius: 15px;
+        padding: 10px;
+
+        .title-order {
+            margin-bottom: 20px;
+
+            h5 {
                 margin: 0;
             }
-            .discount{
-                opacity: 0.8;
+
+            .date {}
+        }
+
+        .body-bill {
+            margin-bottom: 20vh;
+
+            .list-order-detail {
+                margin-top: 20px;
+                position: relative;
+                border-bottom: #000000 3px solid;
+
+                .table-head {
+                    border-bottom: #000000 3px solid;
+                }
+
+                p {
+                    margin: 0;
+                }
+
+                .discount {
+                    opacity: 0.8;
+                }
+            }
+
+            .customer-name {
+                border: none;
+                border-radius: 10px;
+                padding-left: 10px;
             }
         }
-        .customer-name{
-            border: none;
+
+        .order-btn {
+            margin-top: 10px;
+            background-color: #7CFF85;
+            color: #ffffff;
             border-radius: 10px;
-            padding-left: 10px;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .order-btn:active {
+            background-color: #3cff4918;
         }
     }
-    .order-btn{
-        margin-top: 10px;
-        background-color: #7CFF85;
-        color: #ffffff;
-        border-radius: 10px;
-        width: 100%;
-        font-weight: 600;
-    }
-    .order-btn:active{
-        background-color: #3cff4918;
-    }
-}
 
-.money {
-    text-align: end;
-    .money-percent{
-        border: none;
-        border-radius: 5px;
-        width: 50%;
-        text-align: center;
-    }
-}
+    .money {
+        text-align: end;
 
-.over-flow {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+        .money-percent {
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.4);
+            width: 50%;
+            text-align: center;
+        }
+    }
+
+    .over-flow {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .modal-gift {
+        position: absolute;
+        width: fit-content;
+        height: fit-content;
+        background-color: #000000;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
 }

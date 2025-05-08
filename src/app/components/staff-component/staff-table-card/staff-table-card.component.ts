@@ -19,11 +19,10 @@ export class StaffTableCardComponent implements OnInit, OnDestroy{
   constructor(private orderService: OrderService){}
   
   ngOnInit(): void {
-    
     this.orderService.getOrderByTableId(this.id).subscribe(
       (res) => {
         if (res.data !== null) {
-          this.pollingSubscription = interval(10000)
+          this.pollingSubscription = interval(5000)
             .pipe(startWith(0), switchMap(() => this.orderService.getOrderDetail(res.data[0].id))).subscribe(
               (response) => {
                 let hasOrder = false;
@@ -31,6 +30,7 @@ export class StaffTableCardComponent implements OnInit, OnDestroy{
                   if (orderdetail.status === "PENDING") {
                     hasOrder = true
                   }
+                  
                 })
                 this.hasOrder = hasOrder;
               }

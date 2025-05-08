@@ -1,18 +1,36 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
-import { Order, OrderDetail } from '../../../../shared/interfaces/order.interface';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData } from '../../../../shared/interfaces/order.interface';
 import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe';
+import { OrderDetailComponent } from "./order-detail/order-detail.component";
+import { OrderService } from '../../../../shared/services/order/order.service';
 
 @Component({
   selector: 'app-bill-detail',
   standalone: true,
-  imports: [DatePipe,CustomCurrencyPipe],
+  imports: [DatePipe, CustomCurrencyPipe, FormsModule, OrderDetailComponent],
   templateUrl: './bill-detail.component.html',
   styleUrl: './bill-detail.component.scss'
 })
-export class BillDetailComponent implements OnChanges{
-  
+export class BillDetailComponent implements OnChanges {
+  updateOrderDetail?: OrderDetail;
+  isOpen = false;
+  handleOpenModal(orderDetail: OrderDetail) {
+    this.isOpen = true;
+    this.updateOrderDetail = orderDetail
+  }
+  closeModal() {
+    this.isOpen = false;
+    this.updateOrderDetail = undefined;
+  }
+  @Output() reloadOrder = new EventEmitter();
+
+  newTotalPrice = 0;
+
+  coupond: number = 0;
+  @Output() refresh = new EventEmitter<number>()
 
   @Input() isModalOpen = false;
   @Output() openModalSubmit = new EventEmitter();
@@ -32,7 +50,7 @@ export class BillDetailComponent implements OnChanges{
       phone: "",
       role: "STAFF"
     },
-    customerId:"",
+    customerId: "",
     totalPrice: 0,
     finalPrice: 0,
     paymentMethod: "CASH",
@@ -44,16 +62,59 @@ export class BillDetailComponent implements OnChanges{
     orderDetails: []
   };
   orderComplete = true;
+  newFinalPrice = 0;
   @Input() listOrderDetail: OrderDetail[] = [];
+  constructor(private orderService: OrderService) { }
   ngOnChanges(changes: SimpleChanges): void {
+    if (this.newFinalPrice === 0) {
+      this.newFinalPrice = this.order.finalPrice;
+    }
+
     this.listOrderDetail.forEach(orderDetail => {
       if (orderDetail.status !== "DONE") {
         this.orderComplete = false;
       }
     });
   }
-  
+  handleRefresh() {
+    this.newFinalPrice = this.order.finalPrice
+    this.newFinalPrice -= (this.coupond / 100) * this.order.finalPrice
+    this.refresh.emit(this.newFinalPrice);
+  }
+
   handleOpenModalSubmit() {
     this.openModalSubmit.emit()
+  }
+  handleChangeTotalPrice(orderDetail: OrderDetail | undefined) {
+    if (!orderDetail) {
+      return;
+    }
+    const orderDetailUpdate: OrderDetailBodyData = {
+      ...orderDetail,
+      productId: orderDetail.product.id,
+      totalPrice: this.newTotalPrice,
+    }
+    this.orderService.updateOrderDetail(orderDetail.id, orderDetailUpdate).subscribe(
+      (res) => {
+        this.orderService.getTotalPrice(this.order.id).subscribe(
+          (res) => {
+            const orderBodyData: OrderBodyData = {
+              ...this.order,
+              tableId: this.order.table.id,
+              userId: this.order.table.id,
+              totalPrice: res.data.totalPrice,
+              discountPrice: res.data.discountPrice,
+              finalPrice: res.data.totalPrice - res.data.discountPrice
+            }
+            this.orderService.updateOrderById(this.order.id, orderBodyData).subscribe(
+              (res) => {
+                this.newFinalPrice = 0;
+                this.reloadOrder.emit();
+              }
+            )
+          }
+        )
+      }
+    )
   }
 }
