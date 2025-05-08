@@ -20,6 +20,7 @@ export interface Order {
   id: string;
   table: Table;
   user: User;
+  customerId: string;
   totalPrice: number;
   finalPrice: number;
   discountPrice: number;
@@ -40,6 +41,7 @@ export interface OrderDetail {
   totalPrice: number;
   note?: string;
   status: OrderDetailType;
+  destination: undefined
 }
  
 export interface OrderBodyData {
@@ -54,6 +56,7 @@ export interface OrderBodyData {
   paymentedAt: Date;
   completedAt: Date;
   status: CheckType;
+  customerId: string;
 }
 
 export interface OrderDetailBodyData{
@@ -71,6 +74,7 @@ export interface OrderDetailGroupBy{
   name: string;
   data: OrderDetail[];
   quantity: number;
+  time: string;
 }
 
 export interface TotalAndDiscount extends ApiResponse{

@@ -4,7 +4,7 @@
       <div class="col-6 d-flex justify-content-center">
         <div>
           <p><b>Tổng tiền:</b></p>
-          <p><b>{{filterType==="non-ordered"?totalTerm:total | customCurrency }} </b></p>
+          <p><b>{{filterType==="non-ordered"?(totalTerm | customCurrency) : (total | customCurrency) }} </b></p>
         </div>
       </div>
       <div class="col-6 d-flex justify-content-center">

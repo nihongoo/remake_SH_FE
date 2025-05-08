@@ -41,7 +41,8 @@ export class KitchenListFoodModelComponent implements OnInit{
     totalPrice: 0,
     discount: 0,
     note: undefined,
-    status: "PROCESSING"
+    status: "PROCESSING",
+    destination: undefined
   };
   open = "";
   openArrow = "";

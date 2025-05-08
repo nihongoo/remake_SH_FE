@@ -5,6 +5,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { ListOrderDetailComponent } from "./list-order-detail/list-order-detail.component";
 import { SubmitBtnComponent } from "./submit-btn/submit-btn.component";
 import { OrderService } from '../../../../shared/services/order/order.service';
+import { interval, startWith, Subscription, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-table-modal',
@@ -14,6 +15,7 @@ import { OrderService } from '../../../../shared/services/order/order.service';
   styleUrl: './table-modal.component.scss'
 })
 export class TableModalComponent implements OnInit {
+  pollingSubscription!: Subscription;
   orderDetailList: OrderDetail[] = [];
   pendingList: OrderDetail[] = [];
   processingList: OrderDetail[] = [];
@@ -21,13 +23,18 @@ export class TableModalComponent implements OnInit {
   constructor(@Inject(MAT_BOTTOM_SHEET_DATA) public order: Order,
     private bottomSheetRef: MatBottomSheetRef<TableModalComponent>, private orderService: OrderService) { }
   ngOnInit(): void {
-    this.orderDetailList = this.order.orderDetails
-    this.setFilterList();
+    this.pollingSubscription = interval(5000).pipe(startWith(0), switchMap(() => this.orderService.getOrderDetail(this.order.id))).subscribe(
+      (response) => {
+        this.orderDetailList = response.data.sort((a,b)=>parseInt(a.id) - parseInt(b.id));
+        this.setFilterList();
+      }
+    )
   }
   setFilterList() {
     this.pendingList = this.orderDetailList.filter(f => f.status === "PENDING")
-    console.log("pending", this.pendingList);
-    this.processingList = this.orderDetailList.filter(f => f.status === "PROCESSING")
+    const staff = this.orderDetailList.filter(f => f.status === "PROCESSING" && f.destination === "STAFF")
+    const kitchen = this.orderDetailList.filter(f => f.status === "PROCESSING" && f.destination === "KITCHEN")
+    this.processingList = [...staff, ...kitchen];
     this.doneList = this.orderDetailList.filter(f => f.status === "DONE")
   }
 
@@ -42,7 +49,7 @@ export class TableModalComponent implements OnInit {
 
   handleRefresh() {
     this.orderService.getTotalPrice(this.order.id).subscribe(
-      (res) => { 
+      (res) => {
         const orderData: OrderBodyData = {
           ...this.order,
           tableId: this.order.table.id,
@@ -57,12 +64,12 @@ export class TableModalComponent implements OnInit {
           }, (err) => {
             console.log(err);
           }
-    
+
         )
-        
+
       }
     )
-    
+
   }
 
 }

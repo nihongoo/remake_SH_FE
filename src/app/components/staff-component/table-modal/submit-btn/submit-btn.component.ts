@@ -54,6 +54,19 @@ export class SubmitBtnComponent {
     this.refresh.emit(this.orderDetailListNonFilter)
   }
   handleCancel() {
-    
+    if (this.orderDetailList.length === 0) {
+      return;
+    }
+    this.orderDetailList.map(f => {
+      
+      this.orderService.deleteOrderDetail(f.id).subscribe(
+        (res) => {
+
+        }, (err) => {
+          console.log(err);
+
+        }
+      )
+    })
   }
 }

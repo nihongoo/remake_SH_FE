@@ -42,7 +42,8 @@ export class OrderDetailComponent {
     status: 'PENDING',
     totalPrice: 0,
     discount: 0,
-    note: undefined
+    note: undefined,
+    destination: undefined
   };
   @Output() refresh = new EventEmitter();
   popUpOpen = true;

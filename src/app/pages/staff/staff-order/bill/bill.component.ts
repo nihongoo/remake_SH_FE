@@ -33,6 +33,7 @@ export class BillComponent implements OnInit {
       phone: "",
       role: "STAFF"
     },
+    customerId: "",
     totalPrice: 0,
     finalPrice: 0,
     discountPrice: 0,
@@ -90,6 +91,7 @@ export class BillComponent implements OnInit {
       id: orderId,
       tableId: this.order.table.id,
       userId: this.order.user.id,
+      customerId: "0123456789",
       totalPrice: this.order.totalPrice,
       discountPrice: this.order.discountPrice,
       finalPrice: this.order.finalPrice,
@@ -131,6 +133,7 @@ export class BillComponent implements OnInit {
       totalPrice: this.order.totalPrice,
       discountPrice: this.order.discountPrice,
       finalPrice: this.order.finalPrice,
+      customerId: "0123456789",
       paymentMethod: this.order.paymentMethod,
       createdAt: this.order.createdAt,
       paymentedAt: this.order.paymentedAt,
@@ -161,7 +164,7 @@ export class BillComponent implements OnInit {
   getOrderDetail(orderId: string) {
     this.orderService.getOrderDetail(orderId).subscribe(
       (res) => {
-        this.listOrderDetail = res.data
+        this.listOrderDetail = res.data.sort((a,b)=>parseInt(a.id)-parseInt(b.id))
         
       }, (err) => {
         console.log(err);

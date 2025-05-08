@@ -27,6 +27,7 @@ export class CardComponent {
     paymentMethod: "TRANSFER",
     discountPrice: 0,
     status: "UNCHECKED",
+    customerId:"",
     table: {
       id: '',
       name: '',
@@ -70,7 +71,8 @@ export class CardComponent {
     totalPrice: 0,
     discount: undefined,
     note: undefined,
-    status: 'PENDING'
+    status: 'PENDING',
+    destination: undefined
   }
 
   constructor(private orderService: OrderService) { }
@@ -116,6 +118,7 @@ export class CardComponent {
       createdAt: order.createdAt,
       paymentedAt: order.paymentedAt,
       completedAt: order.completedAt,
+      customerId: "0123456789",
       status: order.status
     }
     this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(

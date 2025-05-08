@@ -1,13 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { StaffTableCardComponent } from '../../../components/staff-component/staff-table-card/staff-table-card.component';
 
 import { CategoryTable, Tables } from '../../../../shared/interface';
 import { TableService } from '../../../../shared/services/table/table.service';
-import { Order, OrderDetail,} from '../../../../shared/interfaces/order.interface';
+import { Order, OrderDetail, } from '../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../shared/services/order/order.service';
 
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { TableModalComponent } from '../../../components/staff-component/table-modal/table-modal.component';
+import { interval, startWith, Subscription, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-staff-table',
@@ -16,13 +17,15 @@ import { TableModalComponent } from '../../../components/staff-component/table-m
   templateUrl: './staff-table.component.html',
   styleUrl: './staff-table.component.scss'
 })
-export class StaffTableComponent implements OnInit {
+export class StaffTableComponent implements OnInit, OnDestroy {
+  private pollingSubscription!: Subscription;
   changes = false;
   tableId: string = '';
   order: Order = {
     id: "",
     completedAt: new Date(),
     createdAt: new Date(),
+    customerId: "",
     finalPrice: 0,
     orderDetails: [],
     paymentedAt: new Date(),
@@ -55,16 +58,21 @@ export class StaffTableComponent implements OnInit {
   ) {
 
   }
+
   categoryTableList: CategoryTable[] = [];
 
   ngOnInit(): void {
-    this.tableService.getTableObservable().subscribe(
-      (res) => {
-        this.categoryTableList = res.data
-      }
-    )
+    this.pollingSubscription = interval(5000) // every 5 seconds
+      .pipe(startWith(0), switchMap(() => this.tableService.getTableObservable()))
+      .subscribe(response => {
+        this.categoryTableList = response.data
+      });
   }
-
+  ngOnDestroy(): void {
+    if (this.pollingSubscription) {
+      this.pollingSubscription.unsubscribe();
+    }
+  }
   isModelOpen = false;
 
   handleTableOnClick(table: Tables) {

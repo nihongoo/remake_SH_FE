@@ -3,7 +3,7 @@
     display: flex;
     flex-wrap: wrap;
     background: #010231;
-    height: 100%;
+    min-height: fit-content;
     background: linear-gradient(90deg, rgba(1, 2, 49, 1) 0%, rgba(19, 20, 88, 1) 100%);
     .row{
         .table-category {

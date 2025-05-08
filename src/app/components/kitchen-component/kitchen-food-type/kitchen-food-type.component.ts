@@ -22,7 +22,8 @@ export class KitchenFoodTypeComponent implements OnInit{
   @Input() orderDetailList: OrderDetailGroupBy = {
     name: "",
     data: [],
-    quantity: 0
+    quantity: 0,
+    time: "",
   };
   orderDetailListSort: OrderDetail[] = [];
   ngOnInit(): void {

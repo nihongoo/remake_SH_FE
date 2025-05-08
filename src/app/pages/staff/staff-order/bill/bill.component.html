@@ -7,9 +7,9 @@
             <div class="btn payment-btn {{order.paymentMethod === 'CASH'&&'active'}}" (click)="handleClick('cash',order.id)">Tiền mặt</div>
             <div class="btn payment-btn {{order.paymentMethod === 'TRANSFER'&&'active'}}" (click)="handleClick('bank',order.id)">Chuyển khoản</div>
             <div class="btn payment-btn {{order.paymentMethod === 'CREDIT'&&'active'}}" (click)="handleClick('credit',order.id)">Quẹt thẻ</div>
-            <div class="btn payment-btn {{order.paymentMethod === 'DEBIT'&&'active'}}" (click)="handleClick('debit',order.id)">Ghi nợ</div>
+            <div class="btn payment-btn {{order.paymentMethod === 'DEBIT'&&'active'}}" hidden (click)="handleClick('debit',order.id)">Ghi nợ</div>
         </div>
-        <div class="payment-customer gap-2" >
+        <div class="payment-customer gap-2" [hidden]="order.paymentMethod !== 'CASH'">
             <div class="customer-pay d-block">
                 <label for="pay">
                     Tiền khách đưa:
@@ -29,7 +29,7 @@
                 </div>
             </div>
         </div>
-        <div class="value-list container-fluid" >
+        <div class="value-list container-fluid" [hidden]="order.paymentMethod !== 'CASH'">
             <div class=" row">
                 <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(100000)">
                     100.000

@@ -63,6 +63,7 @@ export class ModalComponent implements OnInit {
     totalPrice: 0,
     note: "",
     discount: 0,
+    destination: undefined
   }
 
   table?: Table;
@@ -84,6 +85,7 @@ export class ModalComponent implements OnInit {
     },
     totalPrice: 0,
     discountPrice: 0,
+    customerId: "",
     user: {
       id: '',
       name: '',
@@ -103,6 +105,7 @@ export class ModalComponent implements OnInit {
         totalPrice: 0,
         discountPrice: 0,
         finalPrice: 0,
+        customerId: "0123456789",
         paymentMethod: "CASH",
         createdAt: new Date(),
         paymentedAt: new Date(),
@@ -128,6 +131,7 @@ export class ModalComponent implements OnInit {
       )
 
     }
+
 
 
 
@@ -210,7 +214,8 @@ export class ModalComponent implements OnInit {
         quantity: quantity,
         status: "PENDING",
         totalPrice: quantity * product.price,
-        note: this.note
+        note: this.note,
+        destination: undefined
       }
 
       this.orderDetailList.push(orderDetail);

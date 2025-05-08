@@ -3,7 +3,6 @@ import { Order, OrderDetail } from '../../../../shared/interfaces/order.interfac
 import { DatePipe } from '@angular/common';
 
 import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe';
-import { OrderService } from '../../../../shared/services/order/order.service';
 
 @Component({
   selector: 'app-bill-detail',
@@ -33,6 +32,7 @@ export class BillDetailComponent implements OnChanges{
       phone: "",
       role: "STAFF"
     },
+    customerId:"",
     totalPrice: 0,
     finalPrice: 0,
     paymentMethod: "CASH",
