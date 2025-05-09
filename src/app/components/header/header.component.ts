@@ -71,7 +71,7 @@ export class HeaderComponent implements OnInit, DoCheck{
     {
       id: 1,
       name: "Chọn món",
-      className: "bi bi-person-fill",
+      className: "",
       link: "/"
     }
   ]

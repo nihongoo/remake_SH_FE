@@ -109,6 +109,7 @@ export class BillDetailComponent implements OnChanges {
             this.orderService.updateOrderById(this.order.id, orderBodyData).subscribe(
               (res) => {
                 this.newFinalPrice = 0;
+                this.isOpen = false;
                 this.reloadOrder.emit();
               }
             )
