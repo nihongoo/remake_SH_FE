@@ -117,6 +117,22 @@ export class ModalComponent implements OnInit {
           this.orderId = res.data.id;
         }
       )
+    } else {
+      const id = localStorage.getItem("orderId");
+      if (id !== null) {
+        this.orderService.getOderByIdObservable(id).subscribe(
+          (res) => {
+            if (res.data.status === "CHECKED") {
+              localStorage.removeItem("orderId");
+              localStorage.removeItem("tableId");
+              this.toastrService.info("Thông báo", "Quý khách vui lòng quét mã QR bàn");
+            }
+          }, (err) => {
+            console.log(err);
+            
+          }
+        )
+      }
     }
 
     const tableId = this.route.snapshot.queryParamMap.get('tableId');
