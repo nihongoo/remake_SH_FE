@@ -1,9 +1,10 @@
-
 # Use root/Abcd1234 as user/password credentials
 version: "3"
 services:
   nginx:
     image: aninfosys.asia:8082/safehouse-menu-fe:latest
+    container_name: safe-house-fe
+    restart: unless-stopped
     deploy:
       restart_policy:
         condition: any
@@ -14,10 +15,11 @@ services:
       LETSENCRYPT_HOST: "safehouse.vnditech.com"
       LETSENCRYPT_EMAIL: "rvdung@gmail.com"
     networks:
-      - internal
-      - external
+      - safe-house-internal
+      - safe-house-external
+
 networks:
-  internal:
-  external:
+  safe-house-internal:
+  safe-house-external:
     external: true
     name: "anfo"
