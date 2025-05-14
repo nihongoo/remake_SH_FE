@@ -1,0 +1,8 @@
+# Use root/Abcd1234 as user/password credentials
+version: "3"
+services:
+  nginx:
+    image: aninfosys.asia:8082/safehouse-menu-fe:latest
+    container_name: safe-house-frontend
+    ports:
+      - "4200:80"
