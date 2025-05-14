@@ -3,7 +3,7 @@ version: "3"
 services:
   nginx:
     image: aninfosys.asia:8082/safehouse-menu-fe:latest
-    container_name: safe-house-fe
+    container_name: safe-house-frontend
     restart: unless-stopped
     deploy:
       restart_policy:
