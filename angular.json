@@ -78,11 +78,11 @@
               "proxyConfig": "proxy/proxy.dev.json"
             },
             "local": {
-              "buildTarget": "SafeHouse:build:development",
+              "buildTarget": "SafeHouse:build:local",
               "proxyConfig": "proxy/proxy.local.json"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "local"
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n"

@@ -2,7 +2,7 @@ import { find } from "rxjs";
 
 export const api = {
   backgroundApiUrl: "/MockDataJson/data.json",
-  apiUrl: "http://localhost:8080/api",
+  apiUrl: "/api",
   type: {
     category: "/category",
     discount: "/discount",

@@ -4,10 +4,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve --configuration=local",
-    "build": "ng build --configuration=local",
+    "build:local": "ng build --configuration=local",
     "build:dev": "ng build --configuration=development",
     "build:prod": "ng build --configuration=production",
-    "watch": "ng build --watch --configuration development",
+    "watch": "ng build --watch --configuration=development",
     "test": "ng test"
   },
   "private": true,

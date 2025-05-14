@@ -1,10 +1,10 @@
 {
   "/api": {
-    "target": "http://aninfosys:8070",
+    "target": "http://aninfosys.asia:8070",
     "secure": false,
     "changeOrigin": true,
     "pathRewrite": {
-      "^/api": ""
+      "^/api": "/api"
     }
   }
 }
