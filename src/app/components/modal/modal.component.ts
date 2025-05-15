@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { Product } from "../../../shared/interfaces/product.interface";
 import { OrderService } from "../../../shared/services/order/order.service";
@@ -10,6 +10,8 @@ import { Table } from '../../../shared/interfaces/table.interface';
 import { FormsModule } from '@angular/forms';
 import { CustomCurrencyPipe } from '../../../shared/pipes/customCurrency.pipe';
 import { Tables } from '../../../shared/interface';
+import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-modal',
@@ -18,7 +20,7 @@ import { Tables } from '../../../shared/interface';
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.scss'
 })
-export class ModalComponent implements OnInit {
+export class ModalComponent implements OnInit, OnDestroy {
 
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public product: Product,
@@ -26,11 +28,14 @@ export class ModalComponent implements OnInit {
     private route: ActivatedRoute,
     private toastrService: ToasterService,
     private tableService: TableService,
+    private webSocketService: WebsocketService
   ) { }
+
+  private messageSub!: Subscription;
 
   note: string = "";
 
-  date: Date = new Date();
+  date: Date = new Date(Date.now() + 7 * 60 * 60 * 1000);
 
   currentDate: string = "";
 
@@ -97,7 +102,12 @@ export class ModalComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (localStorage.getItem("orderId")===null) {
+    this.webSocketService.connect("");
+    this.webSocketService.onMessage().subscribe(message => {
+      console.log("customer hello");
+    }
+    )
+    if (localStorage.getItem("orderId") === null) {
       const orderBodyData: OrderBodyData = {
         id: "",
         tableId: "",
@@ -107,9 +117,9 @@ export class ModalComponent implements OnInit {
         finalPrice: 0,
         customerId: "0123456789",
         paymentMethod: "CASH",
-        createdAt: new Date(),
-        paymentedAt: new Date(),
-        completedAt: new Date(),
+        createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+        paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+        completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
         status: "UNCHECKED"
       }
       this.orderService.createOrder(orderBodyData).subscribe(
@@ -129,30 +139,31 @@ export class ModalComponent implements OnInit {
             }
           }, (err) => {
             console.log(err);
-            
+
           }
         )
       }
     }
-
     const tableId = this.route.snapshot.queryParamMap.get('tableId');
     if (tableId !== null) {
       this.tableService.getTableById(tableId).subscribe(
         (res) => {
-            this.table = res.data
+          this.table = res.data;
         }, (err) => {
           console.log(err);
-
+          
         }
       )
-
+      
     }
-
-
-
-
   }
-
+  sendMessage() {
+    this.webSocketService.sendMessage("orderDetail");
+  }
+  ngOnDestroy(): void {
+    // this.webSocketService.disconnect();
+  }
+  
   handleQuantityChange(id: string): number {
     if (id == 'minus') {
       if (this.quantity <= 1) {
@@ -175,14 +186,15 @@ export class ModalComponent implements OnInit {
         localStorage.setItem("orderId", this.orderId);
       }
       this.createOrderDetail(this.product, this.quantity);
+      this.sendMessage();
     } else {
-      this.toastrService.info('Thông báo','Vui lòng quét mã QR bàn!')
+      this.toastrService.info('Thông báo', 'Vui lòng quét mã QR bàn!')
     }
   }
 
   isTableIdExisted() {
     const tableIdLocal = localStorage.getItem('tableId')
-    if (this.table?.status === "UNSET"&&!tableIdLocal) {
+    if (this.table?.status === "UNSET" && !tableIdLocal) {
       localStorage.setItem('tableId', this.table.id)
       const tableUpdate: Tables = {
         ...this.table,
@@ -192,7 +204,7 @@ export class ModalComponent implements OnInit {
         (res) => {
         }, (err) => {
           console.log(err);
-          
+
         }
       )
     }

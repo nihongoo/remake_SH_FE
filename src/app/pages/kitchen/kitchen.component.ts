@@ -3,8 +3,9 @@ import { KitchenFoodTypeComponent } from "../../components/kitchen-component/kit
 import { Router } from '@angular/router';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { OrderDetail, OrderDetailGroupBy } from '../../../shared/interfaces/order.interface';
-import { from, groupBy, interval, mergeMap, of, startWith, Subscription, switchMap, toArray, zip } from 'rxjs';
+import { from, groupBy, mergeMap, of, toArray, zip } from 'rxjs';
 import { UserService } from '../../../shared/services/user/user.service';
+import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
 
 @Component({
   selector: 'app-kitchen',
@@ -14,18 +15,19 @@ import { UserService } from '../../../shared/services/user/user.service';
   styleUrl: './kitchen.component.scss'
 })
 export class KitchenComponent implements OnInit,OnDestroy{
-  private pollingSubscription!: Subscription;
 
-  orderDetailList: OrderDetail[] = [];
+
   orderDetailListGroupBy: OrderDetailGroupBy[] = [];
 
 
 
   constructor(private router: Router,
     private orderService: OrderService,
-    private userService: UserService
+    private userService: UserService,
+    private webSocketService: WebsocketService
   ) { }
   ngOnInit(): void {
+    this.webSocketService.connect("");
     this.userService.getCurrentUser().subscribe(
       (res) => {
         if (res.data.role === "STAFF") {
@@ -36,19 +38,20 @@ export class KitchenComponent implements OnInit,OnDestroy{
       }
     )
     this.getAllOrderDetailByStatus();
+    this.webSocketService.onMessage().subscribe(message => {
+      this.getAllOrderDetailByStatus();
+    })
+    
   }
   ngOnDestroy(): void {
-    if (this.pollingSubscription) {   
-      this.pollingSubscription.unsubscribe()
-    }
+    this.webSocketService.disconnect();
   }
   
   getAllOrderDetailByStatus() {
-    this.pollingSubscription = interval(10000) // every 5 seconds
-      .pipe(startWith(0), switchMap(() => this.orderService.getAllOrderDetailByStatus()))
-      .subscribe(response => {
+    this.orderService.getAllOrderDetailByStatus().subscribe(
+      (res) => {
         const orderDetailList: OrderDetailGroupBy[] = [];
-        const kitchen = response.data.filter(f => f.destination === "KITCHEN");
+        const kitchen = res.data.filter(f => f.destination === "KITCHEN").sort((a,b)=>parseInt(a.id)-parseInt(b.id));
         from(kitchen)
           .pipe(
             groupBy(
@@ -68,9 +71,12 @@ export class KitchenComponent implements OnInit,OnDestroy{
             }
           );
         this.orderDetailListGroupBy = orderDetailList.sort((a, b) => parseInt(a.time) - parseInt(b.time));
-      });
+
+      }
+    )
   }
   handleRefresh() {
+    this.webSocketService.sendMessage("orderDetail");
     this.getAllOrderDetailByStatus()
   }
 

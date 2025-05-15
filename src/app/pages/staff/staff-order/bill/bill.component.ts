@@ -7,6 +7,7 @@ import { ToasterService } from '../../../../toastr/toaster.service';
 import { TableService } from '../../../../../shared/services/table/table.service';
 import { Tables } from '../../../../../shared/interface';
 import { FormsModule } from '@angular/forms';
+import { WebsocketService } from '../../../../../shared/services/websocket/websocket.service';
 
 
 @Component({
@@ -41,9 +42,9 @@ export class BillComponent implements OnInit {
     finalPrice: 0,
     discountPrice: 0,
     paymentMethod: "CASH",
-    createdAt: new Date,
-    paymentedAt: new Date,
-    completedAt: new Date,
+    createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+    paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+    completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     status: "CHECKED",
     orderDetails: []
   };
@@ -57,15 +58,20 @@ export class BillComponent implements OnInit {
     private orderService: OrderService,
     private router: Router,
     private toastrService: ToasterService,
-    private tableService: TableService
+    private tableService: TableService,
+    private webSocketService: WebsocketService
   ) {
 
   }
 
   ngOnInit(): void {
+    this.webSocketService.connect("");
     const id = this.route.snapshot.paramMap.get('id')
     if (id) {
       this.getOrderById(id);
+      this.webSocketService.onMessage().subscribe(message => {
+        this.getOrderById(id);
+      })
     } else {
       console.log("id is null");
 
@@ -77,12 +83,11 @@ export class BillComponent implements OnInit {
     this.orderService.getOderByIdObservable(id).subscribe(
       (res) => {
         this.order = res.data;
-
+        
         if (this.newFinalPrice === 0) {
           this.customerPay = this.order.finalPrice
           this.payBackCustomer = this.customerPay - this.order.finalPrice;
         }
-
         this.getOrderDetail(this.order.id)
       },
       (err) => {
@@ -105,7 +110,7 @@ export class BillComponent implements OnInit {
       paymentMethod: this.order.paymentMethod,
       createdAt: this.order.createdAt,
       paymentedAt: this.order.paymentedAt,
-      completedAt: new Date(),
+      completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
       status: "CHECKED"
     }
     this.orderService.updateOrderById(orderId, orderBodyData).subscribe(
@@ -133,6 +138,11 @@ export class BillComponent implements OnInit {
 
   }
   handleClick(payment: string, orderId: string) {
+    if (this.newFinalPrice === 0) {
+      this.newFinalPrice = this.order.finalPrice
+    }
+    console.log(this.newFinalPrice);
+    
     const orderBodyData: OrderBodyData = {
       id: orderId,
       tableId: this.order.table.id,
@@ -172,6 +182,14 @@ export class BillComponent implements OnInit {
     this.orderService.getOrderDetail(orderId).subscribe(
       (res) => {
         this.listOrderDetail = res.data.sort((a, b) => parseInt(a.id) - parseInt(b.id))
+        this.listOrderDetail.map(orderDetail => {
+          let open = true;
+          if (orderDetail.status !== "DONE") {
+            open = false
+          }
+          this.isOpen = open;
+        }
+        )
 
       }, (err) => {
         console.log(err);
@@ -193,7 +211,6 @@ export class BillComponent implements OnInit {
   minusFinalPrice($event: number) {
     this.newFinalPrice = $event;
     this.customerPay = this.newFinalPrice
-    console.log(this.newFinalPrice);
   }
   handleReloadOrder() {
     this.getOrderById(this.order.id);

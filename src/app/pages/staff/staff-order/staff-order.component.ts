@@ -3,6 +3,7 @@ import { StaffOrderCardComponent } from "../../../components/staff-component/sta
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { Order } from '../../../../shared/interfaces/order.interface';
 import { interval, startWith, Subscription, switchMap } from 'rxjs';
+import { WebsocketService } from '../../../../shared/services/websocket/websocket.service';
 
 @Component({
   selector: 'app-staff-order',
@@ -12,14 +13,23 @@ import { interval, startWith, Subscription, switchMap } from 'rxjs';
   styleUrl: './staff-order.component.scss'
 })
 export class StaffOrderComponent implements OnInit, OnDestroy {
-  private pollingSubscription!: Subscription;
 
-  constructor(private orderService: OrderService) { }
+  constructor(private orderService: OrderService,
+    private webSocketService: WebsocketService
+  ) { }
 
 
   listOrder: Order[] = [];
   ngOnInit(): void {
-    this.pollingSubscription = interval(10000).pipe(startWith(0), switchMap(() => this.orderService.getOderObservable())).subscribe(
+    this.getOrders();
+    this.webSocketService.connect("");
+    this.webSocketService.onMessage().subscribe(message => {
+      this.getOrders();
+    })
+  }
+
+  getOrders() {
+    this.orderService.getOderObservable().subscribe(
       (res) => {
         this.listOrder = res.data.sort((a, b) => {
           const aTime = new Date(a.createdAt).getTime();
@@ -30,8 +40,6 @@ export class StaffOrderComponent implements OnInit, OnDestroy {
     )
   }
   ngOnDestroy(): void {
-    if (this.pollingSubscription) {
-      this.pollingSubscription.unsubscribe();
-    }
+    this.webSocketService.disconnect();
   }
 }
