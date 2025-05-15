@@ -19,11 +19,11 @@ export class CardComponent {
   @Input() processing = "";
   @Input() order: Order = {
     id: "",
-    completedAt: new Date(),
-    createdAt: new Date(),
+    completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+    createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     finalPrice: 0,
     orderDetails: [],
-    paymentedAt: new Date(),
+    paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     paymentMethod: "TRANSFER",
     discountPrice: 0,
     status: "UNCHECKED",

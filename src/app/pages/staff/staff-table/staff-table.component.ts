@@ -8,7 +8,8 @@ import { OrderService } from '../../../../shared/services/order/order.service';
 
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { TableModalComponent } from '../../../components/staff-component/table-modal/table-modal.component';
-import { interval, startWith, Subscription, switchMap } from 'rxjs';
+
+import { WebsocketService } from '../../../../shared/services/websocket/websocket.service';
 
 @Component({
   selector: 'app-staff-table',
@@ -18,17 +19,16 @@ import { interval, startWith, Subscription, switchMap } from 'rxjs';
   styleUrl: './staff-table.component.scss'
 })
 export class StaffTableComponent implements OnInit, OnDestroy {
-  private pollingSubscription!: Subscription;
   changes = false;
   tableId: string = '';
   order: Order = {
     id: "",
-    completedAt: new Date(),
-    createdAt: new Date(),
+    completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+    createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     customerId: "",
     finalPrice: 0,
     orderDetails: [],
-    paymentedAt: new Date(),
+    paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     paymentMethod: "TRANSFER",
     status: "UNCHECKED",
     table: {
@@ -55,6 +55,7 @@ export class StaffTableComponent implements OnInit, OnDestroy {
   constructor(private tableService: TableService,
     private orderService: OrderService,
     private readonly bottomSheet: MatBottomSheet,
+    private websocketService: WebsocketService
   ) {
 
   }
@@ -62,16 +63,24 @@ export class StaffTableComponent implements OnInit, OnDestroy {
   categoryTableList: CategoryTable[] = [];
 
   ngOnInit(): void {
-    this.pollingSubscription = interval(5000) // every 5 seconds
-      .pipe(startWith(0), switchMap(() => this.tableService.getTableObservable()))
-      .subscribe(response => {
-        this.categoryTableList = response.data
-      });
+    this.getTable()
+    this.websocketService.connect("");
+    this.websocketService.onMessage().subscribe(message => {
+      this.getTable();
+    });
+  }
+
+  getTable() {
+    this.tableService.getTableObservable().subscribe(
+      (res) => {
+        this.categoryTableList = res.data
+      }, (err) => {
+        console.log(err); 
+      }
+    )
   }
   ngOnDestroy(): void {
-    if (this.pollingSubscription) {
-      this.pollingSubscription.unsubscribe();
-    }
+    this.websocketService.disconnect();
   }
   isModelOpen = false;
 
@@ -96,6 +105,9 @@ export class StaffTableComponent implements OnInit, OnDestroy {
 
       }
     )
+  }
+  sendMessage() {
+    this.websocketService.sendMessage("orderDetail");
   }
 
 

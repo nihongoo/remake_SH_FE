@@ -55,9 +55,9 @@ export class BillDetailComponent implements OnChanges {
     finalPrice: 0,
     paymentMethod: "CASH",
     discountPrice: 0,
-    createdAt: new Date,
-    paymentedAt: new Date,
-    completedAt: new Date,
+    createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+    paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+    completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     status: "CHECKED",
     orderDetails: []
   };
@@ -66,15 +66,18 @@ export class BillDetailComponent implements OnChanges {
   @Input() listOrderDetail: OrderDetail[] = [];
   constructor(private orderService: OrderService) { }
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.newFinalPrice === 0) {
-      this.newFinalPrice = this.order.finalPrice;
-    }
+    this.newFinalPrice = this.order.finalPrice;
+    this.newFinalPrice -= (this.coupond / 100) * this.order.finalPrice;
 
+    let orderComplete = true;
     this.listOrderDetail.forEach(orderDetail => {
       if (orderDetail.status !== "DONE") {
-        this.orderComplete = false;
+        orderComplete = false;
       }
+      this.orderComplete = orderComplete;
     });
+    console.log("time",this.order.createdAt);
+    
   }
   handleRefresh() {
     this.newFinalPrice = this.order.finalPrice

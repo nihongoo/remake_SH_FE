@@ -1,6 +1,7 @@
-import { Component, Input,OnDestroy, OnInit } from '@angular/core';
+import { AfterContentInit, Component, Input,OnDestroy, OnInit } from '@angular/core';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { interval, startWith, Subscription, switchMap } from 'rxjs';
+import { WebsocketService } from '../../../../shared/services/websocket/websocket.service';
 
 @Component({
   selector: 'app-staff-table-card',
@@ -9,32 +10,36 @@ import { interval, startWith, Subscription, switchMap } from 'rxjs';
   templateUrl: './staff-table-card.component.html',
   styleUrl: './staff-table-card.component.scss'
 })
-export class StaffTableCardComponent implements OnInit, OnDestroy{
-  private pollingSubscription!: Subscription;
+export class StaffTableCardComponent implements OnInit,OnDestroy{
   @Input() name = '';
   @Input() id = '';
   @Input() status: string = "";
   @Input() change = false;
   hasOrder = false;
-  constructor(private orderService: OrderService){}
+  constructor(private orderService: OrderService,
+    private webSocketService: WebsocketService
+  ){}
   
   ngOnInit(): void {
+    this.webSocketService.connect("")
+    this.webSocketService.onMessage().subscribe(message => {
+     
+      
+      this.orderService.getOrderByTableId(this.id).subscribe(
+        (res) => {
+          if (res.data !== null) {           
+            this.getAndCheckOrderDetail(res.data[0].id);
+          }
+        }, (err) => {
+          console.log(err);
+  
+        }
+      )
+    })
     this.orderService.getOrderByTableId(this.id).subscribe(
       (res) => {
         if (res.data !== null) {
-          this.pollingSubscription = interval(5000)
-            .pipe(startWith(0), switchMap(() => this.orderService.getOrderDetail(res.data[0].id))).subscribe(
-              (response) => {
-                let hasOrder = false;
-                response.data.map(orderdetail => {
-                  if (orderdetail.status === "PENDING") {
-                    hasOrder = true
-                  }
-                  
-                })
-                this.hasOrder = hasOrder;
-              }
-            )
+          this.getAndCheckOrderDetail(res.data[0].id);
         }
       }, (err) => {
         console.log(err);
@@ -42,9 +47,22 @@ export class StaffTableCardComponent implements OnInit, OnDestroy{
       }
     )
   }
+  getAndCheckOrderDetail(id:string) {
+    this.orderService.getOrderDetail(id).subscribe(
+      (res) => {
+        let hasOrder = false
+        let i = 0
+        res.data.map(orderDetail => {
+          i++
+          if (orderDetail.status === "PENDING") {
+            hasOrder = true;
+          }
+          this.hasOrder = hasOrder
+        })
+      }
+    )
+  }
   ngOnDestroy(): void {
-    if (this.pollingSubscription) {
-      this.pollingSubscription.unsubscribe();
-    }
+    // this.webSocketService.disconnect();
   }
 }

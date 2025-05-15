@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, output, SimpleChanges } from '@angular/core';
 import { KitchenListFoodModelComponent } from "./kitchen-list-food-model/kitchen-list-food-model.component";
 import { OrderDetail, OrderDetailGroupBy } from '../../../../shared/interfaces/order.interface';
 import { map } from 'rxjs';
@@ -10,7 +10,7 @@ import { map } from 'rxjs';
   templateUrl: './kitchen-food-type.component.html',
   styleUrl: './kitchen-food-type.component.scss'
 })
-export class KitchenFoodTypeComponent implements OnInit{
+export class KitchenFoodTypeComponent implements OnChanges{
   @Output() refreshToKitchen = new EventEmitter()
   totalQuantity = 0;
   refresh(orderDetailId: string) {
@@ -26,16 +26,22 @@ export class KitchenFoodTypeComponent implements OnInit{
     time: "",
   };
   orderDetailListSort: OrderDetail[] = [];
-  ngOnInit(): void {
-    this.orderDetailListSort = this.orderDetailList.data.sort();
-    if (localStorage.getItem(this.orderDetailList.name)===null) {
-      this.orderDetailListSort.map(orderDetail => this.totalQuantity+=orderDetail.quantity);
+  ngOnChanges(changes: SimpleChanges): void {
+    this.orderDetailListSort = this.orderDetailList.data;
+    if (localStorage.getItem(this.orderDetailList.name) === null) {
+      let count = 0;
+      this.orderDetailListSort.map(orderDetail => {
+        count += orderDetail.quantity
+        this.totalQuantity = count
+      });
     } else {
       this.totalQuantity = parseInt(localStorage.getItem(this.orderDetailList.name)||"0");
     }
     console.log(this.totalQuantity);
     
     localStorage.setItem("listOrderDetail", JSON.stringify([]));
+  }
+  ngOnInit(): void {
   }
   
   

@@ -1,12 +1,12 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CardComponent } from "../../components/ordered-items-component/card/card.component";
-import { Order, OrderBodyData, OrderDetail, OrderDetailBodyData, OrderResponse } from '../../../shared/interfaces/order.interface';
+import { Order, OrderBodyData, OrderDetail, OrderResponse } from '../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { TableService } from '../../../shared/services/table/table.service';
 import { Table } from '../../../shared/interfaces/table.interface';
 import { OrderSubmitComponent } from "../../components/ordered-items-component/order-submit/order-submit.component";
 import { ToasterService } from '../../toastr/toaster.service';
-import { interval, startWith, Subscription, switchMap } from 'rxjs';
+import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
 
 @Component({
   selector: 'app-ordered-items',
@@ -16,8 +16,6 @@ import { interval, startWith, Subscription, switchMap } from 'rxjs';
   styleUrl: './ordered-items.component.scss'
 })
 export class OrderedItemsComponent implements OnInit, OnDestroy {
-
-  private pollingSubscription!: Subscription;
 
   filterType: string = "non-ordered";
   orderId: string = "";
@@ -38,11 +36,11 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
     meta: "",
     data: {
       id: "",
-      completedAt: new Date(),
-      createdAt: new Date(),
+      completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+      createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
       finalPrice: 0,
       orderDetails: [],
-      paymentedAt: new Date(),
+      paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
       paymentMethod: "TRANSFER",
       discountPrice: 0,
       status: "UNCHECKED",
@@ -69,11 +67,13 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
 
   constructor(private orderService: OrderService,
     private tableService: TableService,
-    private toastrService: ToasterService
+    private toastrService: ToasterService,
+    private webSocketService: WebsocketService
   ) { }
 
 
   ngOnInit(): void {
+    this.webSocketService.connect("");
     this.orderId = localStorage.getItem("orderId") || ""
     if (this.orderId === null) {
       console.log("required orderId");
@@ -94,9 +94,7 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
 
   }
   ngOnDestroy(): void {
-    if (this.pollingSubscription) {
-      this.pollingSubscription.unsubscribe();
-    }
+    this.webSocketService.disconnect();
   }
   getOrderDetailListTerm() {
     const listOrderDetailTermString = localStorage.getItem("orderDetail")
@@ -158,14 +156,15 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
       finalPrice: finalPrice,
       customerId: "0123456789",
       paymentMethod: "CASH",
-      createdAt: new Date(),
-      paymentedAt: new Date(),
-      completedAt: new Date(),
+      createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+      paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+      completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
       status: "UNCHECKED"
     }
     this.orderService.updateOrderById(this.orderId, orderBodyData).subscribe(
       (res) => {
         this.termOrderDetailList = [];
+        this.webSocketService.sendMessage("orderDetail");
         this.toastrService.success('Thông báo', 'Đặt thành công!')
       }, (err) => {
         console.log(err);
@@ -205,6 +204,7 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
         console.log(res);
         localStorage.removeItem("orderDetail")
         this.termOrderDetailList = [];
+        this.webSocketService.sendMessage("orderDetail");
         this.toastrService.success('Thông báo', 'Đặt thành công!')
       }, (err) => {
         console.log(err);
@@ -259,19 +259,26 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
       this.termOrderDetailList.map(orderDetail => {
         total += orderDetail.totalPrice
       })
-      this.total = total
-      if (this.pollingSubscription) {
-        this.pollingSubscription.unsubscribe();
-      }
+      this.total = total;
     } else {
-      this.pollingSubscription = interval(10000).pipe(startWith(0), switchMap(() => this.orderService.getOrderDetail(this.orderId))).subscribe(
+      this.orderService.getOrderDetail(this.orderId).subscribe(
         (res) => {
           this.orderDetailList = res.data.sort((a, b) => parseInt(a.id) - parseInt(b.id));
-        },
-        (err) => {
+        }, (err) => {
           console.log(err);
+
         }
       )
+      this.webSocketService.onMessage().subscribe(message => {
+        this.orderService.getOrderDetail(this.orderId).subscribe(
+          (res) => {
+            this.orderDetailList = res.data.sort((a, b) => parseInt(a.id) - parseInt(b.id));
+          }, (err) => {
+            console.log(err);
+            
+          }
+        )
+      })
       this.orderService.getTotalPrice(this.orderId).subscribe(
         (res) => {
           this.total = res.data.totalPrice
@@ -286,6 +293,7 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
     this.orderDetailList.map(orderDetail => {
       this.total += orderDetail.totalPrice
     })
+    this.webSocketService.sendMessage("orderDetail");
   }
   handleRefresh2(orderDetailListNew: OrderDetail[]) {
     this.termOrderDetailList = orderDetailListNew;
