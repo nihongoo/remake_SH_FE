@@ -81,7 +81,7 @@ export class HomeComponent implements OnInit {
     if (tableId) {
       this.getTableUnset(tableId);
     }
-    this.router.navigate([''], { queryParams: { tableId: tableId } });
+    // this.router.navigate([''], { queryParams: { tableId: tableId } });
     this.menuService.getDataObservable().subscribe(
       (res) => {
         this.data = res;
