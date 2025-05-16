@@ -9,6 +9,9 @@ services:
       restart_policy:
         condition: any
       replicas: 1
+      placement:
+        constraints:
+          - node.hostname == vmi888571
     ports:
       - "4201:80"
     networks:
