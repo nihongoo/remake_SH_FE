@@ -16,15 +16,19 @@ export class WebsocketService {
     if (receiver === "") {
       receiver = "orderDetail"
     }
-    
-    const socket = new SockJS('http://localhost:8080/api/ws');
-    this.stompClient = Stomp.over(socket);
-    this.stompClient.connect({}, () => {
-      this.stompClient.subscribe(`/safehouse/staff/${receiver}`, (message: any) => {
-        const parsed = JSON.parse(message.body);
-        this.messageSubject.next(parsed); // Gửi tin nhắn tới tất cả subscriber
+    try {
+      const socket = new SockJS('/api/ws');
+      this.stompClient = Stomp.over(socket);
+      this.stompClient.connect({}, () => {
+        this.stompClient.subscribe(`/safehouse/staff/${receiver}`, (message: any) => {
+          const parsed = JSON.parse(message.body);
+          this.messageSubject.next(parsed); // Gửi tin nhắn tới tất cả subscriber
+        });
       });
-    });
+    } catch (error) {
+      console.log(error);
+      
+    }
   }
 
   sendMessage(message: string) {

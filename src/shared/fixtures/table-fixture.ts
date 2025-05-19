@@ -3,6 +3,6 @@ import {Table} from "../interfaces/table.interface";
 export const mockTable: Table = {
   id: "1",
   name: "1",
-  category: "NORMAL",
+  categoryId: "",
   status: "UNSET",
 }

@@ -64,7 +64,7 @@ export class StaffTableComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getTable()
-    this.websocketService.connect("");
+    
     this.websocketService.onMessage().subscribe(message => {
       this.getTable();
     });
@@ -80,7 +80,7 @@ export class StaffTableComponent implements OnInit, OnDestroy {
     )
   }
   ngOnDestroy(): void {
-    this.websocketService.disconnect();
+   
   }
   isModelOpen = false;
 

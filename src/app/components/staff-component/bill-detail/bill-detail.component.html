@@ -38,14 +38,14 @@
         <tr class="border-bottom border-dark">
           <td>
             <p>{{ each.product.price | customCurrency }}</p>
-            <small class="discount" [hidden]="each.discount === 0"
-              >-{{ each.discount }}</small
-            >
+            @if ( each.discount&&each.discount !== 0) {
+              <small class="discount">-{{ each.discount }}</small>
+            }
           </td>
           <td class="text-center">{{ each.quantity }}</td>
           <td class="text-end">
             <!-- @if (each.totalPrice === each.product.price * each.quantity) { -->
-              {{ each.totalPrice| customCurrency }}
+            {{ each.totalPrice | customCurrency }}
             <!-- }@else {
               <del>{{each.product.price * each.quantity | customCurrency   }}</del><br>
               <button class="border"  (click)="handleOpenModal(each)" [disabled]="isOpen">{{ each.totalPrice | customCurrency }}</button>
@@ -92,7 +92,7 @@
       {{ orderComplete ? "Thanh toán" : "Đang phục vụ" }}
     </button>
   </div>
-<!-- 
+  <!-- 
   <div class="modal-gift p-2 text-white" [hidden]="!isOpen">
     <input type="number" class="input-newPrice" [(ngModel)]="newTotalPrice">
     <div class="btn-submit d-flex justify-content-evenly mt-4">

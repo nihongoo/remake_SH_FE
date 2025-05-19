@@ -3,13 +3,16 @@ import { RouterModule } from '@angular/router';
 import { HeaderNavbarCardComponent } from "./header-navbar-card/header-navbar-card.component";
 import { OrderService } from '../../../shared/services/order/order.service';
 import { UserService } from '../../../shared/services/user/user.service';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-header',
   standalone: true,
   imports: [
     RouterModule,
-    HeaderNavbarCardComponent
+    HeaderNavbarCardComponent,
+    MatButtonModule, MatMenuModule
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
@@ -66,12 +69,11 @@ export class HeaderComponent implements OnInit, DoCheck{
       className: "bi bi-person-fill",
     }
   ]
-
   homeFuction = [
     {
       id: 1,
       name: "Chọn món",
-      className: "",
+      className: "bi bi-person-fill",
       link: "/"
     }
   ]

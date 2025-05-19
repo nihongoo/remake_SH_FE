@@ -27,7 +27,7 @@ export class KitchenComponent implements OnInit,OnDestroy{
     private webSocketService: WebsocketService
   ) { }
   ngOnInit(): void {
-    this.webSocketService.connect("");
+    
     this.userService.getCurrentUser().subscribe(
       (res) => {
         if (res.data.role === "STAFF") {
@@ -44,7 +44,7 @@ export class KitchenComponent implements OnInit,OnDestroy{
     
   }
   ngOnDestroy(): void {
-    this.webSocketService.disconnect();
+    
   }
   
   getAllOrderDetailByStatus() {

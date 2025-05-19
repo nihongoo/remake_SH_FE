@@ -50,9 +50,13 @@ export const routes: Routes = [
         path: 'register',
         component: RegisterComponent
     },
-
+    
     {
         path: 'kitchen',
         component: KitchenComponent
+    },
+    {
+        path: ":tableId",
+        component: HomeComponent,
     },
 ];
