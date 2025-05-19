@@ -10,6 +10,8 @@ import {Category, GroupCategory} from "../../../shared/interfaces/category.inter
 import { ActivatedRoute, Router } from '@angular/router';
 import { TableService } from '../../../shared/services/table/table.service';
 import { ToasterService } from '../../toastr/toaster.service';
+import { TestBed } from '@angular/core/testing';
+import { TableBodyData } from '../../../shared/interfaces/table.interface';
 
 @Component({
   selector: 'app-home',
@@ -76,12 +78,13 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const tableId = this.route.snapshot.queryParamMap.get('tableId')
+    // const tableId = this.route.snapshot.queryParamMap.get('tableId')
+    const tableId = this.route.snapshot.paramMap.get("tableId");
     
     if (tableId) {
+      
       this.getTableUnset(tableId);
     }
-    // this.router.navigate([''], { queryParams: { tableId: tableId } });
     this.menuService.getDataObservable().subscribe(
       (res) => {
         this.data = res;
@@ -118,10 +121,28 @@ export class HomeComponent implements OnInit {
     
   }
   getTableUnset(tableId: string) {
+    
     this.tableService.getTableById(tableId).subscribe(
       (res) => {
+        const tableIdLocal = localStorage.getItem("tableId");
+        if (tableIdLocal === tableId) {
+          return;
+        }
         if (res.data.status === "SET") {
           this.toastrService.warning('Thông báo','Bàn đã được đặt! Mời quý khách chọn bàn khác!')
+        } else {
+          localStorage.setItem("tableId", tableId);
+          const updateTable: TableBodyData = {
+            ...res.data,
+            status: "SET"
+          }
+          this.tableService.updateTable(tableId, updateTable).subscribe(
+            (res) => {
+              
+            }, (err) => {
+              console.log(err);
+            }
+          )
         }
       }
     )

@@ -3,7 +3,7 @@ import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
 import { Product } from "../../../shared/interfaces/product.interface";
 import { OrderService } from "../../../shared/services/order/order.service";
 import { Order, OrderBodyData, OrderDetail } from "../../../shared/interfaces/order.interface";
-import { ActivatedRoute } from '@angular/router';
+
 import { ToasterService } from '../../toastr/toaster.service';
 import { TableService } from '../../../shared/services/table/table.service';
 import { Table } from '../../../shared/interfaces/table.interface';
@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { CustomCurrencyPipe } from '../../../shared/pipes/customCurrency.pipe';
 import { Tables } from '../../../shared/interface';
 import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
-import { Subscription } from 'rxjs';
+
 
 @Component({
   selector: 'app-modal',
@@ -25,13 +25,11 @@ export class ModalComponent implements OnInit, OnDestroy {
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public product: Product,
     private readonly orderService: OrderService,
-    private route: ActivatedRoute,
     private toastrService: ToasterService,
     private tableService: TableService,
     private webSocketService: WebsocketService
   ) { }
 
-  private messageSub!: Subscription;
 
   note: string = "";
 
@@ -102,11 +100,6 @@ export class ModalComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.webSocketService.connect("");
-    this.webSocketService.onMessage().subscribe(message => {
-      console.log("customer hello");
-    }
-    )
     if (localStorage.getItem("orderId") === null) {
       const orderBodyData: OrderBodyData = {
         id: "",
@@ -125,6 +118,7 @@ export class ModalComponent implements OnInit, OnDestroy {
       this.orderService.createOrder(orderBodyData).subscribe(
         (res) => {
           this.orderId = res.data.id;
+          localStorage.setItem("orderId", this.orderId);
         }
       )
     } else {
@@ -144,11 +138,13 @@ export class ModalComponent implements OnInit, OnDestroy {
         )
       }
     }
-    const tableId = this.route.snapshot.queryParamMap.get('tableId');
+    const tableId = localStorage.getItem("tableId")
+    
     if (tableId !== null) {
       this.tableService.getTableById(tableId).subscribe(
         (res) => {
           this.table = res.data;
+          
         }, (err) => {
           console.log(err);
           
@@ -161,7 +157,7 @@ export class ModalComponent implements OnInit, OnDestroy {
     this.webSocketService.sendMessage("orderDetail");
   }
   ngOnDestroy(): void {
-    // this.webSocketService.disconnect();
+  
   }
   
   handleQuantityChange(id: string): number {
@@ -182,9 +178,6 @@ export class ModalComponent implements OnInit, OnDestroy {
       if (!this.isAlreadyExisted("orderDetail")) {
         localStorage.setItem("orderDetail", JSON.stringify([]));
       }
-      if (!this.isAlreadyExisted("orderId")) {
-        localStorage.setItem("orderId", this.orderId);
-      }
       this.createOrderDetail(this.product, this.quantity);
       this.sendMessage();
     } else {
@@ -194,8 +187,7 @@ export class ModalComponent implements OnInit, OnDestroy {
 
   isTableIdExisted() {
     const tableIdLocal = localStorage.getItem('tableId')
-    if (this.table?.status === "UNSET" && !tableIdLocal) {
-      localStorage.setItem('tableId', this.table.id)
+    if (this.table?.status === "UNSET" && tableIdLocal === null) {
       const tableUpdate: Tables = {
         ...this.table,
         status: "SET"

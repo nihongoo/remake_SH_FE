@@ -1,5 +1,5 @@
 <div class="list-order-detail">
-    <h4 class="text-center">Danh sách món</h4>
+    <h4 class="text-center mt-3">Danh sách món</h4>
     <div>
       @for(orderDetailList of orderDetailListGroupBy;track orderDetailList.name){
       <app-kitchen-food-type (refreshToKitchen)="handleRefresh()" [orderDetailList]="orderDetailList" />

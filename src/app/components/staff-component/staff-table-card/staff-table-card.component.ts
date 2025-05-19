@@ -21,7 +21,7 @@ export class StaffTableCardComponent implements OnInit,OnDestroy{
   ){}
   
   ngOnInit(): void {
-    this.webSocketService.connect("")
+    
     this.webSocketService.onMessage().subscribe(message => {
      
       
@@ -63,6 +63,6 @@ export class StaffTableCardComponent implements OnInit,OnDestroy{
     )
   }
   ngOnDestroy(): void {
-    // this.webSocketService.disconnect();
+    
   }
 }
