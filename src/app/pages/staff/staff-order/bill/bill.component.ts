@@ -65,7 +65,7 @@ export class BillComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.webSocketService.connect("");
+    
     const id = this.route.snapshot.paramMap.get('id')
     if (id) {
       this.getOrderById(id);
@@ -209,7 +209,7 @@ export class BillComponent implements OnInit {
     this.payBackCustomer = this.customerPay - this.newFinalPrice;
   }
   minusFinalPrice($event: number) {
-    this.newFinalPrice = $event;
+    this.newFinalPrice = this.order.finalPrice - (this.order.finalPrice*$event);
     this.customerPay = this.newFinalPrice
   }
   handleReloadOrder() {

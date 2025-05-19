@@ -1,15 +1,25 @@
 <div class="container">
   <div class="row">
     <div class="col">
-      <i
-        class="bi bi-list"
-        style="font-size: 30px"
-        (click)="handleClickNavbar()"
-      ></i>
+      <button mat-button [matMenuTriggerFor]="menu">
+        <i class="bi bi-list" style="font-size: 46px"></i>
+      </button>
+      <mat-menu #menu="matMenu">
+        @for (item of listFuction; track $index) {
+          <button mat-menu-item>
+            <app-header-navbar-card
+            (closeModel)="handleCloseModel()"
+            [name]="item.name"
+            [className]="item.className"
+            [link]="item.link"
+          />
+          </button>
+          }
+      </mat-menu>
     </div>
     <div class="col middle d-flex justify-content-center">
       <button class="d-flex justify-content-center">
-        <img src="SafeHouseHomeIcon.png" alt="safehouseIcon.png" class="ml-0"/>
+        <img src="SafeHouseHomeIcon.png" alt="safehouseIcon.png" class="ml-0" />
       </button>
     </div>
     <div class="col left">
@@ -31,9 +41,15 @@
           }
         </ul>
       </div>
-      <button [routerLink]="['/orderedItems']" [hidden]="hidden" class="button-order">
+      <button
+        [routerLink]="['/orderedItems']"
+        [hidden]="hidden"
+        class="button-order"
+      >
         <img class="img-fluid" src="restaurant.png" alt="restaurant.png" />
-        <span class="report-number badge rounded-pill bg-danger">{{ orderDetailNumber }}</span>
+        <span class="report-number badge rounded-pill bg-danger">{{
+          orderDetailNumber
+        }}</span>
       </button>
       <!-- @if (role === "STAFF") {
       <button [routerLink]="['/staff/order']" [hidden]="hidden">

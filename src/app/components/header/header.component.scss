@@ -24,12 +24,12 @@ img {
   max-width: 30px;
 }
 
+
 button {
   padding: 0;
   color: white;
   background-color: #132052;
   border: none;
-  border-radius: 25px;
 
 
   :hover {
@@ -62,4 +62,8 @@ button {
   z-index: 2;
   background-color: #09143D;
   width: 50vw;
+}
+
+::ng-deep .mat-mdc-menu-content{
+  background-color: #132052;
 }

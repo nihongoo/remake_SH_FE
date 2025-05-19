@@ -22,7 +22,6 @@ export class StaffOrderComponent implements OnInit, OnDestroy {
   listOrder: Order[] = [];
   ngOnInit(): void {
     this.getOrders();
-    this.webSocketService.connect("");
     this.webSocketService.onMessage().subscribe(message => {
       this.getOrders();
     })
@@ -40,6 +39,6 @@ export class StaffOrderComponent implements OnInit, OnDestroy {
     )
   }
   ngOnDestroy(): void {
-    this.webSocketService.disconnect();
+    
   }
 }

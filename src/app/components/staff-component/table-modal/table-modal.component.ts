@@ -27,7 +27,7 @@ export class TableModalComponent implements OnInit,OnDestroy{
   ) { }
   
   ngOnInit(): void {
-    this.webSocketService.connect("");
+    
     this.getOrderDetail(this.order.id);
     this.webSocketService.onMessage().subscribe(message => {
       this.getOrderDetail(this.order.id);
@@ -35,7 +35,7 @@ export class TableModalComponent implements OnInit,OnDestroy{
   }
 
   ngOnDestroy(): void {
-    // this.webSocketService.disconnect();
+   
   }
 
   setFilterList() {

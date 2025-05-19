@@ -73,7 +73,7 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
 
 
   ngOnInit(): void {
-    this.webSocketService.connect("");
+    
     this.orderId = localStorage.getItem("orderId") || ""
     if (this.orderId === null) {
       console.log("required orderId");
@@ -94,7 +94,7 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
 
   }
   ngOnDestroy(): void {
-    this.webSocketService.disconnect();
+   
   }
   getOrderDetailListTerm() {
     const listOrderDetailTermString = localStorage.getItem("orderDetail")
@@ -104,6 +104,83 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
       this.termOrderDetailList.map(orderDetail => {
         this.totalTerm += orderDetail.totalPrice;
       })
+    }
+  }
+
+  
+  
+  
+  getOrderById(orderId: string): OrderResponse {
+    
+    this.orderService.getOderByIdObservable(orderId).subscribe(
+      (res) => {
+        this.orderResponse = res;
+        if (res.data?.status === "CHECKED") {
+          localStorage.removeItem("orderId");
+          localStorage.removeItem("orderDetail");
+          localStorage.removeItem("tableId");
+        }
+      }, (err) => {
+        console.log(err);
+      }
+    )
+    return this.orderResponse;
+  }
+  
+  
+  getAllOrderDetailByOrderId(orderId: string) {
+    this.orderService.getOrderDetail(orderId).subscribe(
+      (res) => {
+        this.orderDetailList = res.data
+
+        this.updateOrder()
+      }, (err) => {
+        console.log(err);
+
+      }
+    )
+  }
+
+
+
+
+
+  handleClick(): void {
+    this.createOrderDetail(this.termOrderDetailList);
+  }
+  handleFilterClick(filterType: string) {
+    let total = 0;
+    this.filterType = filterType;
+    if (filterType === "non-ordered") {
+      total = 0
+      this.termOrderDetailList.map(orderDetail => {
+        total += orderDetail.totalPrice
+      })
+      this.total = total;
+    } else {
+      this.orderService.getOrderDetail(this.orderId).subscribe(
+        (res) => {
+          this.orderDetailList = res.data.sort((a, b) => parseInt(a.id) - parseInt(b.id));
+        }, (err) => {
+          console.log(err);
+
+        }
+      )
+      this.webSocketService.onMessage().subscribe(message => {
+        this.orderService.getOrderDetail(this.orderId).subscribe(
+          (res) => {
+            this.orderDetailList = res.data.sort((a, b) => parseInt(a.id) - parseInt(b.id));
+          }, (err) => {
+            console.log(err);
+            
+          }
+        )
+      })
+      this.orderService.getTotalPrice(this.orderId).subscribe(
+        (res) => {
+          this.total = res.data.totalPrice
+        }
+      )
     }
   }
 
@@ -212,79 +289,6 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
       }
     )
 
-  }
-
-  getOrderById(orderId: string): OrderResponse {
-
-    this.orderService.getOderByIdObservable(orderId).subscribe(
-      (res) => {
-        this.orderResponse = res;
-        if (res.data?.status === "CHECKED") {
-          localStorage.removeItem("orderId");
-          localStorage.removeItem("orderDetail");
-          localStorage.removeItem("tableId");
-        }
-      }, (err) => {
-        console.log(err);
-      }
-    )
-    return this.orderResponse;
-  }
-
-  getAllOrderDetailByOrderId(orderId: string) {
-    this.orderService.getOrderDetail(orderId).subscribe(
-      (res) => {
-        this.orderDetailList = res.data
-
-        this.updateOrder()
-      }, (err) => {
-        console.log(err);
-
-      }
-    )
-  }
-
-
-
-
-
-  handleClick(): void {
-    this.createOrderDetail(this.termOrderDetailList);
-  }
-  handleFilterClick(filterType: string) {
-    let total = 0;
-    this.filterType = filterType;
-    if (filterType === "non-ordered") {
-      total = 0
-      this.termOrderDetailList.map(orderDetail => {
-        total += orderDetail.totalPrice
-      })
-      this.total = total;
-    } else {
-      this.orderService.getOrderDetail(this.orderId).subscribe(
-        (res) => {
-          this.orderDetailList = res.data.sort((a, b) => parseInt(a.id) - parseInt(b.id));
-        }, (err) => {
-          console.log(err);
-
-        }
-      )
-      this.webSocketService.onMessage().subscribe(message => {
-        this.orderService.getOrderDetail(this.orderId).subscribe(
-          (res) => {
-            this.orderDetailList = res.data.sort((a, b) => parseInt(a.id) - parseInt(b.id));
-          }, (err) => {
-            console.log(err);
-            
-          }
-        )
-      })
-      this.orderService.getTotalPrice(this.orderId).subscribe(
-        (res) => {
-          this.total = res.data.totalPrice
-        }
-      )
-    }
   }
 
   handleRefresh(orderDetailListNew: OrderDetail[]) {

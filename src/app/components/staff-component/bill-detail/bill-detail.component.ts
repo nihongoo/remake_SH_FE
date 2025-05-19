@@ -4,13 +4,12 @@ import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe';
-import { OrderDetailComponent } from "./order-detail/order-detail.component";
 import { OrderService } from '../../../../shared/services/order/order.service';
 
 @Component({
   selector: 'app-bill-detail',
   standalone: true,
-  imports: [DatePipe, CustomCurrencyPipe, FormsModule, OrderDetailComponent],
+  imports: [DatePipe, CustomCurrencyPipe, FormsModule],
   templateUrl: './bill-detail.component.html',
   styleUrl: './bill-detail.component.scss'
 })
@@ -76,7 +75,6 @@ export class BillDetailComponent implements OnChanges {
       }
       this.orderComplete = orderComplete;
     });
-    console.log("time",this.order.createdAt);
     
   }
   handleRefresh() {
