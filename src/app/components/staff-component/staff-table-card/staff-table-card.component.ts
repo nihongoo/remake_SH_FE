@@ -51,14 +51,15 @@ export class StaffTableCardComponent implements OnInit,OnDestroy{
     this.orderService.getOrderDetail(id).subscribe(
       (res) => {
         let hasOrder = false
-        let i = 0
+        if (res.data.length < 1) {
+          hasOrder = false
+        }
         res.data.map(orderDetail => {
-          i++
           if (orderDetail.status === "PENDING") {
             hasOrder = true;
           }
-          this.hasOrder = hasOrder
         })
+        this.hasOrder = hasOrder
       }
     )
   }

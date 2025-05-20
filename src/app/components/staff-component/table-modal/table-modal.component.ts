@@ -58,6 +58,8 @@ export class TableModalComponent implements OnInit,OnDestroy{
     this.webSocketService.sendMessage("orderDetail")
   }
   handleRefresh() {
+    console.log(1);
+    
     this.orderService.getTotalPrice(this.order.id).subscribe(
       (res) => {
         const orderData: OrderBodyData = {
