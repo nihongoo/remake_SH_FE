@@ -1,8 +1,0 @@
-FROM node:22.15-alpine AS build
-
-WORKDIR /app
-COPY package*.json ./
-RUN npm install -g @angular/cli
-RUN ng version
-RUN npm install --no-audit --progress=false --legacy-peer-deps
-

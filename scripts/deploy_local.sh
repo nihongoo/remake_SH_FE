@@ -1,0 +1,1 @@
+docker build -t aninfosys.asia:8082/safehouse-menu-fe:latest  -f ./docker/Dockerfile_local .
