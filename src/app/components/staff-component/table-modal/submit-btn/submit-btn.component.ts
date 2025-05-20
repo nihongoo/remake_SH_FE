@@ -3,6 +3,7 @@ import { OrderDetail, OrderDetailBodyData } from '../../../../../shared/interfac
 import { OrderService } from '../../../../../shared/services/order/order.service';
 import { ToasterService } from '../../../../toastr/toaster.service';
 import { isEmpty } from 'rxjs';
+import { WebsocketService } from '../../../../../shared/services/websocket/websocket.service';
 
 @Component({
   selector: 'app-submit-btn',
@@ -17,7 +18,7 @@ export class SubmitBtnComponent {
   @Input() orderDetailListNonFilter: OrderDetail[] = [];
   @Output() refresh = new EventEmitter<OrderDetail[]>();
 
-  constructor(private orderService: OrderService, private toastrService: ToasterService) { }
+  constructor(private orderService: OrderService, private toastrService: ToasterService,private webSocketService: WebsocketService) { }
 
   handleSubmit() {
     if (this.orderDetailList.length === 0) {
@@ -61,7 +62,7 @@ export class SubmitBtnComponent {
       
       this.orderService.deleteOrderDetail(f.id).subscribe(
         (res) => {
-
+          this.refresh.emit([]);
         }, (err) => {
           console.log(err);
 

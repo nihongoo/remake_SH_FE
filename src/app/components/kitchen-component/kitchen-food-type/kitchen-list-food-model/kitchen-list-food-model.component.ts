@@ -1,11 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { OrderDetail, OrderDetailBodyData } from '../../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../../shared/services/order/order.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-kitchen-list-food-model',
   standalone: true,
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './kitchen-list-food-model.component.html',
   styleUrl: './kitchen-list-food-model.component.scss'
 })
