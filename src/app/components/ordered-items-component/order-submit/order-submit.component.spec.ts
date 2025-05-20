@@ -8,9 +8,8 @@ describe('OrderSubmitComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OrderSubmitComponent]
-    })
-    .compileComponents();
+      imports: [OrderSubmitComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(OrderSubmitComponent);
     component = fixture.componentInstance;

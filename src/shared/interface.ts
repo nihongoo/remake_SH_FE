@@ -1,45 +1,45 @@
 export interface MenuData {
-  background: Background[]
+  background: Background[];
 }
 
 export interface Background {
-  name: string
+  name: string;
 }
 
 export interface CategoryTableResponse extends ApiResponse {
   data: CategoryTable[];
 }
 
-export interface CategoryTable{
+export interface CategoryTable {
   id: string;
   name: string;
   level: number;
   table: Tables[];
 }
-export interface Tables{
+export interface Tables {
   id: string;
   name: string;
   status: string;
   categoryId: string;
 }
 export interface RegisterForm {
-  name: string,
-  email: string,
-  password: string,
-  phoneNumber: string,
-  role: string
+  name: string;
+  email: string;
+  password: string;
+  phoneNumber: string;
+  role: string;
 }
 
-export interface ResponseLogin extends ApiResponse{
+export interface ResponseLogin extends ApiResponse {
   data: {
     user: {
       type: string;
       id: string;
-      name: "";
-      role: "";
-    },
+      name: '';
+      role: '';
+    };
     access_token: string;
-  }
+  };
 }
 
 export interface ResponseRegister extends ApiResponse {
@@ -47,8 +47,7 @@ export interface ResponseRegister extends ApiResponse {
 }
 
 export interface ApiResponse {
-  statuscode: number,
-  message: string,
-  meta: any,
+  statuscode: number;
+  message: string;
+  meta: any;
 }
-

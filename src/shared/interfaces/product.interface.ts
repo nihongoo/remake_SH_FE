@@ -1,5 +1,5 @@
-import { Category } from "./category.interface";
-import {Discount_Detail} from "./discount.interface";
+import { Category } from './category.interface';
+import { Discount_Detail } from './discount.interface';
 
 export interface Product {
   id: string;
@@ -22,5 +22,5 @@ export interface Product_Category {
 }
 
 export interface ProductList {
-  products: Product[]
+  products: Product[];
 }

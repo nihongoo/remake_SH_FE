@@ -4,39 +4,45 @@ import SockJS from 'sockjs-client';
 import { Subject, Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class WebsocketService {
   private stompClient: CompatClient = {} as CompatClient;
   private messageSubject = new Subject<any>();
 
-  constructor() { }
+  constructor() {}
 
   connect(receiver: string) {
-    if (receiver === "") {
-      receiver = "orderDetail"
+    if (receiver === '') {
+      receiver = 'orderDetail';
     }
     try {
       const socket = new SockJS('/api/ws');
       this.stompClient = Stomp.over(socket);
       this.stompClient.connect({}, () => {
-        this.stompClient.subscribe(`/safehouse/staff/${receiver}`, (message: any) => {
-          const parsed = JSON.parse(message.body);
-          this.messageSubject.next(parsed); // Gửi tin nhắn tới tất cả subscriber
-        });
+        this.stompClient.subscribe(
+          `/safehouse/staff/${receiver}`,
+          (message: any) => {
+            const parsed = JSON.parse(message.body);
+            this.messageSubject.next(parsed); // Gửi tin nhắn tới tất cả subscriber
+          },
+        );
       });
     } catch (error) {
       console.log(error);
-      
     }
   }
 
   sendMessage(message: string) {
     if (message) {
       const chatMessage = {
-        name: message
+        name: message,
       };
-      this.stompClient.send(`/app/staff/${message}`, {}, JSON.stringify(chatMessage));
+      this.stompClient.send(
+        `/app/staff/${message}`,
+        {},
+        JSON.stringify(chatMessage),
+      );
     }
   }
 

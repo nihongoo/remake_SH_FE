@@ -1,15 +1,21 @@
 <div class="board mt-2 mb-4">
   <div class="food-card">
     <div class="content d-flex justify-content-between">
-      <div>Ghi chú: {{orderDetail.note}}</div>
-      <div class="quantity">{{quantityNotDone}}</div>
+      <div>Ghi chú: {{ orderDetail.note }}</div>
+      <div class="quantity">{{ quantityNotDone }}</div>
     </div>
 
-    <div class="model d-flex justify-content-between" >
-      <div class="align-content-center arrow-btn {{openArrow}}" (click)="handleClick()">
+    <div class="model d-flex justify-content-between">
+      <div
+        class="align-content-center arrow-btn {{ openArrow }}"
+        (click)="handleClick()"
+      >
         <i class="bi bi-chevron-double-left"></i>
       </div>
-      <div class="align-content-center submit-btn {{open}}" (click)="handleSubmit(orderDetail)">
+      <div
+        class="align-content-center submit-btn {{ open }}"
+        (click)="handleSubmit(orderDetail)"
+      >
         <i class="bi bi-check-circle"></i>
       </div>
     </div>

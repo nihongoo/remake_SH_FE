@@ -7,22 +7,23 @@ import { UserService } from '../../../shared/services/user/user.service';
   standalone: true,
   imports: [RouterOutlet],
   templateUrl: './staff.component.html',
-  styleUrl: './staff.component.scss'
+  styleUrl: './staff.component.scss',
 })
 export class StaffComponent implements OnInit {
-  constructor(private router: Router, private userService: UserService) { }
+  constructor(
+    private router: Router,
+    private userService: UserService,
+  ) {}
   ngOnInit(): void {
     this.userService.getCurrentUser().subscribe(
       (res) => {
-        if (res.data.role === "KITCHEN") {
-          this.router.navigate(['/kitchen'])
+        if (res.data.role === 'KITCHEN') {
+          this.router.navigate(['/kitchen']);
         }
-      }, (err) => {
-        this.router.navigate(['/'])
-      }
-    )
+      },
+      (err) => {
+        this.router.navigate(['/']);
+      },
+    );
   }
-
-
-
 }

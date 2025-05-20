@@ -7,24 +7,20 @@ import { UserService } from '../../../shared/services/user/user.service';
   standalone: true,
   imports: [FormsModule],
   templateUrl: './register.component.html',
-  styleUrl: './register.component.scss'
+  styleUrl: './register.component.scss',
 })
 export class RegisterComponent {
-  constructor(private readonly userService: UserService){}
+  constructor(private readonly userService: UserService) {}
   handleSubmit() {
-    this.userService.register(this.accountForm).subscribe(
-      (res) => {
-        console.log(res.message);
-      }
-    )
-    
+    this.userService.register(this.accountForm).subscribe((res) => {
+      console.log(res.message);
+    });
   }
   accountForm = {
-    "name": "",
-    "email": "",
-    "password": "",
-    "phoneNumber": "",
-    "role": ""
-  }
-
+    name: '',
+    email: '',
+    password: '',
+    phoneNumber: '',
+    role: '',
+  };
 }

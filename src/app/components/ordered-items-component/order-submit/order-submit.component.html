@@ -1,18 +1,29 @@
 <div class="ordered-items-footer pb-5">
-    <hr class="divider" />
-    <div class="row">
-      <div class="col-6 d-flex justify-content-center">
-        <div>
-          <p><b>Tổng tiền:</b></p>
-          <p><b>{{filterType==="non-ordered"?(totalTerm | customCurrency) : (total | customCurrency) }} </b></p>
-        </div>
-      </div>
-      <div class="col-6 d-flex justify-content-center">
-        <p><b>Bàn: {{table.name}}</b></p>
+  <hr class="divider" />
+  <div class="row">
+    <div class="col-6 d-flex justify-content-center">
+      <div>
+        <p><b>Tổng tiền:</b></p>
+        <p>
+          <b
+            >{{
+              filterType === "non-ordered"
+                ? (totalTerm | customCurrency)
+                : (total | customCurrency)
+            }}
+          </b>
+        </p>
       </div>
     </div>
-    <div class="d-flex justify-content-center">
-      <button (click)="handleSubmit()" [hidden]="filterType==='ordered'">Đặt món</button>
+    <div class="col-6 d-flex justify-content-center">
+      <p>
+        <b>Bàn: {{ table.name }}</b>
+      </p>
     </div>
-    
   </div>
+  <div class="d-flex justify-content-center">
+    <button (click)="handleSubmit()" [hidden]="filterType === 'ordered'">
+      Đặt món
+    </button>
+  </div>
+</div>

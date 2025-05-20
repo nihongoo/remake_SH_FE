@@ -1,58 +1,62 @@
 .login {
-    display: flex;
-    height: 100%;
-    justify-content: center;
-    background: #132052;
-    background: linear-gradient(90deg, rgba(19, 32, 82, 1) 21%, rgba(23, 53, 163, 1) 83%);
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  background: #132052;
+  background: linear-gradient(
+    90deg,
+    rgba(19, 32, 82, 1) 21%,
+    rgba(23, 53, 163, 1) 83%
+  );
 
-    .form-login {
-        display: block;
-        margin-top: auto;
-        margin-bottom: auto;
-        background-color: #192a6e;
-        border: #ffffff 1px solid;
-        border-radius: 10px;
-        padding-left: 40px;
-        padding-right: 40px;
-        padding-bottom: 25px;
-        height: fit-content;
+  .form-login {
+    display: block;
+    margin-top: auto;
+    margin-bottom: auto;
+    background-color: #192a6e;
+    border: #ffffff 1px solid;
+    border-radius: 10px;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-bottom: 25px;
+    height: fit-content;
 
-        .img-circle {
-            margin-top: 25px;
-            margin-bottom: 20px;
-            border-radius: 50px;
-            display: flex;
-            justify-content: center;
+    .img-circle {
+      margin-top: 25px;
+      margin-bottom: 20px;
+      border-radius: 50px;
+      display: flex;
+      justify-content: center;
 
-            img {
-                width: 60px;
-                height: auto;
-            }
-        }
-
-        input,
-        input::placeholder {
-            background-color: inherit;
-            color: #ffffff;
-        }
-        input::placeholder{
-            font-size: 13px;
-            opacity: 0.5;
-        }
-
-        label {
-            color: #ffffff;
-        }
-
-        .btn {
-            margin-top: 20px;
-            color: #ffffff;
-            border: #ffffff 1px solid;
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
-        }
+      img {
+        width: 60px;
+        height: auto;
+      }
     }
+
+    input,
+    input::placeholder {
+      background-color: inherit;
+      color: #ffffff;
+    }
+    input::placeholder {
+      font-size: 13px;
+      opacity: 0.5;
+    }
+
+    label {
+      color: #ffffff;
+    }
+
+    .btn {
+      margin-top: 20px;
+      color: #ffffff;
+      border: #ffffff 1px solid;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
 }
 
 // .form {
@@ -61,7 +65,6 @@
 //     border-radius: 15px;
 //     padding: 10px;
 //     box-shadow: 5px 5px 5px #0D163A;
-
 
 //     .form-input{
 //         justify-content: center;

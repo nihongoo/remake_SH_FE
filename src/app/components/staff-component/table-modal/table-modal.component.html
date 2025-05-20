@@ -1,15 +1,30 @@
 <div class="modal-content">
   <mat-tab-group>
     <mat-tab label="Đang chờ">
-        <app-list-order-detail [orderDetailList]="pendingList" [orderDetailListNonFilter]="orderDetailList" (refreshModal)="handleRefresh()"/>
-        <app-submit-btn [orderDetailList]="pendingList" [orderDetailListNonFilter]="orderDetailList" (refresh)="handleRefresh()"/>
+      <app-list-order-detail
+        [orderDetailList]="pendingList"
+        [orderDetailListNonFilter]="orderDetailList"
+        (refreshModal)="handleRefresh()"
+      />
+      <app-submit-btn
+        [orderDetailList]="pendingList"
+        [orderDetailListNonFilter]="orderDetailList"
+        (refresh)="handleRefresh()"
+      />
     </mat-tab>
     <mat-tab label="Đang làm">
-        <app-list-order-detail [orderDetailList]="processingList" [orderDetailListNonFilter]="orderDetailList" (refreshModal)="handleRefresh()"/>
+      <app-list-order-detail
+        [orderDetailList]="processingList"
+        [orderDetailListNonFilter]="orderDetailList"
+        (refreshModal)="handleRefresh()"
+      />
     </mat-tab>
     <mat-tab label="Hoàn thành">
-        <app-list-order-detail [orderDetailList]="doneList" [orderDetailListNonFilter]="orderDetailList" (refreshModal)="handleRefresh()"/>
+      <app-list-order-detail
+        [orderDetailList]="doneList"
+        [orderDetailListNonFilter]="orderDetailList"
+        (refreshModal)="handleRefresh()"
+      />
     </mat-tab>
   </mat-tab-group>
-  
 </div>

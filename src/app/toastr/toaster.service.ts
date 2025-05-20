@@ -2,13 +2,17 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ToasterService {
   private toasts: Toast[] = [];
   private toastSubject = new BehaviorSubject<Toast[]>([]);
   toast$ = this.toastSubject.asObservable();
-  private show(title: string, message: string, type: 'success' | 'error' | 'info' | 'warning') {
+  private show(
+    title: string,
+    message: string,
+    type: 'success' | 'error' | 'info' | 'warning',
+  ) {
     const id = Date.now();
     const toast: Toast = { id, title, message, type };
     this.toasts.push(toast);
@@ -18,33 +22,32 @@ export class ToasterService {
   }
 
   remove(id: number) {
-    this.toasts = this.toasts.filter(t => t.id !== id);
+    this.toasts = this.toasts.filter((t) => t.id !== id);
     this.toastSubject.next(this.toasts);
   }
 
   success(title: string, message: string) {
-    return this.show(title,message,"success")
+    return this.show(title, message, 'success');
   }
 
   error(title: string, message: string) {
-    return this.show(title, message, "error")
+    return this.show(title, message, 'error');
   }
 
   info(title: string, message: string) {
-    return this.show(title, message, "info")
+    return this.show(title, message, 'info');
   }
 
   warning(title: string, message: string) {
-    return this.show(title, message, "warning")
+    return this.show(title, message, 'warning');
   }
 
-
-  constructor() { }
+  constructor() {}
 }
 
 export interface Toast {
   id: number;
   title: string;
   message: string;
-  type: 'success' | 'error' | 'info' | 'warning'
+  type: 'success' | 'error' | 'info' | 'warning';
 }

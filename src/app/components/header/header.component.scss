@@ -24,17 +24,15 @@ img {
   max-width: 30px;
 }
 
-
 button {
   padding: 0;
   color: white;
   background-color: #132052;
   border: none;
 
-
   :hover {
     cursor: pointer;
-    background-color: #09143D;
+    background-color: #09143d;
   }
 }
 
@@ -52,7 +50,7 @@ button {
 
   .dropdown-item:hover {
     cursor: pointer;
-    background-color: #969BAD;
+    background-color: #969bad;
     border-radius: 5px;
   }
 }
@@ -60,10 +58,10 @@ button {
 .model {
   position: absolute;
   z-index: 2;
-  background-color: #09143D;
+  background-color: #09143d;
   width: 50vw;
 }
 
-::ng-deep .mat-mdc-menu-content{
+::ng-deep .mat-mdc-menu-content {
   background-color: #132052;
 }

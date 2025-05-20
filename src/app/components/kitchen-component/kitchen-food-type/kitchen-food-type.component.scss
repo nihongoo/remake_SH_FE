@@ -1,46 +1,50 @@
 .food-card-parent {
-    background-image: url('/MenuSafeHouse/MenuSafeHouse-0005.jpg');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
+  background-image: url("/MenuSafeHouse/MenuSafeHouse-0005.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-radius: 15px;
+  margin: 10px;
+
+  .food-content {
+    background: #3a0055;
+    background: linear-gradient(
+      90deg,
+      rgba(58, 0, 85, 1) 50%,
+      rgba(0, 0, 0, 0) 100%
+    );
     border-radius: 15px;
-    margin: 10px;
+    padding-bottom: 5px;
 
-    .food-content {
-        background: #3A0055;
-        background: linear-gradient(90deg, rgba(58, 0, 85, 1) 50%, rgba(0, 0, 0, 0) 100%);
-        border-radius: 15px;
-        padding-bottom: 5px;
+    .food-card {
+      color: #ffffff;
 
-        .food-card {
-            color: #ffffff;
+      .card-left {
+        padding: 15px 10px 12px 12px;
 
-            .card-left {
-                padding: 15px 10px 12px 12px;
-
-                p {
-                    text-overflow: ellipsis;
-                    overflow: hidden;
-                    white-space: nowrap;
-                }
-            }
-
-            .card-right {
-                text-align: center;
-                .btn{
-                    color: #ffffff;
-                }
-                .open {
-                    rotate: 180deg;
-                }
-            }
+        p {
+          text-overflow: ellipsis;
+          overflow: hidden;
+          white-space: nowrap;
         }
+      }
 
-        .box-list {
-            color: #000000;
-            margin: 10px;
-            border-radius: 7px;
-            padding: 10px;
+      .card-right {
+        text-align: center;
+        .btn {
+          color: #ffffff;
         }
+        .open {
+          rotate: 180deg;
+        }
+      }
     }
+
+    .box-list {
+      color: #000000;
+      margin: 10px;
+      border-radius: 7px;
+      padding: 10px;
+    }
+  }
 }

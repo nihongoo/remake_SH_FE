@@ -1,5 +1,5 @@
-import { ApiResponse } from "../interface";
-import { TableCategoryType, TableStatusType } from "../types/table.type";
+import { ApiResponse } from '../interface';
+import { TableCategoryType, TableStatusType } from '../types/table.type';
 
 export interface Table {
   id: string;

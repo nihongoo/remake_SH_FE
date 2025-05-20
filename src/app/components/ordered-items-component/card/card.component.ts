@@ -1,7 +1,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { Order, OrderBodyData, OrderDetail } from '../../../../shared/interfaces/order.interface';
+import {
+  Order,
+  OrderBodyData,
+  OrderDetail,
+} from '../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe';
 
@@ -10,29 +14,29 @@ import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe
   standalone: true,
   imports: [MatCardModule, MatButtonModule, CustomCurrencyPipe],
   templateUrl: './card.component.html',
-  styleUrl: './card.component.scss'
+  styleUrl: './card.component.scss',
 })
 export class CardComponent {
-  @Input() filterType = "";
+  @Input() filterType = '';
   @Output() refresh = new EventEmitter<OrderDetail[]>();
   @Output() refresh2 = new EventEmitter<OrderDetail[]>();
-  @Input() processing = "";
+  @Input() processing = '';
   @Input() order: Order = {
-    id: "",
+    id: '',
     completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     finalPrice: 0,
     orderDetails: [],
     paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-    paymentMethod: "TRANSFER",
+    paymentMethod: 'TRANSFER',
     discountPrice: 0,
-    status: "UNCHECKED",
-    customerId:"",
+    status: 'UNCHECKED',
+    customerId: '',
     table: {
       id: '',
       name: '',
       categoryId: '',
-      status: 'UNSET'
+      status: 'UNSET',
     },
     totalPrice: 0,
     user: {
@@ -41,72 +45,73 @@ export class CardComponent {
       email: '',
       password: '',
       phone: '',
-      role: 'STAFF'
-    }
-  }
+      role: 'STAFF',
+    },
+  };
   @Input() orderDetailList: OrderDetail[] = [];
   @Input() orderDetail: OrderDetail = {
-    id: "",
-    orderId: "",
+    id: '',
+    orderId: '',
     product: {
-      id: "",
+      id: '',
       category: {
-        id: "",
-        name_en: "",
-        name_vn: "",
+        id: '',
+        name_en: '',
+        name_vn: '',
         category: undefined,
-        destination: undefined
+        destination: undefined,
       },
-      name_en: "",
-      name_vn: "",
+      name_en: '',
+      name_vn: '',
       price: 0,
-      description_en: "",
-      description_vn: "",
+      description_en: '',
+      description_vn: '',
       image: undefined,
       unit: undefined,
       weight: undefined,
-      status: true
+      status: true,
     },
     quantity: 0,
     totalPrice: 0,
     discount: undefined,
     note: undefined,
     status: 'PENDING',
-    destination: undefined
-  }
+    destination: undefined,
+  };
 
-  constructor(private orderService: OrderService) { }
+  constructor(private orderService: OrderService) {}
 
   handleDeleteTerm() {
-
-    const newOrderDetailList = this.orderDetailList.filter(f =>
-      f.id !== this.orderDetail.id
-    )
-    localStorage.setItem("orderDetail", JSON.stringify(newOrderDetailList))
+    const newOrderDetailList = this.orderDetailList.filter(
+      (f) => f.id !== this.orderDetail.id,
+    );
+    localStorage.setItem('orderDetail', JSON.stringify(newOrderDetailList));
     this.refresh2.emit(newOrderDetailList);
   }
 
   handleDelete() {
     this.orderService.deleteOrderDetail(this.orderDetail.id).subscribe(
       (res) => {
-        const newOrderDetailList = this.orderDetailList.filter(f => f.id!== this.orderDetail.id)
-        this.updateOrder(this.order, newOrderDetailList)
-      }, (err) => {
+        const newOrderDetailList = this.orderDetailList.filter(
+          (f) => f.id !== this.orderDetail.id,
+        );
+        this.updateOrder(this.order, newOrderDetailList);
+      },
+      (err) => {
         console.log(err);
-      }
-    )
+      },
+    );
   }
 
-  updateOrder(order: Order,orderDetailList: OrderDetail[]) {
-    
+  updateOrder(order: Order, orderDetailList: OrderDetail[]) {
     let total = 0;
     let discount = 0;
-    orderDetailList.map(orderDetail => {
+    orderDetailList.map((orderDetail) => {
       if (orderDetail.discount) {
-        discount += orderDetail.discount
+        discount += orderDetail.discount;
       }
-      total += orderDetail.totalPrice
-    })
+      total += orderDetail.totalPrice;
+    });
     const orderBodyData: OrderBodyData = {
       id: order.id,
       tableId: order.table.id,
@@ -118,40 +123,41 @@ export class CardComponent {
       createdAt: order.createdAt,
       paymentedAt: order.paymentedAt,
       completedAt: order.completedAt,
-      customerId: "0123456789",
-      status: order.status
-    }
-    this.orderService.updateOrderById(orderBodyData.id, orderBodyData).subscribe(
-      (res) => {
-        this.refresh.emit(orderDetailList);
-
-      }, (err) => {
-        console.log(err);
-
-      }
-    )
-
+      customerId: '0123456789',
+      status: order.status,
+    };
+    this.orderService
+      .updateOrderById(orderBodyData.id, orderBodyData)
+      .subscribe(
+        (res) => {
+          this.refresh.emit(orderDetailList);
+        },
+        (err) => {
+          console.log(err);
+        },
+      );
   }
   decrease(orderDetailId: string) {
-    this.orderDetailList.map(orderDetail => {
+    this.orderDetailList.map((orderDetail) => {
       if (orderDetail.id === orderDetailId) {
         orderDetail.quantity -= 1;
-        orderDetail.totalPrice = orderDetail.quantity * orderDetail.product.price
+        orderDetail.totalPrice =
+          orderDetail.quantity * orderDetail.product.price;
       }
-    })
-    localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList))
-    
-    this.refresh2.emit(this.orderDetailList)
+    });
+    localStorage.setItem('orderDetail', JSON.stringify(this.orderDetailList));
+
+    this.refresh2.emit(this.orderDetailList);
   }
   increase(orderDetailId: string) {
-    this.orderDetailList.map(orderDetail => {
+    this.orderDetailList.map((orderDetail) => {
       if (orderDetail.id === orderDetailId) {
         orderDetail.quantity += 1;
-        orderDetail.totalPrice = orderDetail.quantity * orderDetail.product.price
+        orderDetail.totalPrice =
+          orderDetail.quantity * orderDetail.product.price;
       }
-    })
-    localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList))
-    this.refresh2.emit(this.orderDetailList)
+    });
+    localStorage.setItem('orderDetail', JSON.stringify(this.orderDetailList));
+    this.refresh2.emit(this.orderDetailList);
   }
-  
 }

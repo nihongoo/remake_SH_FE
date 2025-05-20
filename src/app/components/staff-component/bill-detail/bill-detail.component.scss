@@ -1,111 +1,110 @@
 .box {
-    position: relative;
+  position: relative;
 
+  .order-info {
+    background-color: #eaeaea;
+    overflow: scroll;
+    overflow-x: hidden;
+    border-radius: 15px;
+    padding: 10px;
 
-    .order-info {
-        background-color: #EAEAEA;
-        overflow: scroll;
-        overflow-x: hidden;
-        border-radius: 15px;
-        padding: 10px;
+    .title-order {
+      margin-bottom: 20px;
 
-        .title-order {
-            margin-bottom: 20px;
+      h5 {
+        margin: 0;
+      }
 
-            h5 {
-                margin: 0;
-            }
-
-            .date {}
-        }
-
-        .body-bill {
-            margin-bottom: 20vh;
-
-            .list-order-detail {
-                margin-top: 20px;
-                position: relative;
-                border-bottom: #000000 3px solid;
-
-                .table-head {
-                    border-bottom: #000000 3px solid;
-                }
-
-                p {
-                    margin: 0;
-                }
-
-                .discount {
-                    opacity: 0.8;
-                }
-            }
-
-            .customer-name {
-                border: none;
-                border-radius: 10px;
-                padding-left: 10px;
-            }
-        }
-
-        .order-btn {
-            margin-top: 10px;
-            background-color: #7CFF85;
-            color: #ffffff;
-            border-radius: 10px;
-            width: 100%;
-            font-weight: 600;
-        }
-
-        .order-btn:active {
-            background-color: #3cff4918;
-        }
+      .date {
+      }
     }
 
-    .money {
-        text-align: end;
+    .body-bill {
+      margin-bottom: 20vh;
 
-        .money-percent {
-            border: none;
-            border-radius: 5px;
-            background-color: rgba(255, 255, 255, 0.4);
-            width: 30%;
-            text-align: center;
+      .list-order-detail {
+        margin-top: 20px;
+        position: relative;
+        border-bottom: #000000 3px solid;
+
+        .table-head {
+          border-bottom: #000000 3px solid;
         }
-    }
 
-    .over-flow {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+        p {
+          margin: 0;
+        }
 
-    .modal-gift {
-        position: absolute;
-        width: fit-content;
-        height: fit-content;
-        background-color: #ffffff;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        .discount {
+          opacity: 0.8;
+        }
+      }
+
+      .customer-name {
+        border: none;
         border-radius: 10px;
-        .input-newPrice{
-            border: #000000 1px solid;
-        }
-        .btn-submit {
-            .btn-cancel {
-                background-color: inherit;
-                color: red;
-                border: red 1px solid;
-                border-radius: 5px;
-            }
-
-            .btn-submition {
-                background-color: #7CFF85;
-                color: rgb(255, 255, 255);
-                border: none;
-                border-radius: 5px;
-            }
-        }
-
+        padding-left: 10px;
+      }
     }
+
+    .order-btn {
+      margin-top: 10px;
+      background-color: #7cff85;
+      color: #ffffff;
+      border-radius: 10px;
+      width: 100%;
+      font-weight: 600;
+    }
+
+    .order-btn:active {
+      background-color: #3cff4918;
+    }
+  }
+
+  .money {
+    text-align: end;
+
+    .money-percent {
+      border: none;
+      border-radius: 5px;
+      background-color: rgba(255, 255, 255, 0.4);
+      width: 30%;
+      text-align: center;
+    }
+  }
+
+  .over-flow {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .modal-gift {
+    position: absolute;
+    width: fit-content;
+    height: fit-content;
+    background-color: #ffffff;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    .input-newPrice {
+      border: #000000 1px solid;
+    }
+    .btn-submit {
+      .btn-cancel {
+        background-color: inherit;
+        color: red;
+        border: red 1px solid;
+        border-radius: 5px;
+      }
+
+      .btn-submition {
+        background-color: #7cff85;
+        color: rgb(255, 255, 255);
+        border: none;
+        border-radius: 5px;
+      }
+    }
+  }
 }

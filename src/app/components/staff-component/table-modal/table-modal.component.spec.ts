@@ -8,9 +8,8 @@ describe('TableModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TableModalComponent]
-    })
-    .compileComponents();
+      imports: [TableModalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(TableModalComponent);
     component = fixture.componentInstance;

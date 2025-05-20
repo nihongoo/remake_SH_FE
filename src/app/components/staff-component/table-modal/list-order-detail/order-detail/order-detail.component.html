@@ -24,25 +24,29 @@
         +
       </button>
     </div>
-    @if (orderDetail.status === "PROCESSING" && orderDetail.destination ===
-    "STAFF") {
-    <div class="submit-slide">
-      <div
-        class="open-button btn {{ openSubmitBtn && 'rotate-arrow' }}"
-        (click)="openSubmit()"
-      >
-        <i class="bi bi-chevron-left"></i>
+    @if (
+      orderDetail.status === "PROCESSING" && orderDetail.destination === "STAFF"
+    ) {
+      <div class="submit-slide">
+        <div
+          class="open-button btn {{ openSubmitBtn && 'rotate-arrow' }}"
+          (click)="openSubmit()"
+        >
+          <i class="bi bi-chevron-left"></i>
+        </div>
+        <div
+          class="button-submit text-center {{ openSubmitBtn && 'open' }}"
+          (click)="handleSubmit(orderDetail)"
+          [hidden]="!openSubmitBtn"
+        >
+          <i class="bi bi-check2" style="font-size: 36px"></i>
+        </div>
       </div>
-      <div
-        class="button-submit text-center {{ openSubmitBtn && 'open' }}"
-        (click)="handleSubmit(orderDetail)"
-        [hidden]="!openSubmitBtn"
-      >
-        <i class="bi bi-check2" style="font-size: 36px"></i>
-      </div>
-    </div>
-    } @else if (orderDetail.status === "PROCESSING" && orderDetail.destination === "KITCHEN") {
-      <small style="font-size: 10px;align-content: center;">Đang chờ...</small>
+    } @else if (
+      orderDetail.status === "PROCESSING" &&
+      orderDetail.destination === "KITCHEN"
+    ) {
+      <small style="font-size: 10px; align-content: center">Đang chờ...</small>
     }
 
     <div class="pop-up" [hidden]="popUpOpen">

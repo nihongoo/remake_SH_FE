@@ -1,14 +1,14 @@
-import { Product } from "./product.interface";
-import { Table } from "./table.interface";
-import { User } from "./user.interface";
-import {CheckType, OrderDetailType, PaymentType} from "../types/order.type";
-import { ApiResponse } from "./apiResponse.interface";
+import { Product } from './product.interface';
+import { Table } from './table.interface';
+import { User } from './user.interface';
+import { CheckType, OrderDetailType, PaymentType } from '../types/order.type';
+import { ApiResponse } from './apiResponse.interface';
 
-export interface ListOrderResponse extends ApiResponse{
+export interface ListOrderResponse extends ApiResponse {
   data: Order[];
 }
 
-export interface OrderResponse extends ApiResponse{
+export interface OrderResponse extends ApiResponse {
   data: Order;
 }
 
@@ -41,9 +41,9 @@ export interface OrderDetail {
   totalPrice: number;
   note?: string;
   status: OrderDetailType;
-  destination: undefined
+  destination: undefined;
 }
- 
+
 export interface OrderBodyData {
   id: string;
   tableId: string;
@@ -59,7 +59,7 @@ export interface OrderBodyData {
   customerId: string;
 }
 
-export interface OrderDetailBodyData{
+export interface OrderDetailBodyData {
   id: string;
   orderId: string;
   productId: string;
@@ -70,16 +70,16 @@ export interface OrderDetailBodyData{
   status: OrderDetailType;
 }
 
-export interface OrderDetailGroupBy{
+export interface OrderDetailGroupBy {
   name: string;
   data: OrderDetail[];
   quantity: number;
   time: string;
 }
 
-export interface TotalAndDiscount extends ApiResponse{
+export interface TotalAndDiscount extends ApiResponse {
   data: {
     totalPrice: number;
     discountPrice: number;
-  }
+  };
 }

@@ -1,1 +1,1 @@
-export type UserRoleType = "MANAGER" | "STAFF" | "KITCHEN" | "CUSTOMER";
+export type UserRoleType = 'MANAGER' | 'STAFF' | 'KITCHEN' | 'CUSTOMER';

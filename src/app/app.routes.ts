@@ -10,53 +10,52 @@ import { BillComponent } from './pages/staff/staff-order/bill/bill.component';
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
 
 export const routes: Routes = [
-    {
+  {
+    path: '',
+    component: HomeComponent,
+  },
+  {
+    path: 'orderedItems',
+    component: OrderedItemsComponent,
+  },
+  {
+    path: 'login',
+    component: LoginComponent,
+  },
+  {
+    path: 'staff',
+    component: StaffComponent,
+    children: [
+      {
         path: '',
-        component: HomeComponent,
-        
-    },
-    {
-        path: 'orderedItems',
-        component: OrderedItemsComponent
-    },
-    {
-        path: 'login',
-        component: LoginComponent
-    },
-    {
-        path: 'staff',
-        component: StaffComponent,
-        children: [
-            {
-                path: '',
-                redirectTo: 'table',
-                pathMatch: 'full'
-            },
-            {
-                path: 'table',
-                component: StaffTableComponent
-            },
-            {
-                path: 'order',
-                component: StaffOrderComponent
-            },
-            {
-                path: 'order/bill/:id',
-                component: BillComponent
-            }
-        ]
-    },
-    {
-        path: 'register',
-        component: RegisterComponent
-    },
-    
-    {
-        path: 'kitchen',
-        component: KitchenComponent
-    },
-    {
-        path: ":tableId",
-        component: HomeComponent,
-    },
+        redirectTo: 'table',
+        pathMatch: 'full',
+      },
+      {
+        path: 'table',
+        component: StaffTableComponent,
+      },
+      {
+        path: 'order',
+        component: StaffOrderComponent,
+      },
+      {
+        path: 'order/bill/:id',
+        component: BillComponent,
+      },
+    ],
+  },
+  {
+    path: 'register',
+    component: RegisterComponent,
+  },
+
+  {
+    path: 'kitchen',
+    component: KitchenComponent,
+  },
+  {
+    path: ':tableId',
+    component: HomeComponent,
+  },
 ];

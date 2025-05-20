@@ -2,7 +2,7 @@
   bottom: 0;
   padding: 20px;
   width: 100%;
-  height: fit-content ;
+  height: fit-content;
   display: flex;
   flex-direction: column;
   background-color: white;
@@ -80,9 +80,8 @@ button {
   border-radius: 10px;
 }
 
-
-@media(min-width: 768px) {
-  .modal-content{
+@media (min-width: 768px) {
+  .modal-content {
     max-width: 70%;
   }
 }

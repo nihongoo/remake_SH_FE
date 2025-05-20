@@ -1,5 +1,8 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { OrderDetail, OrderDetailBodyData } from '../../../../../shared/interfaces/order.interface';
+import {
+  OrderDetail,
+  OrderDetailBodyData,
+} from '../../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../../shared/services/order/order.service';
 import { DatePipe } from '@angular/common';
 
@@ -8,52 +11,54 @@ import { DatePipe } from '@angular/common';
   standalone: true,
   imports: [DatePipe],
   templateUrl: './kitchen-list-food-model.component.html',
-  styleUrl: './kitchen-list-food-model.component.scss'
+  styleUrl: './kitchen-list-food-model.component.scss',
 })
-export class KitchenListFoodModelComponent implements OnInit{
+export class KitchenListFoodModelComponent implements OnInit {
+  constructor(private orderService: OrderService) {}
 
-  constructor(private orderService: OrderService) { }
-  
   @Output() decreaseQuantity = new EventEmitter();
-  @Output() refresh = new EventEmitter<string>()
+  @Output() refresh = new EventEmitter<string>();
   @Input() orderDetail: OrderDetail = {
-    id: "",
-    orderId: "",
+    id: '',
+    orderId: '',
     quantity: 0,
     product: {
-      id: "",
+      id: '',
       category: {
-        id: "",
-        name_en: "",
-        name_vn: "",
+        id: '',
+        name_en: '',
+        name_vn: '',
         category: undefined,
-        destination: undefined
+        destination: undefined,
       },
-      name_en: "",
-      name_vn: "",
+      name_en: '',
+      name_vn: '',
       price: 0,
       status: true,
-      description_en: "",
-      description_vn: "",
-      image: "",
+      description_en: '',
+      description_vn: '',
+      image: '',
       unit: undefined,
-      weight: undefined
+      weight: undefined,
     },
     totalPrice: 0,
     discount: 0,
     note: undefined,
-    status: "PROCESSING",
-    destination: undefined
+    status: 'PROCESSING',
+    destination: undefined,
   };
-  open = "";
-  openArrow = "";
+  open = '';
+  openArrow = '';
 
   quantityNotDone = 0;
 
   ngOnInit(): void {
     let quantityString = localStorage.getItem(this.orderDetail.id);
     if (quantityString === null) {
-      localStorage.setItem(this.orderDetail.id, JSON.stringify(this.orderDetail.quantity))
+      localStorage.setItem(
+        this.orderDetail.id,
+        JSON.stringify(this.orderDetail.quantity),
+      );
     }
     quantityString = localStorage.getItem(this.orderDetail.id);
     if (quantityString === null) {
@@ -65,11 +70,14 @@ export class KitchenListFoodModelComponent implements OnInit{
   handleSubmit(orderDetail: OrderDetail) {
     if (this.quantityNotDone > 1) {
       this.quantityNotDone -= 1;
-      this.decreaseQuantity.emit()
-      localStorage.setItem(this.orderDetail.id, JSON.stringify(this.quantityNotDone));
+      this.decreaseQuantity.emit();
+      localStorage.setItem(
+        this.orderDetail.id,
+        JSON.stringify(this.quantityNotDone),
+      );
     } else {
-      this.decreaseQuantity.emit()
-      localStorage.removeItem(this.orderDetail.id)
+      this.decreaseQuantity.emit();
+      localStorage.removeItem(this.orderDetail.id);
       const orderDetailBodyData: OrderDetailBodyData = {
         id: orderDetail.id,
         orderId: orderDetail.orderId,
@@ -78,28 +86,27 @@ export class KitchenListFoodModelComponent implements OnInit{
         note: orderDetail.note,
         quantity: orderDetail.quantity,
         totalPrice: orderDetail.totalPrice,
-        status: "DONE",
-      }
-      this.orderService.updateOrderDetail(orderDetail.id, orderDetailBodyData).subscribe(
-        (res) => {
-          this.refresh.emit(orderDetail.id)
-          
-        }, (err) => {
-          console.log(err);
-          
-        }
-      )
+        status: 'DONE',
+      };
+      this.orderService
+        .updateOrderDetail(orderDetail.id, orderDetailBodyData)
+        .subscribe(
+          (res) => {
+            this.refresh.emit(orderDetail.id);
+          },
+          (err) => {
+            console.log(err);
+          },
+        );
     }
-    
   }
   handleClick() {
-    if (this.open === "") {
-      this.openArrow = "open-arrow";
-      this.open = "open";
+    if (this.open === '') {
+      this.openArrow = 'open-arrow';
+      this.open = 'open';
     } else {
-      this.open = "";
-      this.openArrow = "";
+      this.open = '';
+      this.openArrow = '';
     }
   }
-
 }

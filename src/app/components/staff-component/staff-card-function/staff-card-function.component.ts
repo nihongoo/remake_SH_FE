@@ -7,7 +7,7 @@ import { MatBadgeModule } from '@angular/material/badge';
   standalone: true,
   imports: [NgOptimizedImage, MatBadgeModule],
   templateUrl: './staff-card-function.component.html',
-  styleUrl: './staff-card-function.component.scss'
+  styleUrl: './staff-card-function.component.scss',
 })
 export class StaffCardFunctionComponent {
   @Input() imgUrl = '';

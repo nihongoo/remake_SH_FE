@@ -1,28 +1,39 @@
 <mat-card appearance="outlined" class="card-order">
   <mat-card-header>
     <mat-card-title class="title"
-      ><b>{{orderDetail.product.name_vn}}</b></mat-card-title
+      ><b>{{ orderDetail.product.name_vn }}</b></mat-card-title
     >
   </mat-card-header>
   <mat-card-content class="row my-2 d-flex">
     <div class="col-6">
       <p>Tổng:</p>
-      <span><b>{{orderDetail.totalPrice | customCurrency}} </b></span>
+      <span
+        ><b>{{ orderDetail.totalPrice | customCurrency }} </b></span
+      >
     </div>
     <div class="col-6 text-center">
       <p>Số lượng:</p>
       <div class="d-flex gap-3 justify-content-center">
         @if (filterType === "non-ordered") {
-          
-          <button class="btn-1" [hidden]="processing!=='PENDING'" (click)="decrease(orderDetail.id)" [disabled]="orderDetail.quantity<=1"><i class="bi bi-dash-circle-fill" ></i></button>
-          <span>{{orderDetail.quantity}}</span>
-          
-          <button class="btn-1" [hidden]="processing!=='PENDING'" (click)="increase(orderDetail.id)"><i class="bi bi-plus-circle-fill" ></i></button>
-          
-        }@else {
-          
-          <span>{{orderDetail.quantity}}</span>
-          
+          <button
+            class="btn-1"
+            [hidden]="processing !== 'PENDING'"
+            (click)="decrease(orderDetail.id)"
+            [disabled]="orderDetail.quantity <= 1"
+          >
+            <i class="bi bi-dash-circle-fill"></i>
+          </button>
+          <span>{{ orderDetail.quantity }}</span>
+
+          <button
+            class="btn-1"
+            [hidden]="processing !== 'PENDING'"
+            (click)="increase(orderDetail.id)"
+          >
+            <i class="bi bi-plus-circle-fill"></i>
+          </button>
+        } @else {
+          <span>{{ orderDetail.quantity }}</span>
         }
       </div>
     </div>
@@ -30,15 +41,31 @@
   <mat-card-content class="row my-2 d-flex">
     <div class="col-6">
       <p>Trạng thái:</p>
-      <span><b>{{processing}}</b></span>
+      <span
+        ><b>{{ processing }}</b></span
+      >
     </div>
     @if (filterType === "non-ordered") {
       <div class="col-6 d-flex justify-content-center align-self-center">
-        <p style="font-size: 20px;color: red;" class="delete-btn" [hidden]="processing!=='PENDING'" (click)="handleDeleteTerm()"><i class="bi bi-trash3-fill"></i>Xoá</p>  
+        <p
+          style="font-size: 20px; color: red"
+          class="delete-btn"
+          [hidden]="processing !== 'PENDING'"
+          (click)="handleDeleteTerm()"
+        >
+          <i class="bi bi-trash3-fill"></i>Xoá
+        </p>
       </div>
-    }@else {
+    } @else {
       <div class="col-6 d-flex justify-content-center align-self-center">
-        <p style="font-size: 20px;color: red;" class="delete-btn" [hidden]="processing!=='PENDING'" (click)="handleDelete()"><i class="bi bi-trash3-fill"></i>Xoá</p>  
+        <p
+          style="font-size: 20px; color: red"
+          class="delete-btn"
+          [hidden]="processing !== 'PENDING'"
+          (click)="handleDelete()"
+        >
+          <i class="bi bi-trash3-fill"></i>Xoá
+        </p>
       </div>
     }
   </mat-card-content>

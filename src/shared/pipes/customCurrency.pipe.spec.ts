@@ -1,4 +1,4 @@
-import { CustomCurrencyPipe } from "./customCurrency.pipe";
+import { CustomCurrencyPipe } from './customCurrency.pipe';
 
 describe('CurrencyPipe', () => {
   it('create an instance', () => {

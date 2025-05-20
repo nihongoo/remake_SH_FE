@@ -1,10 +1,10 @@
 <div class="list-content">
   <div class="list-order-detail">
     @for (orderDetail of orderDetailList; track orderDetail.id) {
-    <app-order-detail
-      [orderDetail]="orderDetail"
-      (refresh)="handleRemoveOrderDetail()"
-    ></app-order-detail>
+      <app-order-detail
+        [orderDetail]="orderDetail"
+        (refresh)="handleRemoveOrderDetail()"
+      ></app-order-detail>
     }
   </div>
 </div>

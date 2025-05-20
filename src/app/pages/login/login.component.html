@@ -20,12 +20,15 @@
         required=""
       />
       <div class="text-danger">
-        @if(loginForm.controls['username'].touched&&loginForm.controls['username'].errors?.['required']){
-            <span>Email required</span>
-        }@else if (loginForm.controls['username'].errors?.['email']) {
-            <span>Invalid email</span>
+        @if (
+          loginForm.controls["username"].touched &&
+          loginForm.controls["username"].errors?.["required"]
+        ) {
+          <span>Email required</span>
+        } @else if (loginForm.controls["username"].errors?.["email"]) {
+          <span>Invalid email</span>
         }
-    </div>
+      </div>
     </div>
     <div class="form-group">
       <label for="exampleInputPassword1">Mật khẩu</label>
@@ -39,9 +42,12 @@
       />
     </div>
     <div class="text-danger">
-        @if(loginForm.controls['password'].touched&&loginForm.controls['password'].errors?.['required']){
-            <span>Password required</span>
-        }
+      @if (
+        loginForm.controls["password"].touched &&
+        loginForm.controls["password"].errors?.["required"]
+      ) {
+        <span>Password required</span>
+      }
     </div>
     <button type="submit" class="btn">Đăng nhập</button>
   </form>

@@ -2,13 +2,15 @@
   @if (product.category.id === category.id) {
     <div class="menu-item-container" (click)="onSelectProduct(product)">
       <div class="menu-item-left">
-        <div class="menu-item-name">{{product.name_vn}}</div>
-        <div class="menu-item-des">{{product.description_vn}}</div>
+        <div class="menu-item-name">{{ product.name_vn }}</div>
+        <div class="menu-item-des">{{ product.description_vn }}</div>
       </div>
       <div class="menu-item-right">
-        <div class="menu-item-price">{{product.price | customCurrency}}</div>
+        <div class="menu-item-price">{{ product.price | customCurrency }}</div>
         @if (product.unit && product.weight) {
-          <span class="menu-item-unit">({{product.unit + " " + product.weight}})</span>
+          <span class="menu-item-unit"
+            >({{ product.unit + " " + product.weight }})</span
+          >
         }
       </div>
     </div>

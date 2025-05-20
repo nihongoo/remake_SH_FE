@@ -3,7 +3,7 @@
     <div class="title-order text-center mt-4 d-block">
       <h5 class="w-100">Hoá đơn bán hàng</h5>
       <div class="date">
-        {{ order.createdAt | date : "dd-MM-yyy hh:mm:ss" }}
+        {{ order.createdAt | date: "dd-MM-yyy hh:mm:ss" }}
       </div>
     </div>
     <div class="body-bill">
@@ -29,29 +29,29 @@
           <th class="text-center">Số lượng</th>
           <th class="text-end">Tổng</th>
         </tr>
-        @for(each of listOrderDetail;track each.id){
-        <tr>
-          {{
-            each.product.name_vn
-          }}
-        </tr>
-        <tr class="border-bottom border-dark">
-          <td>
-            <p>{{ each.product.price | customCurrency }}</p>
-            @if ( each.discount&&each.discount !== 0) {
-              <small class="discount">-{{ each.discount }}</small>
-            }
-          </td>
-          <td class="text-center">{{ each.quantity }}</td>
-          <td class="text-end">
-            <!-- @if (each.totalPrice === each.product.price * each.quantity) { -->
-            {{ each.totalPrice | customCurrency }}
-            <!-- }@else {
+        @for (each of listOrderDetail; track each.id) {
+          <tr>
+            {{
+              each.product.name_vn
+            }}
+          </tr>
+          <tr class="border-bottom border-dark">
+            <td>
+              <p>{{ each.product.price | customCurrency }}</p>
+              @if (each.discount && each.discount !== 0) {
+                <small class="discount">-{{ each.discount }}</small>
+              }
+            </td>
+            <td class="text-center">{{ each.quantity }}</td>
+            <td class="text-end">
+              <!-- @if (each.totalPrice === each.product.price * each.quantity) { -->
+              {{ each.totalPrice | customCurrency }}
+              <!-- }@else {
               <del>{{each.product.price * each.quantity | customCurrency   }}</del><br>
               <button class="border"  (click)="handleOpenModal(each)" [disabled]="isOpen">{{ each.totalPrice | customCurrency }}</button>
             } -->
-          </td>
-        </tr>
+            </td>
+          </tr>
         }
       </table>
 

@@ -1,8 +1,12 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
-import { Product } from "../../../shared/interfaces/product.interface";
-import { OrderService } from "../../../shared/services/order/order.service";
-import { Order, OrderBodyData, OrderDetail } from "../../../shared/interfaces/order.interface";
+import { Product } from '../../../shared/interfaces/product.interface';
+import { OrderService } from '../../../shared/services/order/order.service';
+import {
+  Order,
+  OrderBodyData,
+  OrderDetail,
+} from '../../../shared/interfaces/order.interface';
 
 import { ToasterService } from '../../toastr/toaster.service';
 import { TableService } from '../../../shared/services/table/table.service';
@@ -12,42 +16,39 @@ import { CustomCurrencyPipe } from '../../../shared/pipes/customCurrency.pipe';
 import { Tables } from '../../../shared/interface';
 import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
 
-
 @Component({
   selector: 'app-modal',
   standalone: true,
   imports: [FormsModule, CustomCurrencyPipe],
   templateUrl: './modal.component.html',
-  styleUrl: './modal.component.scss'
+  styleUrl: './modal.component.scss',
 })
 export class ModalComponent implements OnInit, OnDestroy {
-
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public product: Product,
     private readonly orderService: OrderService,
     private toastrService: ToasterService,
     private tableService: TableService,
-    private webSocketService: WebsocketService
-  ) { }
+    private webSocketService: WebsocketService,
+  ) {}
 
-
-  note: string = "";
+  note: string = '';
 
   date: Date = new Date(Date.now() + 7 * 60 * 60 * 1000);
 
-  currentDate: string = "";
+  currentDate: string = '';
 
   quantity: number = 1;
 
-  tableId: string = "";
+  tableId: string = '';
 
-  orderId: string = "";
+  orderId: string = '';
 
   orderDetailList: OrderDetail[] = [];
 
   orderDetail: OrderDetail = {
-    id: "",
-    orderId: "",
+    id: '',
+    orderId: '',
     product: {
       id: '',
       name_en: '',
@@ -58,116 +59,113 @@ export class ModalComponent implements OnInit, OnDestroy {
         id: '',
         name_en: '',
         name_vn: '',
-        destination: undefined
-      }
+        destination: undefined,
+      },
     },
     quantity: 0,
-    status: "PENDING",
+    status: 'PENDING',
     totalPrice: 0,
-    note: "",
+    note: '',
     discount: 0,
-    destination: undefined
-  }
+    destination: undefined,
+  };
 
   table?: Table;
 
   order: Order = {
-    id: "",
+    id: '',
     completedAt: this.date,
     createdAt: this.date,
     finalPrice: 0,
     orderDetails: this.orderDetailList,
     paymentedAt: this.date,
-    paymentMethod: "TRANSFER",
-    status: "UNCHECKED",
+    paymentMethod: 'TRANSFER',
+    status: 'UNCHECKED',
     table: {
       id: '',
       name: '',
       categoryId: '',
-      status: 'UNSET'
+      status: 'UNSET',
     },
     totalPrice: 0,
     discountPrice: 0,
-    customerId: "",
+    customerId: '',
     user: {
       id: '',
       name: '',
       email: '',
       password: '',
       phone: '',
-      role: 'STAFF'
-    }
-  }
+      role: 'STAFF',
+    },
+  };
 
   ngOnInit(): void {
-    if (localStorage.getItem("orderId") === null) {
+    if (localStorage.getItem('orderId') === null) {
       const orderBodyData: OrderBodyData = {
-        id: "",
-        tableId: "",
-        userId: "67ef64b4cb41160882da5002",
+        id: '',
+        tableId: '',
+        userId: '67ef64b4cb41160882da5002',
         totalPrice: 0,
         discountPrice: 0,
         finalPrice: 0,
-        customerId: "0123456789",
-        paymentMethod: "CASH",
+        customerId: '0123456789',
+        paymentMethod: 'CASH',
         createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
         paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
         completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-        status: "UNCHECKED"
-      }
-      this.orderService.createOrder(orderBodyData).subscribe(
-        (res) => {
-          this.orderId = res.data.id;
-          localStorage.setItem("orderId", this.orderId);
-        }
-      )
+        status: 'UNCHECKED',
+      };
+      this.orderService.createOrder(orderBodyData).subscribe((res) => {
+        this.orderId = res.data.id;
+        localStorage.setItem('orderId', this.orderId);
+      });
     } else {
-      const id = localStorage.getItem("orderId");
+      const id = localStorage.getItem('orderId');
       if (id !== null) {
         this.orderService.getOderByIdObservable(id).subscribe(
           (res) => {
-            if (res.data.status === "CHECKED") {
-              localStorage.removeItem("orderId");
-              localStorage.removeItem("tableId");
-              this.toastrService.info("Thông báo", "Quý khách vui lòng quét mã QR bàn");
+            if (res.data.status === 'CHECKED') {
+              localStorage.removeItem('orderId');
+              localStorage.removeItem('tableId');
+              this.toastrService.info(
+                'Thông báo',
+                'Quý khách vui lòng quét mã QR bàn',
+              );
             }
-          }, (err) => {
+          },
+          (err) => {
             console.log(err);
-
-          }
-        )
+          },
+        );
       }
     }
-    const tableId = localStorage.getItem("tableId")
-    
+    const tableId = localStorage.getItem('tableId');
+
     if (tableId !== null) {
       this.tableService.getTableById(tableId).subscribe(
         (res) => {
           this.table = res.data;
-          
-        }, (err) => {
+        },
+        (err) => {
           console.log(err);
-          
-        }
-      )
-      
+        },
+      );
     }
   }
   sendMessage() {
-    this.webSocketService.sendMessage("orderDetail");
+    this.webSocketService.sendMessage('orderDetail');
   }
-  ngOnDestroy(): void {
-  
-  }
-  
+  ngOnDestroy(): void {}
+
   handleQuantityChange(id: string): number {
     if (id == 'minus') {
       if (this.quantity <= 1) {
-        return this.quantity = 1;
+        return (this.quantity = 1);
       }
-      return this.quantity -= 1;
+      return (this.quantity -= 1);
     } else if (id == 'plus') {
-      return this.quantity += 1;
+      return (this.quantity += 1);
     }
 
     return this.quantity;
@@ -175,32 +173,31 @@ export class ModalComponent implements OnInit, OnDestroy {
 
   handleClick(): void {
     if (this.isTableIdExisted()) {
-      if (!this.isAlreadyExisted("orderDetail")) {
-        localStorage.setItem("orderDetail", JSON.stringify([]));
+      if (!this.isAlreadyExisted('orderDetail')) {
+        localStorage.setItem('orderDetail', JSON.stringify([]));
       }
       this.createOrderDetail(this.product, this.quantity);
       this.sendMessage();
     } else {
-      this.toastrService.info('Thông báo', 'Vui lòng quét mã QR bàn!')
+      this.toastrService.info('Thông báo', 'Vui lòng quét mã QR bàn!');
     }
   }
 
   isTableIdExisted() {
-    const tableIdLocal = localStorage.getItem('tableId')
-    if (this.table?.status === "UNSET" && tableIdLocal === null) {
+    const tableIdLocal = localStorage.getItem('tableId');
+    if (this.table?.status === 'UNSET' && tableIdLocal === null) {
       const tableUpdate: Tables = {
         ...this.table,
-        status: "SET"
-      }
+        status: 'SET',
+      };
       this.tableService.updateTable(this.table.id, tableUpdate).subscribe(
-        (res) => {
-        }, (err) => {
+        (res) => {},
+        (err) => {
           console.log(err);
-
-        }
-      )
+        },
+      );
     }
-    const tableId = localStorage.getItem('tableId')
+    const tableId = localStorage.getItem('tableId');
     if (tableId) {
       return true;
     } else {
@@ -209,8 +206,8 @@ export class ModalComponent implements OnInit, OnDestroy {
   }
 
   createOrderDetail(product: Product, quantity: number) {
-    const listString = localStorage.getItem("orderDetail");
-    const orderId = localStorage.getItem("orderId");
+    const listString = localStorage.getItem('orderDetail');
+    const orderId = localStorage.getItem('orderId');
     if (listString === null || orderId === null) {
       return;
     }
@@ -223,38 +220,33 @@ export class ModalComponent implements OnInit, OnDestroy {
         isProductExist = true;
         return;
       }
-    })
+    });
     if (!isProductExist) {
-
       const orderDetailId = Date.now().toString();
       const orderDetail: OrderDetail = {
         id: orderDetailId,
         orderId: orderId,
         product: product,
         quantity: quantity,
-        status: "PENDING",
+        status: 'PENDING',
         totalPrice: quantity * product.price,
         note: this.note,
-        destination: undefined
-      }
+        destination: undefined,
+      };
 
       this.orderDetailList.push(orderDetail);
-      localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
-      this.toastrService.success("Thông báo", "Thêm thành công!");
-
-
+      localStorage.setItem('orderDetail', JSON.stringify(this.orderDetailList));
+      this.toastrService.success('Thông báo', 'Thêm thành công!');
     } else {
-      this.orderDetailList.map(orderDetail => {
+      this.orderDetailList.map((orderDetail) => {
         if (orderDetail.product.id === product.id) {
-          orderDetail.quantity += quantity
-          orderDetail.totalPrice = orderDetail.quantity * product.price
+          orderDetail.quantity += quantity;
+          orderDetail.totalPrice = orderDetail.quantity * product.price;
         }
-      })
-      localStorage.setItem("orderDetail", JSON.stringify(this.orderDetailList));
-      this.toastrService.success("Thông báo", "Thêm thành công!");
-
+      });
+      localStorage.setItem('orderDetail', JSON.stringify(this.orderDetailList));
+      this.toastrService.success('Thông báo', 'Thêm thành công!');
     }
-
   }
 
   // createOrder(orderDetail: OrderDetail[]) {
@@ -278,7 +270,4 @@ export class ModalComponent implements OnInit, OnDestroy {
     }
     return true;
   }
-
-
-
 }

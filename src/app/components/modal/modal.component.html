@@ -1,12 +1,12 @@
 <div class="modal-content">
   <div class="modal-header">
-    <span class="modal-item">{{product.name_vn}}</span>
+    <span class="modal-item">{{ product.name_vn }}</span>
   </div>
-  <hr class="divider">
+  <hr class="divider" />
   <div class="modal-body">
     @if (product.description_en || product.description_vn) {
       <div class="row">
-        <span>{{product.description_vn}}</span>
+        <span>{{ product.description_vn }}</span>
       </div>
     }
     <div class="row">
@@ -14,29 +14,38 @@
         <span class="col-header">Tổng tiền</span>
 
         <div class="modal-item-price">
-          <span>{{(product.price * quantity) | customCurrency}} </span>
+          <span>{{ product.price * quantity | customCurrency }} </span>
         </div>
       </div>
 
       <div class="col">
-        <span class="col-header">Bàn: {{table?.name}}</span>
+        <span class="col-header">Bàn: {{ table?.name }}</span>
 
         <div class="modal-item-quantity">
-          <i class="bi bi-dash-circle" (click)="handleQuantityChange('minus')"></i>
-          <span>{{quantity}}</span>
-          <i class="bi bi-plus-circle" (click)="handleQuantityChange('plus')"></i>
+          <i
+            class="bi bi-dash-circle"
+            (click)="handleQuantityChange('minus')"
+          ></i>
+          <span>{{ quantity }}</span>
+          <i
+            class="bi bi-plus-circle"
+            (click)="handleQuantityChange('plus')"
+          ></i>
         </div>
-
       </div>
     </div>
 
     <div class="row">
       <div class="form-outline">
         <i class="bi bi-pencil-square"></i>
-        <input type="text" class="input-field" placeholder="Chú thích" [(ngModel)]="note">
+        <input
+          type="text"
+          class="input-field"
+          placeholder="Chú thích"
+          [(ngModel)]="note"
+        />
       </div>
       <button (click)="handleClick()">Thêm món</button>
     </div>
   </div>
-
 </div>

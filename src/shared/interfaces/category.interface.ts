@@ -11,5 +11,5 @@ export interface GroupCategory extends Category {
 }
 
 export interface CategoryList {
-  categories: Category[]
+  categories: Category[];
 }

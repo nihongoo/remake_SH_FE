@@ -1,10 +1,13 @@
 <div class="container">
- <img src="MenuSafeHouse/MenuSafeHouse-0001.jpg" alt="">
+  <img src="MenuSafeHouse/MenuSafeHouse-0001.jpg" alt="" />
 
   <div class="menu-body">
     <div class="menu-img">
       @for (background of backgrounds; track $index) {
-        <img src="MenuSafeHouse/{{background.name}}" alt="{{background.name}}">
+        <img
+          src="MenuSafeHouse/{{ background.name }}"
+          alt="{{ background.name }}"
+        />
       }
     </div>
 
@@ -13,7 +16,7 @@
         @for (group of groupCategories; track $index) {
           <div class="group">
             <div class="header">
-              <span class="menu-item-group-name">{{group.name_vn}}</span>
+              <span class="menu-item-group-name">{{ group.name_vn }}</span>
             </div>
 
             @if (!group.children?.length) {
@@ -25,7 +28,9 @@
             } @else if (group.children?.length) {
               @for (groupChild of group.children; track $index) {
                 <div class="header">
-                  <span class="menu-sub-group header">{{groupChild.name_vn}}</span>
+                  <span class="menu-sub-group header">{{
+                    groupChild.name_vn
+                  }}</span>
                 </div>
 
                 <app-menu
@@ -41,5 +46,3 @@
     </div>
   </div>
 </div>
-
-

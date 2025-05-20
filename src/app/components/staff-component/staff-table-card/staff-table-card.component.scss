@@ -1,23 +1,23 @@
 .card-table {
-    position: relative;
-    background-color: #A4A8B6;
-    display: flex;
-    width: 100%;
-    height: 100%;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    padding-top: 2vh;
-    border-radius: 15px;
+  position: relative;
+  background-color: #a4a8b6;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  padding-top: 2vh;
+  border-radius: 15px;
 
-    .badge {
-        position: absolute;
-        top: -5px;
-        right: -5px;
-        height: 24px;
-        padding-top: 7%;
-    }
+  .badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    height: 24px;
+    padding-top: 7%;
+  }
 }
-.hasOrdered{
-    background-color: #ffffff;
+.hasOrdered {
+  background-color: #ffffff;
 }

@@ -8,13 +8,13 @@
         @for (item of listFuction; track $index) {
           <button mat-menu-item>
             <app-header-navbar-card
-            (closeModel)="handleCloseModel()"
-            [name]="item.name"
-            [className]="item.className"
-            [link]="item.link"
-          />
+              (closeModel)="handleCloseModel()"
+              [name]="item.name"
+              [className]="item.className"
+              [link]="item.link"
+            />
           </button>
-          }
+        }
       </mat-menu>
     </div>
     <div class="col middle d-flex justify-content-center">
@@ -33,11 +33,11 @@
         </button>
         <ul class="dropdown-menu">
           @for (item of languages; track $index) {
-          <li class="languages-item">
-            <span class="dropdown-item" (click)="onDropdownChange(item)">{{
-              item
-            }}</span>
-          </li>
+            <li class="languages-item">
+              <span class="dropdown-item" (click)="onDropdownChange(item)">{{
+                item
+              }}</span>
+            </li>
           }
         </ul>
       </div>
@@ -73,11 +73,11 @@
 </div>
 <div class="model" [hidden]="!isModelOpen">
   @for (item of listFuction; track $index) {
-  <app-header-navbar-card
-    (closeModel)="handleCloseModel()"
-    [name]="item.name"
-    [className]="item.className"
-    [link]="item.link"
-  />
+    <app-header-navbar-card
+      (closeModel)="handleCloseModel()"
+      [name]="item.name"
+      [className]="item.className"
+      [link]="item.link"
+    />
   }
 </div>

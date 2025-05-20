@@ -1,20 +1,28 @@
 <div class="food-card-parent">
-    <div class="food-content">
-        <div class="food-card justify-content-center d-flex">
-            <div class="col-10 card-left">
-                <p><b>{{orderDetailList.name}}</b></p>
-                <p><b>SL : {{totalQuantity}}</b></p>
-            </div>
-            <div class="col-2 card-right align-self-center">
-                <div class="btn {{open}}" (click)="openModel()">
-                    <i class="bi bi-chevron-down"></i>
-                </div>
-            </div>
+  <div class="food-content">
+    <div class="food-card justify-content-center d-flex">
+      <div class="col-10 card-left">
+        <p>
+          <b>{{ orderDetailList.name }}</b>
+        </p>
+        <p>
+          <b>SL : {{ totalQuantity }}</b>
+        </p>
+      </div>
+      <div class="col-2 card-right align-self-center">
+        <div class="btn {{ open }}" (click)="openModel()">
+          <i class="bi bi-chevron-down"></i>
         </div>
-        <div class="box-list" [hidden]="!isModelOpen">
-            @for(orderDetail of orderDetailListSort;track orderDetail.id){
-                <app-kitchen-list-food-model  (refresh)="refresh($event)" [orderDetail]="orderDetail" (decreaseQuantity)="decreaseQuantity()"/>
-            }
-        </div>
+      </div>
     </div>
+    <div class="box-list" [hidden]="!isModelOpen">
+      @for (orderDetail of orderDetailListSort; track orderDetail.id) {
+        <app-kitchen-list-food-model
+          (refresh)="refresh($event)"
+          [orderDetail]="orderDetail"
+          (decreaseQuantity)="decreaseQuantity()"
+        />
+      }
+    </div>
+  </div>
 </div>

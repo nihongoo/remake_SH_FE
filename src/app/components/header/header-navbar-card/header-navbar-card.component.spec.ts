@@ -8,9 +8,8 @@ describe('HeaderNavbarCardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HeaderNavbarCardComponent]
-    })
-    .compileComponents();
+      imports: [HeaderNavbarCardComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(HeaderNavbarCardComponent);
     component = fixture.componentInstance;

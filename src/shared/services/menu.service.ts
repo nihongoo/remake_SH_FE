@@ -2,16 +2,15 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CategoryTable, MenuData } from '../interface';
-import {api} from "../api";
+import { api } from '../api';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MenuService {
+  constructor(private httpService: HttpClient) {}
 
-  constructor(private httpService: HttpClient) { }
-
-  private apiTable = '/SafeHouse.TableCategory.json'
+  private apiTable = '/SafeHouse.TableCategory.json';
 
   getDataObservable(): Observable<MenuData> {
     return this.httpService.get<MenuData>(api.backgroundApiUrl);
@@ -22,11 +21,14 @@ export class MenuService {
   }
 
   getAllProducts(): Observable<any> {
-    return this.httpService.get<any>(api.apiUrl + api.type.product + "/products");
+    return this.httpService.get<any>(
+      api.apiUrl + api.type.product + '/products',
+    );
   }
 
   getAllCategories(): Observable<any> {
-    return this.httpService.get<any>(api.apiUrl + api.type.category + "/categories");
+    return this.httpService.get<any>(
+      api.apiUrl + api.type.category + '/categories',
+    );
   }
-
 }

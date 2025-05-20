@@ -1,22 +1,50 @@
 <div class="ordered-items-container">
-  <div class="filter-order d-flex" >
-    <div class="col-6 text-center btn-1 border-highlight" (click)="handleFilterClick('non-ordered')">Các món chưa đặt</div>
-    <div class="col-6 text-center btn-2 border-highlight" (click)="handleFilterClick('ordered')">Các món đã đặt</div>
+  <div class="filter-order d-flex">
+    <div
+      class="col-6 text-center btn-1 border-highlight"
+      (click)="handleFilterClick('non-ordered')"
+    >
+      Các món chưa đặt
+    </div>
+    <div
+      class="col-6 text-center btn-2 border-highlight"
+      (click)="handleFilterClick('ordered')"
+    >
+      Các món đã đặt
+    </div>
   </div>
-  @if(filterType==="non-ordered"){
+  @if (filterType === "non-ordered") {
     <div class="ordered-items-body">
-      @for(orderDetail of termOrderDetailList;track orderDetail.id){
-        <app-card [filterType]="filterType" (refresh2)="handleRefresh2($event)" [orderDetailList]="termOrderDetailList" [orderDetail]="orderDetail" [processing]="orderDetail.status"></app-card>
+      @for (orderDetail of termOrderDetailList; track orderDetail.id) {
+        <app-card
+          [filterType]="filterType"
+          (refresh2)="handleRefresh2($event)"
+          [orderDetailList]="termOrderDetailList"
+          [orderDetail]="orderDetail"
+          [processing]="orderDetail.status"
+        ></app-card>
       }
     </div>
-  }@else{
+  } @else {
     <div class="ordered-items-body">
-      @for(orderDetail of orderDetailList;track orderDetail.id){
-        <app-card [filterType]="filterType" (refresh)="handleRefresh($event)" [orderDetailList]="orderDetailList" [order]="orderResponse.data" [orderDetail]="orderDetail" [processing]="orderDetail.status"></app-card>
+      @for (orderDetail of orderDetailList; track orderDetail.id) {
+        <app-card
+          [filterType]="filterType"
+          (refresh)="handleRefresh($event)"
+          [orderDetailList]="orderDetailList"
+          [order]="orderResponse.data"
+          [orderDetail]="orderDetail"
+          [processing]="orderDetail.status"
+        ></app-card>
       }
     </div>
   }
 
-<app-order-submit [filterType]="filterType" [totalTerm]="totalTerm" [table]="table" [total]="total" (submit)="handleClick()"/>
-
+  <app-order-submit
+    [filterType]="filterType"
+    [totalTerm]="totalTerm"
+    [table]="table"
+    [total]="total"
+    (submit)="handleClick()"
+  />
 </div>

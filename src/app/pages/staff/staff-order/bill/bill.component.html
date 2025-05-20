@@ -1,60 +1,115 @@
 <div class="container-fluid pt-3">
-    
-    <app-bill-detail [isModalOpen]="isOpen" (reloadOrder)="handleReloadOrder()" (refresh)="minusFinalPrice($event)" (openModalSubmit)="openModalSubmit()" [order]="order" [listOrderDetail]="listOrderDetail" class="bill"/>
+  <app-bill-detail
+    [isModalOpen]="isOpen"
+    (reloadOrder)="handleReloadOrder()"
+    (refresh)="minusFinalPrice($event)"
+    (openModalSubmit)="openModalSubmit()"
+    [order]="order"
+    [listOrderDetail]="listOrderDetail"
+    class="bill"
+  />
 
-    <div class="w-100 payment container-fluid mt-2" [hidden]="!isOpen">
-        <div class="payment-method d-flex gap-2">
-            <div class="btn payment-btn {{order.paymentMethod === 'CASH'&&'active'}}" (click)="handleClick('cash',order.id)">Tiền mặt</div>
-            <div class="btn payment-btn {{order.paymentMethod === 'TRANSFER'&&'active'}}" (click)="handleClick('bank',order.id)">Chuyển khoản</div>
-            <div class="btn payment-btn {{order.paymentMethod === 'CREDIT'&&'active'}}" (click)="handleClick('credit',order.id)">Quẹt thẻ</div>
-            <div class="btn payment-btn {{order.paymentMethod === 'DEBIT'&&'active'}}" hidden (click)="handleClick('debit',order.id)">Ghi nợ</div>
+  <div class="w-100 payment container-fluid mt-2" [hidden]="!isOpen">
+    <div class="payment-method d-flex gap-2">
+      <div
+        class="btn payment-btn {{ order.paymentMethod === 'CASH' && 'active' }}"
+        (click)="handleClick('cash', order.id)"
+      >
+        Tiền mặt
+      </div>
+      <div
+        class="btn payment-btn {{
+          order.paymentMethod === 'TRANSFER' && 'active'
+        }}"
+        (click)="handleClick('bank', order.id)"
+      >
+        Chuyển khoản
+      </div>
+      <div
+        class="btn payment-btn {{
+          order.paymentMethod === 'CREDIT' && 'active'
+        }}"
+        (click)="handleClick('credit', order.id)"
+      >
+        Quẹt thẻ
+      </div>
+      <div
+        class="btn payment-btn {{
+          order.paymentMethod === 'DEBIT' && 'active'
+        }}"
+        hidden
+        (click)="handleClick('debit', order.id)"
+      >
+        Ghi nợ
+      </div>
+    </div>
+    <div
+      class="payment-customer gap-2"
+      [hidden]="order.paymentMethod !== 'CASH'"
+    >
+      <div class="customer-pay d-block">
+        <label for="pay"> Tiền khách đưa: </label><br />
+        <div class="pay-input d-flex">
+          <input
+            type="number"
+            [(ngModel)]="customerPay"
+            (change)="calculatePayment()"
+            id="pay"
+          />
+          <label for="pay">vnđ</label>
         </div>
-        <div class="payment-customer gap-2" [hidden]="order.paymentMethod !== 'CASH'">
-            <div class="customer-pay d-block">
-                <label for="pay">
-                    Tiền khách đưa:
-                </label><br>
-                <div class="pay-input d-flex">
-                    <input type="number" [(ngModel)]="customerPay" (change)="calculatePayment()" id="pay">
-                    <label for="pay" >vnđ</label>
-                </div>
-            </div>
-            <div class="customer-pay d-block">
-                <label for="pay">
-                    Tiền trả khách:
-                </label><br>
-                <div class="pay-input d-flex">
-                    <input type="number" [(ngModel)]="payBackCustomer" id="pay" [readOnly]="true">
-                    <label for="pay">vnđ</label>
-                </div>
-            </div>
+      </div>
+      <div class="customer-pay d-block">
+        <label for="pay"> Tiền trả khách: </label><br />
+        <div class="pay-input d-flex">
+          <input
+            type="number"
+            [(ngModel)]="payBackCustomer"
+            id="pay"
+            [readOnly]="true"
+          />
+          <label for="pay">vnđ</label>
         </div>
-        <div class="value-list container-fluid" [hidden]="order.paymentMethod !== 'CASH'">
-            <div class=" row">
-                <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(100000)">
-                    100.000
-                </div>
-                <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(200000)">
-                    200.000
-                </div>
-                <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(500000)">
-                    500.000
-                </div>
-                <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(1000000)">  
-                    1.000.000
-                </div>
-            </div>
+      </div>
+    </div>
+    <div
+      class="value-list container-fluid"
+      [hidden]="order.paymentMethod !== 'CASH'"
+    >
+      <div class="row">
+        <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(100000)">
+          100.000
         </div>
-        <div class="submit-order">
-            <div class="btn btn-cancel" (click)="openModalSubmit()">Hủy</div>
-            <button class="btn btn-submit" (click)="handleSubmit(order.id)" [disabled]="payBackCustomer < 0 && order.paymentMethod !== 'DEBIT'">Xác Nhận</button>
+        <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(200000)">
+          200.000
         </div>
-        <!-- <div class="col-5 btn cash {{cash}}" (click)="handleClick('cash',order.id)">
+        <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(500000)">
+          500.000
+        </div>
+        <div
+          class="value col-sm-3"
+          (click)="handleIncreaseCustomerPay(1000000)"
+        >
+          1.000.000
+        </div>
+      </div>
+    </div>
+    <div class="submit-order">
+      <div class="btn btn-cancel" (click)="openModalSubmit()">Hủy</div>
+      <button
+        class="btn btn-submit"
+        (click)="handleSubmit(order.id)"
+        [disabled]="payBackCustomer < 0 && order.paymentMethod !== 'DEBIT'"
+      >
+        Xác Nhận
+      </button>
+    </div>
+    <!-- <div class="col-5 btn cash {{cash}}" (click)="handleClick('cash',order.id)">
             Tiền mặt
         </div>
         <div class="col-5 btn bank {{bank}}" (click)="handleClick('bank',order.id)">
             Chuyển khoản
         </div>
         <div class="col-10 btn submit" (click)="handleSubmit(order.id)">Xác nhận</div> -->
-    </div>
+  </div>
 </div>

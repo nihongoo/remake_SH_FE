@@ -8,9 +8,8 @@ describe('KitchenFoodTypeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [KitchenFoodTypeComponent]
-    })
-    .compileComponents();
+      imports: [KitchenFoodTypeComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(KitchenFoodTypeComponent);
     component = fixture.componentInstance;
