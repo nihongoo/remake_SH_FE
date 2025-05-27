@@ -39,7 +39,7 @@ export class WebsocketService {
         name: message,
       };
       this.stompClient.send(
-        `/app/staff/${message}`,
+        `/app/staff/orderDetail`,
         {},
         JSON.stringify(chatMessage),
       );

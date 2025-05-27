@@ -3,21 +3,21 @@
     <div class="title-order text-center mt-4 d-block">
       <h5 class="w-100">Hoá đơn bán hàng</h5>
       <div class="date">
-        {{ order.createdAt | date: "dd-MM-yyy hh:mm:ss" }}
+        {{ order?.createdAt | date: "dd-MM-yyyy HH:mm:ss" }}
       </div>
     </div>
     <div class="body-bill">
       <div class="row">
         <div class="col-4">Mã hóa đơn:</div>
-        <div class="col-8 over-flow">{{ order.id }}</div>
+        <div class="col-8 over-flow">{{ order?.id }}</div>
       </div>
       <div class="row">
         <div class="col-2">Bàn:</div>
-        <div class="col-10">{{ order.table.name }}</div>
+        <div class="col-10">{{ order?.table?.name }}</div>
       </div>
       <div class="row">
         <div class="col-4">Người bán:</div>
-        <div class="col-8">{{ order.user.name }}</div>
+        <div class="col-8">{{ order?.user?.name }}</div>
       </div>
       <!-- <div class="d-flex">
       <label for="" class="customer">Người mua:</label>
@@ -57,12 +57,12 @@
 
       <div class="row">
         <div class="col-7">Tổng giá:</div>
-        <div class="col-5 money">{{ order.totalPrice | customCurrency }}</div>
+        <div class="col-5 money">{{ order?.totalPrice||0 | customCurrency }}</div>
       </div>
       <div class="row">
         <div class="col-7">Tiền khuyến mãi:</div>
         <div class="col-5 money">
-          -{{ order.discountPrice | customCurrency }}
+          -{{ order?.discountPrice||0 | customCurrency }}
         </div>
       </div>
       <div class="row">
@@ -74,7 +74,7 @@
             value="0"
             id=""
             class="money-percent"
-            [(ngModel)]="coupond"
+            [(ngModel)]="coupon"
             (change)="handleRefresh()"
           />%
         </div>

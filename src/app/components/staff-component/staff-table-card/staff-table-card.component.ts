@@ -1,12 +1,10 @@
 import {
-  AfterContentInit,
   Component,
   Input,
   OnDestroy,
   OnInit,
 } from '@angular/core';
 import { OrderService } from '../../../../shared/services/order/order.service';
-import { interval, startWith, Subscription, switchMap } from 'rxjs';
 import { WebsocketService } from '../../../../shared/services/websocket/websocket.service';
 
 @Component({
@@ -28,7 +26,23 @@ export class StaffTableCardComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.webSocketService.onMessage().subscribe((message) => {
+    
+    this.webSocketService.onMessage().subscribe(message => {
+      console.log("Recive message websocket");
+      if (this.status === "SET") {
+        this.orderService.getOrderByTableId(this.id).subscribe(
+          (res) => {
+            if (res.data !== null) {
+              this.getAndCheckOrderDetail(res.data[0].id);
+            }
+          },
+          (err) => {
+            console.log(err);
+          },
+        );
+      }
+    });
+    if (this.status === 'SET') {
       this.orderService.getOrderByTableId(this.id).subscribe(
         (res) => {
           if (res.data !== null) {
@@ -39,31 +53,21 @@ export class StaffTableCardComponent implements OnInit, OnDestroy {
           console.log(err);
         },
       );
-    });
-    this.orderService.getOrderByTableId(this.id).subscribe(
-      (res) => {
-        if (res.data !== null) {
-          this.getAndCheckOrderDetail(res.data[0].id);
-        }
-      },
-      (err) => {
-        console.log(err);
-      },
-    );
+    }
   }
-  getAndCheckOrderDetail(id: string) {
-    this.orderService.getOrderDetail(id).subscribe((res) => {
-      let hasOrder = false;
-      if (res.data.length < 1) {
-        hasOrder = false;
+  getAndCheckOrderDetail(id:string) {
+    this.orderService.getOrderDetail(id).subscribe(
+      (res) => {
+        let hasOrder = false
+        this.hasOrder = hasOrder
+        res.data.map(orderDetail => {
+          if (orderDetail.status === "PENDING") {
+            hasOrder = true;
+          }
+          this.hasOrder = hasOrder
+        })
       }
-      res.data.map((orderDetail) => {
-        if (orderDetail.status === 'PENDING') {
-          hasOrder = true;
-        }
-      });
-      this.hasOrder = hasOrder;
-    });
+    )
   }
   ngOnDestroy(): void {}
 }

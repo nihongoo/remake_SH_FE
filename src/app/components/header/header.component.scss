@@ -47,7 +47,6 @@ button {
 
 .dropdown-menu {
   padding: 0;
-
   .dropdown-item:hover {
     cursor: pointer;
     background-color: #969bad;
@@ -64,4 +63,12 @@ button {
 
 ::ng-deep .mat-mdc-menu-content {
   background-color: #132052;
+}
+
+.message-from-chef{
+  max-height: 200px;
+  width: 50vw;
+  padding: 2px;
+  padding-bottom: 0px;
+  overflow-y: scroll;
 }

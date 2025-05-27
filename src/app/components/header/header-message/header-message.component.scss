@@ -1,0 +1,22 @@
+.card {
+    background-color: #132052;
+    color: white;
+    margin-bottom: 2px;
+    display: flex;
+    flex-direction: row;
+
+    .left-message {
+        width: 83%;
+        .time{
+            font-size: 13px;
+        }
+    }
+
+    .right-message {
+        width: 17%;
+        align-self: center;
+        .bi-check-square-fill{
+            font-size: 26px;
+        }
+    }
+}

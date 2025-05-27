@@ -1,20 +1,28 @@
 .card-order {
   margin: 3%;
+
   .title {
     font-size: medium;
   }
   .delete-btn {
     border: red 1px solid;
-    width: 50%;
+    width: fit-content;
     text-align: center;
     padding: 6px;
     border-radius: 5px;
   }
+
   .btn-1 {
     border: none;
     background-color: inherit;
   }
 }
+
 p {
   margin: 0;
+}
+::ng-deep .mat-mdc-card-header-text {
+  width: 100%;
+  word-break: break-all;
+  white-space: normal;
 }

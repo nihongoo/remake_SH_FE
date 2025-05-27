@@ -15,6 +15,8 @@ export class OrderSubmitComponent {
   @Input() totalTerm = 0;
   @Input() table!: Table;
   @Input() filterType = '';
+  @Input() language = 'VN';
+  @Input() loading = false;
 
   handleSubmit() {
     this.submit.emit();

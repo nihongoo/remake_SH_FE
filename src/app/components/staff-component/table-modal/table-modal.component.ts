@@ -6,7 +6,6 @@ import {
 } from '../../../../shared/interfaces/order.interface';
 import {
   MAT_BOTTOM_SHEET_DATA,
-  MatBottomSheetRef,
 } from '@angular/material/bottom-sheet';
 import { MatTabsModule } from '@angular/material/tabs';
 import { ListOrderDetailComponent } from './list-order-detail/list-order-detail.component';
@@ -29,14 +28,14 @@ export class TableModalComponent implements OnInit, OnDestroy {
   doneList: OrderDetail[] = [];
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public order: Order,
-    private bottomSheetRef: MatBottomSheetRef<TableModalComponent>,
     private orderService: OrderService,
     private webSocketService: WebsocketService,
   ) {}
 
   ngOnInit(): void {
     this.getOrderDetail(this.order.id);
-    this.webSocketService.onMessage().subscribe((message) => {
+    this.webSocketService.onMessage().subscribe(message => {
+      console.log("Recive message websocket");
       this.getOrderDetail(this.order.id);
     });
   }
@@ -67,25 +66,28 @@ export class TableModalComponent implements OnInit, OnDestroy {
     this.webSocketService.sendMessage('orderDetail');
   }
   handleRefresh() {
-    console.log(1);
+    this.sendMessage()
+    this.orderService.getTotalPrice(this.order.id).subscribe(
+      (res) => {
+        const orderData: OrderBodyData = {
+          ...this.order,
+          tableId: this.order.table.id,
+          userId: this.order.user.id,
+          totalPrice: res.data.totalPrice,
+          discountPrice: res.data.discountPrice,
+          finalPrice: res.data.totalPrice - res.data.discountPrice
+        }
+        this.orderService.updateOrderById(this.order.id, orderData).subscribe(
+          (res) => {
+            
+          }, (err) => {
+            console.log(err);
+          }
 
-    this.orderService.getTotalPrice(this.order.id).subscribe((res) => {
-      const orderData: OrderBodyData = {
-        ...this.order,
-        tableId: this.order.table.id,
-        userId: this.order.user.id,
-        totalPrice: res.data.totalPrice,
-        discountPrice: res.data.discountPrice,
-        finalPrice: res.data.totalPrice - res.data.discountPrice,
-      };
-      this.orderService.updateOrderById(this.order.id, orderData).subscribe(
-        (res) => {
-          this.sendMessage();
-        },
-        (err) => {
-          console.log(err);
-        },
-      );
-    });
+        )
+
+      }
+    )
+
   }
 }

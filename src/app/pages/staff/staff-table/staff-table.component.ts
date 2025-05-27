@@ -42,6 +42,7 @@ export class StaffTableComponent implements OnInit, OnDestroy {
     },
     totalPrice: 0,
     discountPrice: 0,
+    coupon: 0,
     user: {
       id: '',
       name: '',
@@ -52,15 +53,14 @@ export class StaffTableComponent implements OnInit, OnDestroy {
     },
   };
 
-  orderDetailList: OrderDetail[] = [];
-  orderDetailListFilter: OrderDetail[] = [];
+
   filterButton = 'pending-h';
   constructor(
     private tableService: TableService,
     private orderService: OrderService,
     private readonly bottomSheet: MatBottomSheet,
     private websocketService: WebsocketService,
-  ) {}
+  ) { }
 
   categoryTableList: CategoryTable[] = [];
 
@@ -68,6 +68,7 @@ export class StaffTableComponent implements OnInit, OnDestroy {
     this.getTable();
 
     this.websocketService.onMessage().subscribe((message) => {
+      console.log("Recive message websocket!!!", message);
       this.getTable();
     });
   }
@@ -82,26 +83,16 @@ export class StaffTableComponent implements OnInit, OnDestroy {
       },
     );
   }
-  ngOnDestroy(): void {}
-  isModelOpen = false;
+  ngOnDestroy(): void { }
 
   handleTableOnClick(table: Tables) {
-    this.orderService.getOrderByTableId(table.id).subscribe(
+    this.orderService.getOneOrderByTableId(table.id).subscribe(
       (res) => {
         if (res.data !== null) {
-          this.order = res.data[0];
-          this.orderService.getOrderDetail(res.data[0].id).subscribe(
-            (res) => {
-              this.orderDetailList = res.data;
-              this.order.orderDetails = res.data;
-              const ref = this.bottomSheet.open(TableModalComponent, {
-                data: this.order,
-              });
-            },
-            (err) => {
-              console.log(err);
-            },
-          );
+          this.order = res.data;
+          const ref = this.bottomSheet.open(TableModalComponent, {
+            data: this.order,
+          });
         }
       },
       (err) => {

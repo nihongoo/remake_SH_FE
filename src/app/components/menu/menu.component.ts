@@ -11,6 +11,7 @@ import { Product } from '../../../shared/interfaces/product.interface';
 import { Category } from '../../../shared/interfaces/category.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { ToasterService } from '../../toastr/toaster.service';
+import { report } from '../../../shared/report';
 
 @Component({
   selector: 'app-menu',
@@ -20,6 +21,8 @@ import { ToasterService } from '../../toastr/toaster.service';
   styleUrl: './menu.component.scss',
 })
 export class MenuComponent {
+  @Input() language = 'VN';
+
   @Input() products: Product[] = [];
 
   @Input() categories: Category[] = [];
@@ -33,11 +36,27 @@ export class MenuComponent {
 
   @Output() selectProductEvent = new EventEmitter<Product>();
   constructor(
-    private orderService: OrderService,
     private toastr: ToasterService,
+    private orderService: OrderService
   ) {}
 
   onSelectProduct(product: Product) {
-    this.selectProductEvent.emit(product);
+    const orderId = localStorage.getItem("orderId");
+    const tableId = localStorage.getItem("tableId");
+    if (orderId && tableId) {
+      this.orderService.getOneOrderByTableId(tableId).subscribe(
+        (res) => {
+          if (res.data === null) {
+            this.toastr.info(report.type.info, report.message.qrScan)
+            localStorage.removeItem('orderId');
+            localStorage.removeItem('tableId');
+          } else {
+            this.selectProductEvent.emit(product);
+          }
+        }
+      )
+    } else {
+      this.toastr.info(report.type.info, report.message.qrScan)
+    }
   }
 }

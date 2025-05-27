@@ -22,6 +22,7 @@ export class StaffOrderComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.getOrders();
     this.webSocketService.onMessage().subscribe((message) => {
+      console.log("Recive message websocket!!!");
       this.getOrders();
     });
   }

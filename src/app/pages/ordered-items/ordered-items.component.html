@@ -4,19 +4,28 @@
       class="col-6 text-center btn-1 border-highlight"
       (click)="handleFilterClick('non-ordered')"
     >
-      Các món chưa đặt
+      @if (language==='VN') {
+        Các món chưa đặt
+      }@else {
+        Prepare list
+      }
     </div>
     <div
       class="col-6 text-center btn-2 border-highlight"
       (click)="handleFilterClick('ordered')"
     >
-      Các món đã đặt
+      @if (language==='VN') {
+        Các món đã đặt
+      }@else {
+        Ordered list
+      }
     </div>
   </div>
   @if (filterType === "non-ordered") {
     <div class="ordered-items-body">
       @for (orderDetail of termOrderDetailList; track orderDetail.id) {
         <app-card
+          [language]="language"
           [filterType]="filterType"
           (refresh2)="handleRefresh2($event)"
           [orderDetailList]="termOrderDetailList"
@@ -29,6 +38,7 @@
     <div class="ordered-items-body">
       @for (orderDetail of orderDetailList; track orderDetail.id) {
         <app-card
+          [language]="language"
           [filterType]="filterType"
           (refresh)="handleRefresh($event)"
           [orderDetailList]="orderDetailList"
@@ -39,8 +49,9 @@
       }
     </div>
   }
-
   <app-order-submit
+    [loading]="loading"
+    [language]="language"
     [filterType]="filterType"
     [totalTerm]="totalTerm"
     [table]="table"

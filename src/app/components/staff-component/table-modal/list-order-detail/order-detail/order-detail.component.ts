@@ -15,6 +15,7 @@ import { OrderService } from '../../../../../../shared/services/order/order.serv
   styleUrl: './order-detail.component.scss',
 })
 export class OrderDetailComponent {
+  
   openSubmitBtn = false;
 
   disableQuantity = false;
@@ -47,6 +48,8 @@ export class OrderDetailComponent {
     discount: 0,
     note: undefined,
     destination: undefined,
+    created_at: new Date(),
+    remaining:0
   };
   @Output() refresh = new EventEmitter();
   popUpOpen = true;

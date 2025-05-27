@@ -24,6 +24,7 @@ export interface Order {
   totalPrice: number;
   finalPrice: number;
   discountPrice: number;
+  coupon: number;
   paymentMethod: PaymentType;
   createdAt: Date;
   paymentedAt: Date;
@@ -42,6 +43,8 @@ export interface OrderDetail {
   note?: string;
   status: OrderDetailType;
   destination: undefined;
+  created_at: Date;
+  remaining: number;
 }
 
 export interface OrderBodyData {
@@ -50,6 +53,7 @@ export interface OrderBodyData {
   userId: string;
   totalPrice: number;
   discountPrice: number;
+  coupon: number;
   finalPrice: number;
   paymentMethod: PaymentType;
   createdAt: Date;
@@ -64,10 +68,12 @@ export interface OrderDetailBodyData {
   orderId: string;
   productId: string;
   quantity: number;
+  remaining: number;
   discount?: number;
   totalPrice: number;
   note?: string;
   status: OrderDetailType;
+  created_at: Date;
 }
 
 export interface OrderDetailGroupBy {

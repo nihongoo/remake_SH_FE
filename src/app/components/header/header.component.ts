@@ -1,16 +1,14 @@
 import {
   Component,
   DoCheck,
-  OnChanges,
-  OnInit,
-  SimpleChanges,
+  OnInit
 } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { HeaderNavbarCardComponent } from './header-navbar-card/header-navbar-card.component';
-import { OrderService } from '../../../shared/services/order/order.service';
-import { UserService } from '../../../shared/services/user/user.service';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
+import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
+import { HeaderMessageComponent } from './header-message/header-message.component';
 
 @Component({
   selector: 'app-header',
@@ -20,43 +18,18 @@ import { MatButtonModule } from '@angular/material/button';
     HeaderNavbarCardComponent,
     MatButtonModule,
     MatMenuModule,
+    HeaderMessageComponent
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit, DoCheck {
+  constructor(private webSocketService: WebsocketService
+  ) { }
   role = '';
   orderDetail: any[] = [];
   orderDetailNumber: number = 0;
-  constructor(
-    private orderService: OrderService,
-    private userService: UserService,
-  ) {}
   numberOrder: number = 0;
-  ngOnInit(): void {}
-
-  hidden = false;
-  ngDoCheck(): void {
-    const orderDetailString = localStorage.getItem('orderDetail') || '[]';
-    const role = localStorage.getItem('role') || '';
-    this.role = role;
-    this.orderDetail = JSON.parse(orderDetailString);
-    let detailNumber = 0;
-    this.orderDetail.map((f) => detailNumber++);
-    this.orderDetailNumber = detailNumber;
-    if (role === 'STAFF') {
-      this.listFuction = this.staffFuction;
-      this.hidden = true;
-    }
-    if (role === 'KITCHEN') {
-      this.listFuction = this.kitchenFuction;
-      this.hidden = true;
-    }
-    if (role !== 'STAFF' && localStorage.getItem('role') !== 'KITCHEN') {
-      this.listFuction = this.homeFuction;
-      this.hidden = false;
-    }
-  }
   listFuction: any = [];
   staffFuction = [
     {
@@ -80,7 +53,7 @@ export class HeaderComponent implements OnInit, DoCheck {
   homeFuction = [
     {
       id: 1,
-      name: 'Chọn món',
+      name: 'Thêm món',
       className: 'bi bi-person-fill',
       link: '/',
     },
@@ -95,6 +68,76 @@ export class HeaderComponent implements OnInit, DoCheck {
   ];
 
   isModelOpen = false;
+  languages: string[] = ['EN', 'VN'];
+  language = this.languages[1];
+  message: any[] = [];
+  messageCount = 0;
+  ngOnInit(): void {
+    const language = localStorage.getItem('language');
+    if (!language) {
+      localStorage.setItem('language', this.language);
+    } else {
+      this.language = language
+      if (this.language === "EN") {
+        this.homeFuction = [
+          {
+            id: 1,
+            name: 'Add more',
+            className: 'bi bi-person-fill',
+            link: '/',
+          },
+        ]
+      }
+    }
+    const role = localStorage.getItem('role') || '';
+    this.role = role;
+    const audio = new Audio('/notify_sound/done.mp3');
+    const audio2 = new Audio('/notify_sound/pending.mp3')
+    if (sessionStorage.getItem('message')) {
+      this.message = JSON.parse(sessionStorage.getItem('message') || '[]');
+    }
+    if (sessionStorage.getItem('messageCount')) {
+      this.messageCount = JSON.parse(sessionStorage.getItem('messageCount') || '0');
+    }
+    this.webSocketService.onMessage().subscribe(message => {
+      const messageSub: string[] = message.name.split(";");
+      if (message.name==="PENDING"&&role === "STAFF") {
+        audio2.play();
+      }
+      if (messageSub[0] === "DONE"&&role === "STAFF") {
+        audio.play();
+        const orderDetail = JSON.parse(messageSub[2]);
+        const messageHeader: any = { ...orderDetail, time: messageSub[1] }
+        this.message.push(messageHeader);
+        this.message.sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime());
+        console.log(this.message);
+        
+        this.messageCount++;
+        sessionStorage.setItem("messageCount", JSON.stringify(this.messageCount));
+        sessionStorage.setItem("message", JSON.stringify(this.message));
+      }
+    })
+  }
+
+
+  ngDoCheck(): void {
+    const orderDetailString = localStorage.getItem('orderDetail') || '[]';
+    const role = localStorage.getItem('role') || '';
+    this.role = role;
+    this.orderDetail = JSON.parse(orderDetailString);
+    let detailNumber = 0;
+    this.orderDetail.map((f) => detailNumber++);
+    this.orderDetailNumber = detailNumber;
+    if (role === 'STAFF') {
+      this.listFuction = this.staffFuction;
+    }
+    if (role === 'KITCHEN') {
+      this.listFuction = this.kitchenFuction;
+    }
+    if (role !== 'STAFF' && role !== 'KITCHEN') {
+      this.listFuction = this.homeFuction;
+    }
+  }
   handleClickNavbar() {
     if (this.isModelOpen === true) {
       this.isModelOpen = false;
@@ -102,13 +145,17 @@ export class HeaderComponent implements OnInit, DoCheck {
       this.isModelOpen = true;
     }
   }
-  languages: string[] = ['EN', 'VN'];
-  language = this.languages[1];
 
   onDropdownChange(value: string) {
     this.language = value;
+    localStorage.setItem('language', this.language);
+    window.location.reload();
   }
   handleCloseModel() {
     this.isModelOpen = false;
+  }
+  resetMessageCount() {
+    this.messageCount = 0;
+    sessionStorage.setItem("messageCount", JSON.stringify(this.messageCount));
   }
 }

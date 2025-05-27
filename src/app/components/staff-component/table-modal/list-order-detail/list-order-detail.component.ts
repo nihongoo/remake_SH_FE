@@ -20,7 +20,7 @@ import { OrderDetail } from '../../../../../shared/interfaces/order.interface';
 export class ListOrderDetailComponent implements OnChanges {
   @Input() orderDetailList: OrderDetail[] = [];
   @Input() orderDetailListNonFilter: OrderDetail[] = [];
-  @Output() refreshModal = new EventEmitter<OrderDetail[]>();
+  @Output() refreshModal = new EventEmitter();
   ngOnChanges(changes: SimpleChanges): void {}
   handleRemoveOrderDetail() {
     this.refreshModal.emit();

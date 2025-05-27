@@ -12,6 +12,7 @@ import { TableService } from '../../../../../shared/services/table/table.service
 import { Tables } from '../../../../../shared/interface';
 import { FormsModule } from '@angular/forms';
 import { WebsocketService } from '../../../../../shared/services/websocket/websocket.service';
+import { report } from '../../../../../shared/report';
 
 @Component({
   selector: 'app-bill',
@@ -42,6 +43,7 @@ export class BillComponent implements OnInit {
     totalPrice: 0,
     finalPrice: 0,
     discountPrice: 0,
+    coupon: 0,
     paymentMethod: 'CASH',
     createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
@@ -54,6 +56,7 @@ export class BillComponent implements OnInit {
   payBackCustomer = 0;
 
   listOrderDetail: OrderDetail[] = [];
+  coupon = 0;
 
   constructor(
     private route: ActivatedRoute,
@@ -69,6 +72,7 @@ export class BillComponent implements OnInit {
     if (id) {
       this.getOrderById(id);
       this.webSocketService.onMessage().subscribe((message) => {
+        console.log("Recive message websocket!!!");
         this.getOrderById(id);
       });
     } else {
@@ -101,6 +105,7 @@ export class BillComponent implements OnInit {
       customerId: '0123456789',
       totalPrice: this.order.totalPrice,
       discountPrice: this.order.discountPrice,
+      coupon: this.coupon,
       finalPrice: this.newFinalPrice,
       paymentMethod: this.order.paymentMethod,
       createdAt: this.order.createdAt,
@@ -120,8 +125,8 @@ export class BillComponent implements OnInit {
             (res) => {
               console.log('update table', res);
               this.toastrService.success(
-                'Thông báo',
-                'Đã xác nhận thành công!',
+                report.type.success,
+                report.message.submit_success,
               );
               this.router.navigate(['/staff/order']);
             },
@@ -147,6 +152,7 @@ export class BillComponent implements OnInit {
       userId: this.order.user.id,
       totalPrice: this.order.totalPrice,
       discountPrice: this.order.discountPrice,
+      coupon: this.coupon,
       finalPrice: this.order.finalPrice,
       customerId: '0123456789',
       paymentMethod: this.order.paymentMethod,
@@ -207,8 +213,9 @@ export class BillComponent implements OnInit {
   calculatePayment() {
     this.payBackCustomer = this.customerPay - this.newFinalPrice;
   }
-  minusFinalPrice($event: number) {
-    this.newFinalPrice = this.order.finalPrice - this.order.finalPrice * $event;
+  minusFinalPrice(coupon: number) {
+    this.coupon = coupon;
+    this.newFinalPrice = this.order.finalPrice - (this.order.totalPrice * coupon)/100;
     this.customerPay = this.newFinalPrice;
   }
   handleReloadOrder() {

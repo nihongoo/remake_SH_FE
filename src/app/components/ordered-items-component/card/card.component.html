@@ -1,18 +1,40 @@
 <mat-card appearance="outlined" class="card-order">
   <mat-card-header>
     <mat-card-title class="title"
-      ><b>{{ orderDetail.product.name_vn }}</b></mat-card-title
+      ><b>
+        @if (language==='VN') {
+          {{ orderDetail.product.name_vn }}
+        }@else {
+          {{ orderDetail.product.name_en }}
+        }
+      </b>
+      @if (orderDetail.note && orderDetail.note !== "") {
+        <span class="w-100">({{orderDetail.note}})</span>
+      }
+      </mat-card-title
     >
   </mat-card-header>
   <mat-card-content class="row my-2 d-flex">
     <div class="col-6">
-      <p>Tổng:</p>
+      <p>
+        @if (language==='VN') {
+          Tổng:
+        }@else {
+          Total:
+        }
+      </p>
       <span
         ><b>{{ orderDetail.totalPrice | customCurrency }} </b></span
       >
     </div>
     <div class="col-6 text-center">
-      <p>Số lượng:</p>
+      <p>
+        @if (language==='VN') {
+          Số lượng:
+        }@else {
+          Quantity:
+        }
+      </p>
       <div class="d-flex gap-3 justify-content-center">
         @if (filterType === "non-ordered") {
           <button
@@ -40,9 +62,26 @@
   </mat-card-content>
   <mat-card-content class="row my-2 d-flex">
     <div class="col-6">
-      <p>Trạng thái:</p>
+      <p>
+        @if (language==='VN') {
+          Trạng thái:
+        }@else {
+          Status:
+        }
+      </p>
       <span
-        ><b>{{ processing }}</b></span
+        ><b>
+          @if(language === 'VN'&& processing === 'PENDING'){
+            Đang chờ
+          }@else if(language === 'VN'&& processing === 'PROCESSING') {
+            Đang làm
+          }@else if (language === 'VN'&& processing === 'DONE') {
+            Đã xong
+          }@else {
+            {{ processing }}
+          }
+        </b>
+      </span
       >
     </div>
     @if (filterType === "non-ordered") {
@@ -53,7 +92,7 @@
           [hidden]="processing !== 'PENDING'"
           (click)="handleDeleteTerm()"
         >
-          <i class="bi bi-trash3-fill"></i>Xoá
+          <i class="bi bi-trash3-fill"></i>@if (language==='VN') {Xoá}@else {Delete}
         </p>
       </div>
     } @else {
@@ -64,7 +103,7 @@
           [hidden]="processing !== 'PENDING'"
           (click)="handleDelete()"
         >
-          <i class="bi bi-trash3-fill"></i>Xoá
+          <i class="bi bi-trash3-fill"></i>@if (language==='VN') {Xoá}@else {Delete}
         </p>
       </div>
     }
