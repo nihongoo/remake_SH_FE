@@ -1,5 +1,4 @@
 # Use root/Abcd1234 as user/password credentials
-name: "safehouse"
 services:
   nginx:
     image: aninfosys.asia:8082/safehouse-menu-fe:latest
