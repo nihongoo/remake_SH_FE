@@ -6,7 +6,7 @@
       track orderDetailList.name
     ) {
       <app-kitchen-food-type
-        (refreshToKitchen)="handleRefresh()"
+        (refreshToKitchen)="handleRefresh($event)"
         [orderDetailList]="orderDetailList"
       />
     }

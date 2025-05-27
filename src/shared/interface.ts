@@ -51,3 +51,8 @@ export interface ApiResponse {
   message: string;
   meta: any;
 }
+
+export interface Report {
+  en: string;
+  vn: string;
+}

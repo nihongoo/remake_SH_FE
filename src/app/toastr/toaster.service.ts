@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { Report } from '../../shared/interface';
 
 @Injectable({
   providedIn: 'root',
@@ -26,19 +27,47 @@ export class ToasterService {
     this.toastSubject.next(this.toasts);
   }
 
-  success(title: string, message: string) {
+  success(titleReport: Report, messageReport: Report) {
+    const language = localStorage.getItem('language');
+    let title = titleReport.vn;
+    let message = messageReport.vn;
+    if (language === 'EN') {
+      title = titleReport.en;
+      message = messageReport.en
+    } 
     return this.show(title, message, 'success');
   }
 
-  error(title: string, message: string) {
+  error(titleReport: Report, messageReport: Report) {
+    const language = localStorage.getItem('language');
+    let title = titleReport.vn;
+    let message = messageReport.vn;
+    if (language === 'EN') {
+      title = titleReport.en;
+      message = messageReport.en
+    } 
     return this.show(title, message, 'error');
   }
 
-  info(title: string, message: string) {
+  info(titleReport: Report, messageReport: Report) {
+    const language = localStorage.getItem('language');
+    let title = titleReport.vn;
+    let message = messageReport.vn;
+    if (language === 'EN') {
+      title = titleReport.en;
+      message = messageReport.en
+    } 
     return this.show(title, message, 'info');
   }
 
-  warning(title: string, message: string) {
+  warning(titleReport: Report, messageReport: Report) {
+    const language = localStorage.getItem('language');
+    let title = titleReport.vn;
+    let message = messageReport.vn;
+    if (language === 'EN') {
+      title = titleReport.en;
+      message = messageReport.en
+    } 
     return this.show(title, message, 'warning');
   }
 

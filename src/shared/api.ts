@@ -24,6 +24,7 @@ export const api = {
     logout: '/logout',
     findByOrderId: '/findByOrderId',
     findByTableAndStatus: '/findByTableAndStatus',
+    findOneByTableAndStatus: '/findOneOrderByTableAndStatus',
     account: '/account',
   },
 };

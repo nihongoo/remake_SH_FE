@@ -1,29 +1,42 @@
 .menu-item-container {
-  font-size: 9px;
-  line-height: 9px;
+  font-size: 15px;
+  line-height: 15px;
   font-weight: 300;
   display: flex;
   padding: 4.2px 0;
+
   .menu-item-left {
     width: calc(100% - 30px);
     padding-right: 10px;
+
     .menu-item-name {
       margin-bottom: 3px;
     }
   }
+
   .menu-item-right {
-    width: 40px;
+    width: 50px;
     text-align: right;
   }
-  .menu-item-des,
+
+  .menu-item-des {
+    font-size: 9px;
+    line-height: 10px;
+    font-weight: 50;
+  }
+
   .menu-item-unit {
-    font-size: 7px;
+    font-size: 8px;
     line-height: 7px;
     font-weight: 200;
   }
+
   .menu-item-price {
+    font-size: 10px;
+    line-height: 15px;
     font-weight: 700;
   }
+
   &:hover {
     cursor: pointer;
     background-color: #263366;

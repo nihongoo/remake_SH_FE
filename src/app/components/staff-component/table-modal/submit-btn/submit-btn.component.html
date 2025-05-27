@@ -1,4 +1,10 @@
 <div class="button-bar">
-  <div class="btn btn-cancel" (click)="handleCancel()">Hủy</div>
-  <div class="btn btn-submit" (click)="handleSubmit()">Xác nhận</div>
+  @if (loading) {
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  }@else {
+    <div class="btn btn-cancel" (click)="handleCancel()">Hủy</div>
+    <div class="btn btn-submit" (click)="handleSubmit()">Xác nhận</div>
+  }
 </div>

@@ -3,7 +3,13 @@
   <div class="row">
     <div class="col-6 d-flex justify-content-center">
       <div>
-        <p><b>Tổng tiền:</b></p>
+        <p><b>
+          @if (language==='VN') {
+            Tổng tiền:
+          }@else {
+            Total:
+          }
+        </b></p>
         <p>
           <b
             >{{
@@ -17,13 +23,31 @@
     </div>
     <div class="col-6 d-flex justify-content-center">
       <p>
-        <b>Bàn: {{ table.name }}</b>
+        <b>
+          @if (language==='VN') {
+            Bàn: 
+          }@else {
+            Table:
+          }
+          {{ table.name }}</b>
       </p>
     </div>
   </div>
+  
   <div class="d-flex justify-content-center">
-    <button (click)="handleSubmit()" [hidden]="filterType === 'ordered'">
-      Đặt món
-    </button>
+    @if (loading) {
+      <div class="spinner-border" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>
+    }@else {
+      <button (click)="handleSubmit()" [hidden]="filterType === 'ordered'">
+        
+        @if (language==='VN') {
+          Đặt món
+        }@else {
+          Order
+        }
+      </button>
+    }
   </div>
 </div>

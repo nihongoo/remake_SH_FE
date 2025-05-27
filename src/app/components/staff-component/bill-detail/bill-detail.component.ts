@@ -29,57 +29,27 @@ import { OrderService } from '../../../../shared/services/order/order.service';
 export class BillDetailComponent implements OnChanges {
   updateOrderDetail?: OrderDetail;
   isOpen = false;
-  handleOpenModal(orderDetail: OrderDetail) {
-    this.isOpen = true;
-    this.updateOrderDetail = orderDetail;
-  }
-  closeModal() {
-    this.isOpen = false;
-    this.updateOrderDetail = undefined;
-  }
+  
   @Output() reloadOrder = new EventEmitter();
 
   newTotalPrice = 0;
 
-  coupond: number = 0;
+  coupon: number = 0;
   @Output() refresh = new EventEmitter<number>();
 
   @Input() isModalOpen = false;
   @Output() openModalSubmit = new EventEmitter();
-  @Input() order: Order = {
-    id: '',
-    table: {
-      id: '',
-      name: '',
-      categoryId: '',
-      status: 'UNSET',
-    },
-    user: {
-      id: '',
-      email: '',
-      name: '',
-      password: '',
-      phone: '',
-      role: 'STAFF',
-    },
-    customerId: '',
-    totalPrice: 0,
-    finalPrice: 0,
-    paymentMethod: 'CASH',
-    discountPrice: 0,
-    createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-    paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-    completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-    status: 'CHECKED',
-    orderDetails: [],
-  };
+  @Input() order?: Order;
   orderComplete = true;
   newFinalPrice = 0;
   @Input() listOrderDetail: OrderDetail[] = [];
   constructor(private orderService: OrderService) {}
   ngOnChanges(changes: SimpleChanges): void {
+    if (!this.order) {
+      return;
+    }
     this.newFinalPrice = this.order.finalPrice;
-    this.newFinalPrice -= (this.coupond / 100) * this.order.finalPrice;
+    this.newFinalPrice -= (this.coupon / 100) * this.order.finalPrice;
 
     let orderComplete = true;
     this.listOrderDetail.forEach((orderDetail) => {
@@ -90,9 +60,12 @@ export class BillDetailComponent implements OnChanges {
     });
   }
   handleRefresh() {
+    if (!this.order) {
+      return;
+    }
     this.newFinalPrice = this.order.finalPrice;
-    this.newFinalPrice -= (this.coupond / 100) * this.order.finalPrice;
-    this.refresh.emit(this.newFinalPrice);
+    this.newFinalPrice -= (this.coupon / 100) * this.order.finalPrice;
+    this.refresh.emit(this.coupon);
   }
 
   handleOpenModalSubmit() {
@@ -107,26 +80,40 @@ export class BillDetailComponent implements OnChanges {
       productId: orderDetail.product.id,
       totalPrice: this.newTotalPrice,
     };
+    
     this.orderService
       .updateOrderDetail(orderDetail.id, orderDetailUpdate)
       .subscribe((res) => {
-        this.orderService.getTotalPrice(this.order.id).subscribe((res) => {
-          const orderBodyData: OrderBodyData = {
-            ...this.order,
-            tableId: this.order.table.id,
-            userId: this.order.table.id,
-            totalPrice: res.data.totalPrice,
-            discountPrice: res.data.discountPrice,
-            finalPrice: res.data.totalPrice - res.data.discountPrice,
-          };
-          this.orderService
-            .updateOrderById(this.order.id, orderBodyData)
-            .subscribe((res) => {
-              this.newFinalPrice = 0;
-              this.isOpen = false;
-              this.reloadOrder.emit();
-            });
-        });
+        if (this.order) {
+          this.orderService.getTotalPrice(this.order.id).subscribe((res) => {
+            if (!this.order) {
+              return;
+            }
+            const orderBodyData: OrderBodyData = {
+              ...this.order,
+              tableId: this.order.table.id,
+              userId: this.order.user.id,
+              totalPrice: res.data.totalPrice,
+              discountPrice: res.data.discountPrice,
+              finalPrice: res.data.totalPrice - res.data.discountPrice,
+            };
+            this.orderService
+              .updateOrderById(this.order.id, orderBodyData)
+              .subscribe((res) => {
+                this.newFinalPrice = 0;
+                this.isOpen = false;
+                this.reloadOrder.emit();
+              });
+          });
+        }
       });
+  }
+  handleOpenModal(orderDetail: OrderDetail) {
+    this.isOpen = true;
+    this.updateOrderDetail = orderDetail;
+  }
+  closeModal() {
+    this.isOpen = false;
+    this.updateOrderDetail = undefined;
   }
 }

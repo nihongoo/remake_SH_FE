@@ -25,10 +25,10 @@ import { map } from 'rxjs';
 export class KitchenFoodTypeComponent implements OnChanges {
   @Output() refreshToKitchen = new EventEmitter();
   totalQuantity = 0;
-  refresh(orderDetailId: string) {
-    this.refreshToKitchen.emit();
+  refresh(orderDetail: OrderDetail) {
+    this.refreshToKitchen.emit(orderDetail);
     const newListOrderDetail = this.orderDetailList.data.filter(
-      (f) => f.id !== orderDetailId,
+      (f) => f.id !== orderDetail.id,
     );
     this.orderDetailListSort = newListOrderDetail.sort();
   }
@@ -45,7 +45,7 @@ export class KitchenFoodTypeComponent implements OnChanges {
     if (localStorage.getItem(this.orderDetailList.name) === null) {
       let count = 0;
       this.orderDetailListSort.map((orderDetail) => {
-        count += orderDetail.quantity;
+        count += orderDetail.remaining;
         this.totalQuantity = count;
       });
     } else {
@@ -53,9 +53,6 @@ export class KitchenFoodTypeComponent implements OnChanges {
         localStorage.getItem(this.orderDetailList.name) || '0',
       );
     }
-    console.log(this.totalQuantity);
-
-    localStorage.setItem('listOrderDetail', JSON.stringify([]));
   }
   ngOnInit(): void {}
 
@@ -77,11 +74,6 @@ export class KitchenFoodTypeComponent implements OnChanges {
       localStorage.removeItem(this.orderDetailList.name);
     } else {
       this.totalQuantity = this.totalQuantity - 1;
-      console.log(this.totalQuantity);
-      localStorage.setItem(
-        this.orderDetailList.name,
-        JSON.stringify(this.totalQuantity),
-      );
     }
   }
 }

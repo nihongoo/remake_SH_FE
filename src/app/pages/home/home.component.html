@@ -16,11 +16,18 @@
         @for (group of groupCategories; track $index) {
           <div class="group">
             <div class="header">
-              <span class="menu-item-group-name">{{ group.name_vn }}</span>
+              <span class="menu-item-group-name">
+                @if (language==='VN') {
+                  {{ group.name_vn }}
+                }@else {
+                  {{ group.name_en }}
+                }
+              </span>
             </div>
 
             @if (!group.children?.length) {
               <app-menu
+                [language]="language"
                 [category]="group"
                 [products]="products"
                 (selectProductEvent)="selectProductEvent($event)"
@@ -28,12 +35,21 @@
             } @else if (group.children?.length) {
               @for (groupChild of group.children; track $index) {
                 <div class="header">
-                  <span class="menu-sub-group header">{{
-                    groupChild.name_vn
-                  }}</span>
+                  <span class="menu-sub-group header">
+                    @if (language==='VN') {
+                      {{
+                        groupChild.name_vn
+                      }}
+                    }@else {
+                      {{
+                        groupChild.name_en
+                      }}
+                    }
+                    </span>
                 </div>
 
                 <app-menu
+                  [language]="language"
                   [category]="groupChild"
                   [products]="products"
                   (selectProductEvent)="selectProductEvent($event)"

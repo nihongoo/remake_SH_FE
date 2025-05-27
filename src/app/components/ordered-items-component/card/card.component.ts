@@ -20,6 +20,7 @@ export class CardComponent {
   @Input() filterType = '';
   @Output() refresh = new EventEmitter<OrderDetail[]>();
   @Output() refresh2 = new EventEmitter<OrderDetail[]>();
+  @Input() language = 'VN'
   @Input() processing = '';
   @Input() order: Order = {
     id: '',
@@ -30,6 +31,7 @@ export class CardComponent {
     paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     paymentMethod: 'TRANSFER',
     discountPrice: 0,
+    coupon: 0,
     status: 'UNCHECKED',
     customerId: '',
     table: {
@@ -77,7 +79,10 @@ export class CardComponent {
     note: undefined,
     status: 'PENDING',
     destination: undefined,
+    created_at: new Date(),
+    remaining: 0
   };
+  
 
   constructor(private orderService: OrderService) {}
 
@@ -118,6 +123,7 @@ export class CardComponent {
       userId: order.user.id,
       totalPrice: total,
       discountPrice: discount,
+      coupon: order.coupon,
       finalPrice: total - discount,
       paymentMethod: order.paymentMethod,
       createdAt: order.createdAt,

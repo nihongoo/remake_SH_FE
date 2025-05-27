@@ -1,17 +1,35 @@
 <div class="modal-content">
   <div class="modal-header">
-    <span class="modal-item">{{ product.name_vn }}</span>
+    <span class="modal-item">
+      @if (language==='VN') {
+        {{ product.name_vn }}
+      }@else {
+        {{ product.name_en }}
+      }
+    </span>
   </div>
   <hr class="divider" />
   <div class="modal-body">
     @if (product.description_en || product.description_vn) {
       <div class="row">
-        <span>{{ product.description_vn }}</span>
+        <span>
+          @if (language==='VN') {
+            {{ product.description_vn }}
+          }@else {
+            {{ product.description_en }}
+          }
+        </span>
       </div>
     }
     <div class="row">
       <div class="col">
-        <span class="col-header">Tổng tiền</span>
+        <span class="col-header">
+          @if (language==='VN') {
+            Tổng tiền:
+          }@else {
+            Total:
+          }
+        </span>
 
         <div class="modal-item-price">
           <span>{{ product.price * quantity | customCurrency }} </span>
@@ -19,7 +37,14 @@
       </div>
 
       <div class="col">
-        <span class="col-header">Bàn: {{ table?.name }}</span>
+        <span class="col-header">
+        @if (language==='VN') {
+          Bàn:
+        }@else {
+          Table:
+        }
+        {{ table?.name }}
+        </span>
 
         <div class="modal-item-quantity">
           <i
@@ -41,11 +66,17 @@
         <input
           type="text"
           class="input-field"
-          placeholder="Chú thích"
+          [placeholder]="language==='VN'?'Ghi chú':'Note'"
           [(ngModel)]="note"
         />
       </div>
-      <button (click)="handleClick()">Thêm món</button>
+      <button (click)="handleClick()">
+        @if (language==='VN') {
+          Thêm món
+        }@else {
+          Add
+        }
+      </button>
     </div>
   </div>
 </div>

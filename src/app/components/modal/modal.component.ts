@@ -1,5 +1,5 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
-import { MAT_BOTTOM_SHEET_DATA } from '@angular/material/bottom-sheet';
+import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { Product } from '../../../shared/interfaces/product.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import {
@@ -15,6 +15,8 @@ import { FormsModule } from '@angular/forms';
 import { CustomCurrencyPipe } from '../../../shared/pipes/customCurrency.pipe';
 import { Tables } from '../../../shared/interface';
 import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
+import { LanguageService } from '../../../shared/services/language/language.service';
+import { report } from '../../../shared/report';
 
 @Component({
   selector: 'app-modal',
@@ -26,11 +28,12 @@ import { WebsocketService } from '../../../shared/services/websocket/websocket.s
 export class ModalComponent implements OnInit, OnDestroy {
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public product: Product,
-    private readonly orderService: OrderService,
     private toastrService: ToasterService,
     private tableService: TableService,
     private webSocketService: WebsocketService,
-  ) {}
+    private languageService: LanguageService,
+    private bottomsheetRef: MatBottomSheetRef<ModalComponent>
+  ) { }
 
   note: string = '';
 
@@ -68,6 +71,8 @@ export class ModalComponent implements OnInit, OnDestroy {
     note: '',
     discount: 0,
     destination: undefined,
+    created_at: new Date(),
+    remaining: 0
   };
 
   table?: Table;
@@ -89,6 +94,7 @@ export class ModalComponent implements OnInit, OnDestroy {
     },
     totalPrice: 0,
     discountPrice: 0,
+    coupon: 0,
     customerId: '',
     user: {
       id: '',
@@ -100,46 +106,11 @@ export class ModalComponent implements OnInit, OnDestroy {
     },
   };
 
+  language = 'VN';
+
   ngOnInit(): void {
-    if (localStorage.getItem('orderId') === null) {
-      const orderBodyData: OrderBodyData = {
-        id: '',
-        tableId: '',
-        userId: '67ef64b4cb41160882da5002',
-        totalPrice: 0,
-        discountPrice: 0,
-        finalPrice: 0,
-        customerId: '0123456789',
-        paymentMethod: 'CASH',
-        createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-        paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-        completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-        status: 'UNCHECKED',
-      };
-      this.orderService.createOrder(orderBodyData).subscribe((res) => {
-        this.orderId = res.data.id;
-        localStorage.setItem('orderId', this.orderId);
-      });
-    } else {
-      const id = localStorage.getItem('orderId');
-      if (id !== null) {
-        this.orderService.getOderByIdObservable(id).subscribe(
-          (res) => {
-            if (res.data.status === 'CHECKED') {
-              localStorage.removeItem('orderId');
-              localStorage.removeItem('tableId');
-              this.toastrService.info(
-                'Thông báo',
-                'Quý khách vui lòng quét mã QR bàn',
-              );
-            }
-          },
-          (err) => {
-            console.log(err);
-          },
-        );
-      }
-    }
+    this.language = this.languageService.language();    
+
     const tableId = localStorage.getItem('tableId');
 
     if (tableId !== null) {
@@ -156,7 +127,7 @@ export class ModalComponent implements OnInit, OnDestroy {
   sendMessage() {
     this.webSocketService.sendMessage('orderDetail');
   }
-  ngOnDestroy(): void {}
+  ngOnDestroy(): void { }
 
   handleQuantityChange(id: string): number {
     if (id == 'minus') {
@@ -179,7 +150,7 @@ export class ModalComponent implements OnInit, OnDestroy {
       this.createOrderDetail(this.product, this.quantity);
       this.sendMessage();
     } else {
-      this.toastrService.info('Thông báo', 'Vui lòng quét mã QR bàn!');
+      this.toastrService.info(report.type.info, report.message.qrScan);
     }
   }
 
@@ -191,7 +162,7 @@ export class ModalComponent implements OnInit, OnDestroy {
         status: 'SET',
       };
       this.tableService.updateTable(this.table.id, tableUpdate).subscribe(
-        (res) => {},
+        (res) => { },
         (err) => {
           console.log(err);
         },
@@ -213,40 +184,24 @@ export class ModalComponent implements OnInit, OnDestroy {
     }
     const list = JSON.parse(listString);
     this.orderDetailList = list;
+    const orderDetailId = Date.now().toString();
+    const orderDetail: OrderDetail = {
+      id: orderDetailId,
+      orderId: orderId,
+      product: product,
+      quantity: quantity,
+      status: 'PENDING',
+      totalPrice: quantity * product.price,
+      note: this.note,
+      destination: undefined,
+      created_at: new Date(),
+      remaining: quantity
+    };
 
-    let isProductExist = false;
-    this.orderDetailList.map((orderDetail) => {
-      if (orderDetail.product.id === product.id) {
-        isProductExist = true;
-        return;
-      }
-    });
-    if (!isProductExist) {
-      const orderDetailId = Date.now().toString();
-      const orderDetail: OrderDetail = {
-        id: orderDetailId,
-        orderId: orderId,
-        product: product,
-        quantity: quantity,
-        status: 'PENDING',
-        totalPrice: quantity * product.price,
-        note: this.note,
-        destination: undefined,
-      };
-
-      this.orderDetailList.push(orderDetail);
-      localStorage.setItem('orderDetail', JSON.stringify(this.orderDetailList));
-      this.toastrService.success('Thông báo', 'Thêm thành công!');
-    } else {
-      this.orderDetailList.map((orderDetail) => {
-        if (orderDetail.product.id === product.id) {
-          orderDetail.quantity += quantity;
-          orderDetail.totalPrice = orderDetail.quantity * product.price;
-        }
-      });
-      localStorage.setItem('orderDetail', JSON.stringify(this.orderDetailList));
-      this.toastrService.success('Thông báo', 'Thêm thành công!');
-    }
+    this.orderDetailList.push(orderDetail);
+    localStorage.setItem('orderDetail', JSON.stringify(this.orderDetailList));
+    this.toastrService.success(report.type.success, report.message.addToList_success);
+    this.bottomsheetRef.dismiss();
   }
 
   // createOrder(orderDetail: OrderDetail[]) {

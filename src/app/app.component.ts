@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './components/header/header.component';
 import { ToastrComponent } from './toastr/toastr.component';
 import { WebsocketService } from '../shared/services/websocket/websocket.service';
+import { UserService } from '../shared/services/user/user.service';
 
 @Component({
   selector: 'app-root',
@@ -13,11 +14,15 @@ import { WebsocketService } from '../shared/services/websocket/websocket.service
 })
 export class AppComponent implements OnInit, OnDestroy {
   title = 'SafeHouse';
-  constructor(private webSocketService: WebsocketService) {}
+  constructor(private webSocketService: WebsocketService,
+    private userService: UserService
+  ) { }
+  
   ngOnInit(): void {
     this.webSocketService.connect('');
   }
+  
   ngOnDestroy(): void {
-    this.webSocketService.disconnect();
+    this.webSocketService.disconnect();   
   }
 }

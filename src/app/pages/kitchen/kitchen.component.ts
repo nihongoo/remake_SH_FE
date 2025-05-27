@@ -38,7 +38,8 @@ export class KitchenComponent implements OnInit, OnDestroy {
       },
     );
     this.getAllOrderDetailByStatus();
-    this.webSocketService.onMessage().subscribe((message) => {
+    this.webSocketService.onMessage().subscribe(message => {
+      console.log("Recive message websocket");
       this.getAllOrderDetailByStatus();
     });
   }
@@ -75,8 +76,7 @@ export class KitchenComponent implements OnInit, OnDestroy {
       );
     });
   }
-  handleRefresh() {
-    this.webSocketService.sendMessage('orderDetail');
+  handleRefresh(orderDetail: OrderDetail) {
     this.getAllOrderDetailByStatus();
   }
 }

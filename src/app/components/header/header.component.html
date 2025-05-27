@@ -23,34 +23,52 @@
       </button>
     </div>
     <div class="col left">
-      <div class="dropdown">
+      @if (role!=="STAFF"&&role!=="KITCHEN") {
+        <div class="dropdown">
+          <button
+            class="dropdown-toggle"
+            style="margin-right: 20px"
+            data-bs-toggle="dropdown"
+          >
+            {{ language }}
+          </button>
+          <ul class="dropdown-menu">
+            @for (item of languages; track $index) {
+              <li class="languages-item">
+                <span class="dropdown-item" (click)="onDropdownChange(item)">{{
+                  item
+                }}</span>
+              </li>
+            }
+          </ul>
+        </div>
         <button
-          class="dropdown-toggle"
-          style="margin-right: 20px"
-          data-bs-toggle="dropdown"
+          [routerLink]="['/orderedItems']"
+          class="button-order"
         >
-          {{ language }}
+          <img class="img-fluid" src="restaurant.png" alt="restaurant.png" />
+          <span class="report-number badge rounded-pill bg-danger">{{
+            orderDetailNumber
+          }}</span>
         </button>
-        <ul class="dropdown-menu">
-          @for (item of languages; track $index) {
-            <li class="languages-item">
-              <span class="dropdown-item" (click)="onDropdownChange(item)">{{
-                item
-              }}</span>
-            </li>
-          }
-        </ul>
-      </div>
-      <button
-        [routerLink]="['/orderedItems']"
-        [hidden]="hidden"
-        class="button-order"
-      >
-        <img class="img-fluid" src="restaurant.png" alt="restaurant.png" />
-        <span class="report-number badge rounded-pill bg-danger">{{
-          orderDetailNumber
-        }}</span>
-      </button>
+      }@else if (role === "STAFF") {
+        <div class="dropdown">
+          <button class="btn btn-secondary button-order" (blur)="resetMessageCount()" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <img class="img-fluid" src="restaurant.png" alt="restaurant.png" />
+            <span class="report-number badge rounded-pill bg-danger">
+              @if (messageCount>0) {
+                {{messageCount}}
+              }
+            </span>
+          </button>
+          <ul class="dropdown-menu message-from-chef">
+            
+            @for (item of message; track $index) {
+              <app-header-message [orderDetail]="item"></app-header-message>
+            }
+          </ul>
+        </div>
+      }
       <!-- @if (role === "STAFF") {
       <button [routerLink]="['/staff/order']" [hidden]="hidden">
         <i class="bi bi-card-text" style="font-size: 26px"></i>

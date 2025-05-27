@@ -15,6 +15,9 @@ import { TableService } from '../../../shared/services/table/table.service';
 import { ToasterService } from '../../toastr/toaster.service';
 import { TestBed } from '@angular/core/testing';
 import { TableBodyData } from '../../../shared/interfaces/table.interface';
+import { OrderService } from '../../../shared/services/order/order.service';
+import { OrderBodyData } from '../../../shared/interfaces/order.interface';
+import { LanguageService } from '../../../shared/services/language/language.service';
 
 @Component({
   selector: 'app-home',
@@ -28,10 +31,10 @@ export class HomeComponent implements OnInit {
     private readonly menuService: MenuService,
     private readonly bottomSheet: MatBottomSheet,
     private route: ActivatedRoute,
-    private router: Router,
     private tableService: TableService,
-    private toastrService: ToasterService,
-  ) {}
+    private languageService: LanguageService,
+    private orderService: OrderService
+  ) { }
 
   data: MenuData = {
     background: [],
@@ -72,12 +75,15 @@ export class HomeComponent implements OnInit {
     status: false,
   };
 
+  language = 'VN';
+
   selectProductEvent(product: Product) {
     this.product = product;
     this.bottomSheet.open(ModalComponent, { data: this.product });
   }
 
   ngOnInit(): void {
+    this.language = this.languageService.language();
     // const tableId = this.route.snapshot.queryParamMap.get('tableId')
     const tableId = this.route.snapshot.paramMap.get('tableId');
 
@@ -118,25 +124,40 @@ export class HomeComponent implements OnInit {
       if (tableIdLocal === tableId) {
         return;
       }
-      if (res.data.status === 'SET') {
-        this.toastrService.warning(
-          'Thông báo',
-          'Bàn đã được đặt! Mời quý khách chọn bàn khác!',
-        );
-      } else {
-        localStorage.setItem('tableId', tableId);
-        const updateTable: TableBodyData = {
-          ...res.data,
-          status: 'SET',
-        };
-        this.tableService.updateTable(tableId, updateTable).subscribe(
-          (res) => {},
-          (err) => {
-            console.log(err);
-          },
-        );
-      }
+      localStorage.setItem('tableId', tableId);
+      const updateTable: TableBodyData = {
+        ...res.data,
+        status: 'SET',
+      };
+      this.tableService.updateTable(tableId, updateTable).subscribe(
+        (res) => { 
+          this.getOneOrderByTableId(tableId);
+        },
+        (err) => {
+          console.log(err);
+        },
+      );
+
     });
+  }
+
+  getOneOrderByTableId(tableId: string) {
+    this.orderService.getOneOrderByTableId(tableId).subscribe(
+      (res) => {
+        if (res.data === null) {
+          this.orderService.createOrder({ tableId: tableId, userId: '67ef64b4cb41160882da5002', totalPrice: 0, finalPrice: 0, discountPrice: 0, coupon: 0,status: "UNCHECKED"} as OrderBodyData).subscribe(
+            (res) => {
+              localStorage.setItem("orderId", res.data.id);
+            }
+          )
+        } else {
+          localStorage.setItem("orderId", res.data.id);
+        }
+
+      }, (err) => {
+        console.log(err);
+      }
+    )
   }
 
   handleGroupCategories() {

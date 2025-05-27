@@ -75,6 +75,17 @@ export class OrderService {
     );
   }
 
+  getOneOrderByTableId(tableId: string): Observable<OrderResponse> {
+    return this.httpService.get<OrderResponse>(
+      api.apiUrl +
+      api.type.order +
+      api.method.findOneByTableAndStatus +
+      '/' +
+      tableId +
+      '/UNCHECKED',
+    );
+  }
+
   updateOrderDetail(
     orderDetailId: string,
     orderDetailBody: OrderDetailBodyData,
