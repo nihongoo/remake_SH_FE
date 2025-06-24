@@ -1,0 +1,100 @@
+<nz-table
+  nzShowSizeChanger
+  [nzLoading]="!listOrder"
+  [nzData]="listOrder || []"
+  nzTableLayout="fixed"
+  [nzFrontPagination]="false"
+  (nzQueryParams)="setSortByAndSortDirection($event)"
+  class="data"
+>
+  <thead>
+    <tr>
+      <th
+        [nzChecked]="checked"
+        [nzIndeterminate]="indeterminate"
+        nzLabel="Select all"
+        (nzCheckedChange)="onAllChecked($event)"
+        nzWidth="50px"
+      ></th>
+      <th nzColumnKey="_id">ID</th>
+      <th nzColumnKey="table.name">Bàn</th>
+      <th nzColumnKey="created_at" [nzSortFn]="true">Ngày tạo</th>
+      <th nzColumnKey="payment_method" [nzSortFn]="true">Phương thức thanh toán</th>
+      <th nzColumnKey="total_price" [nzSortFn]="true">Tổng tiền</th>
+      <th nzColumnKey="final_price" [nzSortFn]="true">Khách trả</th>
+      <th nzColumnKey="action" nzWidth="150px">Tùy chỉnh</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (data of listOrder; track data.id) {
+      <tr>
+        <td
+          [nzChecked]="setOfCheckedId.has(data.id)"
+          [nzLabel]="data.id"
+          (nzCheckedChange)="onItemChecked(data.id, $event)"
+        ></td>
+        <td>{{ data.id }}</td>
+        <td>{{ data.table.name }}</td>
+        <td>{{ data.createdAt | date: "dd/MM/yyyy" }}</td>
+        <td>
+          @if (data.paymentMethod === "CASH") {
+            Tiền mặt
+          }
+          @if (data.paymentMethod === "TRANSFER") {
+            Chuyển khoản
+          }
+          @if (data.paymentMethod === "CREDIT") {
+            Quẹt thẻ
+          }
+          @if (data.paymentMethod === "DEBIT") {
+            Ghi nợ
+          }
+        </td>
+        <td>{{ data.totalPrice | customCurrency }}</td>
+        <td>{{ data.finalPrice | customCurrency }}</td>
+        <td>
+          <span>
+            <button
+              nzTooltipTitle="Xem chi tiết"
+              [nzTooltipPlacement]="['topLeft', 'leftTop']"
+              nz-button
+              nz-tooltip
+              style="border: none; background-color: transparent"
+            >
+              <span
+                nz-icon
+                nzType="info-circle"
+                nzTheme="outline"
+                style="color: blue"
+                (click)="handleClick(data)"
+              >
+              </span>
+            </button>
+          </span>
+
+          <span>
+              <button
+                nzTooltipTitle="Xoá"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                nzDanger
+                style="border: none; background-color: transparent"
+                nz-popconfirm
+                nzPopconfirmTitle="Xác nhận xóa?"
+                nzPopconfirmPlacement="bottom"
+                (nzOnConfirm)="deleteOrder(data.id)"
+              >
+                <span
+                  nz-icon
+                  nzType="delete"
+                  nzTheme="outline"
+                  style="color: red"
+                ></span>
+              </button>
+          </span>
+        </td>
+      </tr>
+    }
+  </tbody>
+</nz-table>

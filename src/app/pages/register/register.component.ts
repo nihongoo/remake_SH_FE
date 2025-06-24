@@ -12,9 +12,9 @@ import { UserService } from '../../../shared/services/user/user.service';
 export class RegisterComponent {
   constructor(private readonly userService: UserService) {}
   handleSubmit() {
-    this.userService.register(this.accountForm).subscribe((res) => {
-      console.log(res.message);
-    });
+    // this.userService.register(this.accountForm).subscribe((res) => {
+    //   console.log(res.message);
+    // });
   }
   accountForm = {
     name: '',

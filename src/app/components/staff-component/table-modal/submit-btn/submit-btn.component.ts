@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import {
   OrderDetail,
+  OrderDetail2,
   OrderDetailBodyData,
 } from '../../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../../shared/services/order/order.service';
@@ -17,8 +18,8 @@ import { report } from '../../../../../shared/report';
   styleUrl: './submit-btn.component.scss',
 })
 export class SubmitBtnComponent implements OnChanges{
-  @Input() orderDetailList: OrderDetail[] = [];
-  @Input() orderDetailListNonFilter: OrderDetail[] = [];
+  @Input() orderDetailList: OrderDetail2[] = [];
+  @Input() orderDetailListNonFilter: OrderDetail2[] = [];
   @Output() refresh = new EventEmitter();
   @Input() loading = false;
 
@@ -28,34 +29,37 @@ export class SubmitBtnComponent implements OnChanges{
     private webSocketService: WebsocketService
   ) { }
   ngOnChanges(changes: SimpleChanges): void {
-      if (this.orderDetailList.length === 0&& this.loading === true) {
-        this.loading = false;
-        this.toastrService.success(report.type.success, report.message.submit_success);
-      }
   }
   handleSubmit() {
     if (this.orderDetailList.length === 0) {
       return;
     }
+    
     this.loading = true;
     const updateOrderDetail = this.orderDetailList.map((f) => {
-      const orderDetailBodyData: OrderDetailBodyData = {
+      const orderDetailBodyData: OrderDetail2 = {
         id: f.id,
         orderId: f.orderId,
-        productId: f.product.id,
+        productId: f.productId,
         discount: f.discount,
         note: f.note,
         quantity: f.quantity,
         totalPrice: f.totalPrice,
         status: 'PROCESSING',
         created_at: f.created_at,
-        remaining: f.remaining
+        remaining: f.remaining,
+        productNameEn: f.productNameEn,
+        productNameVn: f.productNameVn,
+        productPrice: f.productPrice,
+        destination: f.destination
       };
       return this.orderService.updateOrderDetail(f.id, orderDetailBodyData);
     });
     forkJoin(updateOrderDetail).subscribe({
       next: (responses) => {
-        this.webSocketService.sendMessage('orderDetail');
+        this.loading = false;
+        this.toastrService.success(report.type.success, report.message.submit_success);
+        this.refresh.emit();
       },
       error: (err) => {
         console.error('Lỗi khi cập nhật một trong các order detail:', err);
@@ -71,7 +75,7 @@ export class SubmitBtnComponent implements OnChanges{
     this.orderDetailList.map((f) => {
       this.orderService.deleteOrderDetail(f.id).subscribe(
         (res) => {
-          this.refresh.emit([]);
+          this.refresh.emit();
           this.loading = false;
         },
         (err) => {

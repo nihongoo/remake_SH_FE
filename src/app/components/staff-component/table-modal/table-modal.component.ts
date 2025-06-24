@@ -3,6 +3,7 @@ import {
   Order,
   OrderBodyData,
   OrderDetail,
+  OrderDetail2,
 } from '../../../../shared/interfaces/order.interface';
 import {
   MAT_BOTTOM_SHEET_DATA,
@@ -22,10 +23,10 @@ import { WebsocketService } from '../../../../shared/services/websocket/websocke
   styleUrl: './table-modal.component.scss',
 })
 export class TableModalComponent implements OnInit, OnDestroy {
-  orderDetailList: OrderDetail[] = [];
-  pendingList: OrderDetail[] = [];
-  processingList: OrderDetail[] = [];
-  doneList: OrderDetail[] = [];
+  orderDetailList: OrderDetail2[] = [];
+  pendingList: OrderDetail2[] = [];
+  processingList: OrderDetail2[] = [];
+  doneList: OrderDetail2[] = [];
   constructor(
     @Inject(MAT_BOTTOM_SHEET_DATA) public order: Order,
     private orderService: OrderService,

@@ -1,0 +1,179 @@
+<!-- <h2 mat-dialog-title>Chi tiết <button class="btn btn-info" (click)="handleChangeLanguage()">{{language}}</button></h2>
+<mat-dialog-content class="mat-typography">
+    @if (language === 'VN') {
+        <p><b>Tên:</b> {{data.name_vn}}</p>
+        <p><b>Mô tả:</b>
+            {{data.description_vn}}
+        </p>
+        <p><b>Danh mục:</b>
+            {{ getCategoryHierarchyNames(data.category,'VN').join(' > ') }}
+        </p>
+        <p><b>Giá:</b>
+            @if (data.unit && data.weight) {
+                {{data.price | customCurrency }}/{{data.unit}}{{data.weight}}
+            }@else {
+                {{data.price | customCurrency }}
+            }
+        </p>
+        <p><b>Tình trạng:</b> 
+            @if (data.status) {
+                Sẵn sàng
+            }@else {
+                Hết nguyên liệu
+            }
+        </p>
+    }
+    @if (language === 'EN') {
+        <p><b>Tên:</b> {{data.name_en}}</p>
+        <p><b>Mô tả:</b>
+            {{data.description_en}}
+        </p>
+        <p><b>Danh mục:</b>
+            {{ getCategoryHierarchyNames(data.category,'EN').join(' > ') }}
+        </p>
+        <p><b>Giá:</b>
+            @if (data.unit && data.weight) {
+                {{data.price | customCurrency }}/{{data.unit}}{{data.weight}}
+            }@else {
+                {{data.price | customCurrency }}
+            }
+        </p>
+        <p><b>Tình trạng:</b>
+            @if (data.status) {
+                Sẵn sàng
+            }@else {
+                Hết nguyên liệu
+            }
+        </p>
+    }
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="action">
+  <button matButton class="btn btn-danger" (click)="deleteProduct(data.id)">Xoá</button>
+  <button matButton class="btn btn-info" (click)="openUpdateDialog()">Chỉnh sửa</button>
+</mat-dialog-actions> -->
+
+<button
+  nz-button
+  [nzSize]="size"
+  nzType="primary"
+  (click)="handleChangeLanguage()"
+>
+  {{ language }}
+</button>
+
+@if (language === "VN") {
+  <nz-descriptions nzTitle="Chi tiết món" nzBordered>
+    <nz-descriptions-item nzTitle="Tên món(VN)" [nzSpan]="3">{{
+      data.name_vn
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tên món(EN)" [nzSpan]="3">{{
+      data.name_en
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Danh mục" [nzSpan]="3">
+      {{ getCategoryHierarchyNames(data.category, language) }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Mô tả(VN)" [nzSpan]="3">
+      {{ data.description_vn }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Mô tả(EN)" [nzSpan]="3">
+      {{data.description_en}}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Giá thành" [nzSpan]="3">{{
+      data.price | customCurrency
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Định lượng" [nzSpan]="1">{{
+      data.unit
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Đơn vị" [nzSpan]="1">{{
+      data.weight
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Trạng thái">
+      <nz-badge
+        nzStatus="processing"
+        [nzText]="data.status ? 'Sẵn sàng' : 'Hết nguyên liệu'"
+      ></nz-badge>
+    </nz-descriptions-item>
+  </nz-descriptions>
+  <div class="d-flex justify-content-end my-2 gap-2">
+    <button
+      nz-button
+      [nzSize]="size"
+      nzType="primary"
+      (click)="openUpdateForm()"
+    >
+      Cập nhật
+    </button>
+
+    <button
+      style="border: none; background-color: transparent"
+      nz-popconfirm
+      nzPopconfirmTitle="Xác nhận xóa?"
+      nzPopconfirmPlacement="bottom"
+      nz-button
+      [nzSize]="size"
+      nzType="default"
+      (nzOnConfirm)="deleteProduct(data.id)"
+      style="background-color: red; color: #fff"
+    >
+      Xóa
+    </button>
+  </div>
+}
+@if (language === "EN") {
+  <nz-descriptions nzTitle="Food Detail" nzBordered>
+    <nz-descriptions-item nzTitle="Food name(VN)" [nzSpan]="3">{{
+      data.name_vn
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Food name(EN)" [nzSpan]="3">{{
+      data.name_en
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Category" [nzSpan]="3">
+      {{ getCategoryHierarchyNames(data.category, language) }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Description(VN)" [nzSpan]="3">
+      {{ data.description_vn }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Description(EN)" [nzSpan]="3">
+      {{ data.description_en }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Price" [nzSpan]="3">{{
+      data.price
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Unit" [nzSpan]="1">{{
+      data.unit
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Cental" [nzSpan]="1">{{
+      data.weight
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Status">
+      <nz-badge
+        nzStatus="processing"
+        [nzText]="data.status ? 'On stock' : 'Out of stock'"
+      ></nz-badge>
+    </nz-descriptions-item>
+  </nz-descriptions>
+  <div class="d-flex justify-content-end my-2 gap-2">
+    <button
+      nz-button
+      [nzSize]="size"
+      nzType="primary"
+      (click)="openUpdateForm()"
+    >
+      Update
+    </button>
+
+    <button
+      style="border: none; background-color: transparent"
+      nz-popconfirm
+      nzPopconfirmTitle="Xác nhận xóa?"
+      nzPopconfirmPlacement="bottom"
+      nz-button
+      [nzSize]="size"
+      nzType="default"
+      (nzOnConfirm)="deleteProduct(data.id)"
+      style="background-color: red; color: #fff"
+    >
+      Delete
+    </button>
+  </div>
+}

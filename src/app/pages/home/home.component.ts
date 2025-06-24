@@ -18,6 +18,7 @@ import { TableBodyData } from '../../../shared/interfaces/table.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { OrderBodyData } from '../../../shared/interfaces/order.interface';
 import { LanguageService } from '../../../shared/services/language/language.service';
+import { report } from '../../../shared/report';
 
 @Component({
   selector: 'app-home',
@@ -33,7 +34,8 @@ export class HomeComponent implements OnInit {
     private route: ActivatedRoute,
     private tableService: TableService,
     private languageService: LanguageService,
-    private orderService: OrderService
+    private orderService: OrderService,
+    private toastr: ToasterService
   ) { }
 
   data: MenuData = {
@@ -55,6 +57,7 @@ export class HomeComponent implements OnInit {
     name_en: '',
     name_vn: '',
     destination: undefined,
+    index:0,
   };
 
   backgrounds: Background[] = [];
@@ -67,6 +70,7 @@ export class HomeComponent implements OnInit {
       name_en: '',
       name_vn: '',
       destination: undefined,
+      index:0,
     },
     id: '',
     name_en: '',
@@ -79,7 +83,9 @@ export class HomeComponent implements OnInit {
 
   selectProductEvent(product: Product) {
     this.product = product;
-    this.bottomSheet.open(ModalComponent, { data: this.product });
+    this.bottomSheet.open(ModalComponent, {
+      data: this.product
+    });
   }
 
   ngOnInit(): void {
@@ -102,24 +108,30 @@ export class HomeComponent implements OnInit {
 
     this.menuService.getAllCategories().subscribe((res) => {
       this.categories = res.data;
+      let childCategories = [];
       for (const category of this.categories) {
         if (!category.category) {
           this.parentCategories.push(category);
           this.category = category;
         } else if (category.category) {
           this.category = category;
-          this.childCategories.push(category);
+          childCategories.push(category);
         }
       }
+      this.childCategories = childCategories.sort((a, b) => a.index - b.index);
       this.handleGroupCategories();
     });
 
     this.menuService.getAllProducts().subscribe((res) => {
-      this.products = res.data;
+      this.products = res.data.filter(f=>f.status!==false)  ;
     });
   }
   getTableUnset(tableId: string) {
     this.tableService.getTableById(tableId).subscribe((res) => {
+      if (res.errors) {
+        this.toastr.info(report.type.info,report.message.qrScan)
+        return;
+      }
       const tableIdLocal = localStorage.getItem('tableId');
       if (tableIdLocal === tableId) {
         return;
@@ -131,6 +143,10 @@ export class HomeComponent implements OnInit {
       };
       this.tableService.updateTable(tableId, updateTable).subscribe(
         (res) => { 
+          if (res.errors) {
+            console.log(res.errors);
+            return;
+          }
           this.getOneOrderByTableId(tableId);
         },
         (err) => {
@@ -144,7 +160,7 @@ export class HomeComponent implements OnInit {
   getOneOrderByTableId(tableId: string) {
     this.orderService.getOneOrderByTableId(tableId).subscribe(
       (res) => {
-        if (res.data === null) {
+        if (res.errors) {
           this.orderService.createOrder({ tableId: tableId, userId: '67ef64b4cb41160882da5002', totalPrice: 0, finalPrice: 0, discountPrice: 0, coupon: 0,status: "UNCHECKED"} as OrderBodyData).subscribe(
             (res) => {
               localStorage.setItem("orderId", res.data.id);
@@ -168,6 +184,6 @@ export class HomeComponent implements OnInit {
           (child) => child.category && child.category.id === parent.id,
         ),
       };
-    });
+    }).sort((a,b)=>a.index - b.index);
   }
 }

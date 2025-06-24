@@ -1,0 +1,74 @@
+:host {
+    display: block;
+    padding: 16px;
+}
+
+h2[mat-dialog-title] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+
+    button {
+        margin-left: 16px;
+        font-size: 1rem;
+        padding: 4px 12px;
+        border-radius: 4px;
+        border: none;
+        background: #e0e0e0;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+            background: #bdbdbd;
+        }
+    }
+}
+
+mat-dialog-content {
+    margin-bottom: 24px;
+
+    p {
+        margin: 8px 0;
+        font-size: 1.1rem;
+
+        b {
+            font-weight: 500;
+            color: #1976d2;
+        }
+    }
+}
+
+mat-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    button[matButton] {
+        min-width: 80px;
+        font-size: 1rem;
+        border-radius: 4px;
+        padding: 6px 16px;
+        transition: background 0.2s;
+
+        &:first-child {
+            background: #f5f5f5;
+            color: #333;
+
+            &:hover {
+                background: #e0e0e0;
+            }
+        }
+
+        &:last-child {
+            background: #1976d2;
+            color: #fff;
+
+            &:hover {
+                background: #1565c0;
+            }
+        }
+    }
+}

@@ -32,12 +32,12 @@
         @for (each of listOrderDetail; track each.id) {
           <tr>
             {{
-              each.product.name_vn
+              each.productNameVn
             }}
           </tr>
           <tr class="border-bottom border-dark">
             <td>
-              <p>{{ each.product.price | customCurrency }}</p>
+              <p>{{ each.productPrice | customCurrency }}</p>
               @if (each.discount && each.discount !== 0) {
                 <small class="discount">-{{ each.discount }}</small>
               }
@@ -84,13 +84,13 @@
       <strong class="col-7">Khách phải trả: </strong>
       <strong class="col-5 money">{{ newFinalPrice | customCurrency }}</strong>
     </div>
-    <button
+    <!-- <button
       class="btn order-btn"
       (click)="handleOpenModalSubmit()"
       [disabled]="isModalOpen || !orderComplete"
     >
       {{ orderComplete ? "Thanh toán" : "Đang phục vụ" }}
-    </button>
+    </button> -->
   </div>
   <!-- 
   <div class="modal-gift p-2 text-white" [hidden]="!isOpen">

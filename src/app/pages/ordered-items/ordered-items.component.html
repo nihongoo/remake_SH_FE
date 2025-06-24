@@ -1,26 +1,30 @@
 <div class="ordered-items-container">
+  
   <div class="filter-order d-flex">
     <div
-      class="col-6 text-center btn-1 border-highlight"
+      class="col-6 text-center btn-1 {{filterType==='non-ordered'?'border-highlight':''}}"
       (click)="handleFilterClick('non-ordered')"
     >
       @if (language==='VN') {
-        Các món chưa đặt
+        Danh sách món chờ
       }@else {
         Prepare list
       }
     </div>
     <div
-      class="col-6 text-center btn-2 border-highlight"
+      class="col-6 text-center btn-2 {{filterType==='ordered'?'border-highlight':''}}"
       (click)="handleFilterClick('ordered')"
     >
       @if (language==='VN') {
-        Các món đã đặt
+        Các món đã xác nhận
       }@else {
         Ordered list
       }
     </div>
   </div>
+  <button routerLink="/" nz-button nzType="default"  style="margin: 0.3rem;" nzShape="circle" >
+    <span nz-icon nzType="rollback" style="color: black;" nzTheme="outline"></span>
+  </button>
   @if (filterType === "non-ordered") {
     <div class="ordered-items-body">
       @for (orderDetail of termOrderDetailList; track orderDetail.id) {
@@ -42,7 +46,7 @@
           [filterType]="filterType"
           (refresh)="handleRefresh($event)"
           [orderDetailList]="orderDetailList"
-          [order]="orderResponse.data"
+          [order]="order"
           [orderDetail]="orderDetail"
           [processing]="orderDetail.status"
         ></app-card>

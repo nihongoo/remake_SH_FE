@@ -5,6 +5,7 @@ import {
   Order,
   OrderBodyData,
   OrderDetail,
+  OrderDetail2,
 } from '../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe';
@@ -18,8 +19,8 @@ import { CustomCurrencyPipe } from '../../../../shared/pipes/customCurrency.pipe
 })
 export class CardComponent {
   @Input() filterType = '';
-  @Output() refresh = new EventEmitter<OrderDetail[]>();
-  @Output() refresh2 = new EventEmitter<OrderDetail[]>();
+  @Output() refresh = new EventEmitter<OrderDetail2[]>();
+  @Output() refresh2 = new EventEmitter<OrderDetail2[]>();
   @Input() language = 'VN'
   @Input() processing = '';
   @Input() order: Order = {
@@ -50,37 +51,22 @@ export class CardComponent {
       role: 'STAFF',
     },
   };
-  @Input() orderDetailList: OrderDetail[] = [];
-  @Input() orderDetail: OrderDetail = {
-    id: '',
-    orderId: '',
-    product: {
-      id: '',
-      category: {
-        id: '',
-        name_en: '',
-        name_vn: '',
-        category: undefined,
-        destination: undefined,
-      },
-      name_en: '',
-      name_vn: '',
-      price: 0,
-      description_en: '',
-      description_vn: '',
-      image: undefined,
-      unit: undefined,
-      weight: undefined,
-      status: true,
-    },
-    quantity: 0,
-    totalPrice: 0,
-    discount: undefined,
-    note: undefined,
-    status: 'PENDING',
-    destination: undefined,
+  @Input() orderDetailList: OrderDetail2[] = [];
+  @Input() orderDetail: OrderDetail2 = {
+    id: "",
     created_at: new Date(),
-    remaining: 0
+    destination: "",
+    orderId: "",
+    productId: "",
+    productNameEn: "",
+    productNameVn: "",
+    productPrice: 0,
+    quantity: 0,
+    remaining: 0,
+    status: "PENDING",
+    totalPrice: 0,
+    discount: 0,
+    note: "",
   };
   
 
@@ -88,67 +74,34 @@ export class CardComponent {
 
   handleDeleteTerm() {
     const newOrderDetailList = this.orderDetailList.filter(
-      (f) => f.id !== this.orderDetail.id,
+      (f) => f.id !== this.orderDetail?.id,
     );
     localStorage.setItem('orderDetail', JSON.stringify(newOrderDetailList));
     this.refresh2.emit(newOrderDetailList);
   }
 
   handleDelete() {
+    if (!this.orderDetail) {
+      return;
+    }
     this.orderService.deleteOrderDetail(this.orderDetail.id).subscribe(
       (res) => {
         const newOrderDetailList = this.orderDetailList.filter(
-          (f) => f.id !== this.orderDetail.id,
+          (f) => f.id !== this.orderDetail?.id,
         );
-        this.updateOrder(this.order, newOrderDetailList);
+        this.refresh.emit(newOrderDetailList);
       },
       (err) => {
         console.log(err);
       },
     );
   }
-
-  updateOrder(order: Order, orderDetailList: OrderDetail[]) {
-    let total = 0;
-    let discount = 0;
-    orderDetailList.map((orderDetail) => {
-      if (orderDetail.discount) {
-        discount += orderDetail.discount;
-      }
-      total += orderDetail.totalPrice;
-    });
-    const orderBodyData: OrderBodyData = {
-      id: order.id,
-      tableId: order.table.id,
-      userId: order.user.id,
-      totalPrice: total,
-      discountPrice: discount,
-      coupon: order.coupon,
-      finalPrice: total - discount,
-      paymentMethod: order.paymentMethod,
-      createdAt: order.createdAt,
-      paymentedAt: order.paymentedAt,
-      completedAt: order.completedAt,
-      customerId: '0123456789',
-      status: order.status,
-    };
-    this.orderService
-      .updateOrderById(orderBodyData.id, orderBodyData)
-      .subscribe(
-        (res) => {
-          this.refresh.emit(orderDetailList);
-        },
-        (err) => {
-          console.log(err);
-        },
-      );
-  }
   decrease(orderDetailId: string) {
     this.orderDetailList.map((orderDetail) => {
       if (orderDetail.id === orderDetailId) {
         orderDetail.quantity -= 1;
         orderDetail.totalPrice =
-          orderDetail.quantity * orderDetail.product.price;
+          orderDetail.quantity * orderDetail.productPrice;
       }
     });
     localStorage.setItem('orderDetail', JSON.stringify(this.orderDetailList));
@@ -160,7 +113,7 @@ export class CardComponent {
       if (orderDetail.id === orderDetailId) {
         orderDetail.quantity += 1;
         orderDetail.totalPrice =
-          orderDetail.quantity * orderDetail.product.price;
+          orderDetail.quantity * orderDetail.productPrice;
       }
     });
     localStorage.setItem('orderDetail', JSON.stringify(this.orderDetailList));

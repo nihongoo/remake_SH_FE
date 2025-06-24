@@ -6,6 +6,7 @@ import {
   Order,
   OrderBodyData,
   OrderDetail,
+  OrderDetail2,
 } from '../../../../../shared/interfaces/order.interface';
 import { ToasterService } from '../../../../toastr/toaster.service';
 import { TableService } from '../../../../../shared/services/table/table.service';
@@ -55,7 +56,7 @@ export class BillComponent implements OnInit {
   customerPay = 0;
   payBackCustomer = 0;
 
-  listOrderDetail: OrderDetail[] = [];
+  listOrderDetail: OrderDetail2[] = [];
   coupon = 0;
 
   constructor(
@@ -186,20 +187,21 @@ export class BillComponent implements OnInit {
   getOrderDetail(orderId: string) {
     this.orderService.getOrderDetail(orderId).subscribe(
       (res) => {
+        if (res.errors) {
+          return;
+        }
         this.listOrderDetail = res.data.sort(
           (a, b) => parseInt(a.id) - parseInt(b.id),
         );
+        let open = true;
         this.listOrderDetail.map((orderDetail) => {
-          let open = true;
           if (orderDetail.status !== 'DONE') {
             open = false;
+            return;
           }
-          this.isOpen = open;
         });
-      },
-      (err) => {
-        console.log(err);
-      },
+        this.isOpen = open;
+      }
     );
   }
   openModalSubmit() {

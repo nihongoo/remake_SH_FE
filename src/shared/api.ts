@@ -1,8 +1,7 @@
-import { find } from 'rxjs';
-
 export const api = {
   backgroundApiUrl: '/MockDataJson/data.json',
   apiUrl: '/api',
+  admin: '/admin',
   type: {
     category: '/category',
     discount: '/discount',
@@ -12,6 +11,8 @@ export const api = {
     table: '/table',
     user: '/user',
     auth: '/auth',
+    tableCategory: '/tableCategory',
+    dashboard: '/dashboard'
   },
   method: {
     create: '/create',
@@ -26,5 +27,29 @@ export const api = {
     findByTableAndStatus: '/findByTableAndStatus',
     findOneByTableAndStatus: '/findOneOrderByTableAndStatus',
     account: '/account',
+    productsPaging: '/products-paging',
+    tableCategoriesPaging: '/tableCategories-paging',
+    ordersPaging: '/order-paging',
+    tablePaging: '/table-paging',
+    tablesPaging: '/tables-paging',
+    categoryPaging: '/categories-paging',
+    usersPaging: '/users-paging',
+    totalCount: '/totalCount',
+    updateStatusProducts: '/update-status-products',
+    deleteProducts: '/delete-products',
+    updateDestinationCategories: '/update-destination-categories',
+    deleteManyCategories: '/delete-categories',
+    updateRoleUsers: '/update-role-users',
+    deleteUsers: '/delete-users',
+    updateLevelTableCategories: '/update-level-tableCategories',
+    deleteTableCategories: '/delete-tableCategories',
+    updateCategoryTables: '/update-category-tables',
+    deleteTables: '/delete-tables',
+    deleteOrders: '/delete-orders',
+    update_partial: '/update-partial',
+    update_password: '/update-password',
+    update_role: '/update-role',
+    tableCategories: '/tableCategories',
+    updateIndex: '/update-index'
   },
 };

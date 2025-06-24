@@ -1,0 +1,54 @@
+<div class="action-bar justify-content-start mt-2 py-2">
+  <button nz-button nzType="primary" (click)="openAddForm()">
+      <span nz-icon nzType="plus" nzTheme="outline" ></span>
+      Tạo mới
+  </button>
+</div>
+<div class="table-page">
+  <div class="filter-bar justify-content-between">
+    <app-filter-bar
+      [haveInput]="true"
+      [haveExpand]="true"
+      [listRadio]="listRadio"
+      [haveListChecked]="listChecked.length > 0"
+      [titleSelection]="'Cập nhật danh mục'"
+      (name)="handleSetName($event)"
+      (data)="setRadioData($event)"
+      (updateMany)="openUpdateManyForm()"
+      (deleteMany)="deleteMany()"
+      class="w-100"
+    >
+    </app-filter-bar>
+  </div>
+    
+  <div class="data">
+    <app-table-data
+      [done]="done"
+      [listTable]="listTable"
+      (refreshData)="getTablesPaging()"
+      (sortData)="handleSetDirection($event)"
+      (listChecked)="handleUpdate($event)"
+    ></app-table-data>
+  </div>
+  <div class="paginator">
+    <nz-pagination
+      [nzPageIndex]="currPage"
+      [nzTotal]="total"
+      nzShowSizeChanger
+      [nzPageSize]="pageSize"
+      [(nzPageIndex)]="currPage"
+      [(nzPageSize)]="pageSize"
+      [nzPageSizeOptions]="[5, 10, 25, 50, 100]"
+      (nzPageIndexChange)="handlePage()"
+      (nzPageSizeChange)="handlePage()"
+    >
+    </nz-pagination>
+  </div>
+
+</div>
+<app-table-update-many
+  [isVisible]="isVisible"
+  [categories]="tableCategory"
+  (close)="openUpdateManyForm()"
+  (update)="handleUpdateMany($event)">
+</app-table-update-many>

@@ -18,6 +18,14 @@ export const report = {
         }
     },
     message: {
+        success: {
+            en: 'Success',
+            vn: 'Thành công'  
+        },
+        error: {
+            en: 'Fail',
+            vn: 'Không thành công'
+        },
         qrScan: {
             en: 'Scan table QR please',
             vn: 'Vui lòng quét QR bàn'
@@ -37,6 +45,14 @@ export const report = {
         remind_order: {
             en: 'Add more dishes please',
             vn: 'Vui lòng thêm món'
+        },
+        product_existed_in_detail: {
+            en: 'Product is existing in order',
+            vn: 'Sản phẩm đang xuất hiện trong order'
+        },
+        login_fail: {
+            en: 'Email or password are not right',
+            vn: 'Email hoặc mật khẩu không đúng'
         }
     }
 }

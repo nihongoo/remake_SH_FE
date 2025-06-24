@@ -1,0 +1,5 @@
+<nz-select nz-tooltip nzTooltipTitle="{{name}}" [(ngModel)]="value" nzAllowClear nzPlaceHolder="{{name}}" (ngModelChange)="handleChangeValue()">
+    @for (item of listRadio; track $index) {
+        <nz-option [nzValue]="item.value" [nzLabel]="item.name"></nz-option>
+    }
+</nz-select>

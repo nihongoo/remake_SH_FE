@@ -27,7 +27,7 @@ export class ToasterService {
     this.toastSubject.next(this.toasts);
   }
 
-  success(titleReport: Report, messageReport: Report) {
+  success(titleReport: Report, messageReport: Report, submessage: string = "") {
     const language = localStorage.getItem('language');
     let title = titleReport.vn;
     let message = messageReport.vn;
@@ -35,10 +35,11 @@ export class ToasterService {
       title = titleReport.en;
       message = messageReport.en
     } 
+    message = message + ' ' + submessage
     return this.show(title, message, 'success');
   }
 
-  error(titleReport: Report, messageReport: Report) {
+  error(titleReport: Report, messageReport: Report, submessage: string = "") {
     const language = localStorage.getItem('language');
     let title = titleReport.vn;
     let message = messageReport.vn;
@@ -46,10 +47,11 @@ export class ToasterService {
       title = titleReport.en;
       message = messageReport.en
     } 
+    message = message + ' ' + submessage
     return this.show(title, message, 'error');
   }
 
-  info(titleReport: Report, messageReport: Report) {
+  info(titleReport: Report, messageReport: Report, submessage: string = "") {
     const language = localStorage.getItem('language');
     let title = titleReport.vn;
     let message = messageReport.vn;
@@ -57,10 +59,11 @@ export class ToasterService {
       title = titleReport.en;
       message = messageReport.en
     } 
+    message = message + ' ' + submessage
     return this.show(title, message, 'info');
   }
 
-  warning(titleReport: Report, messageReport: Report) {
+  warning(titleReport: Report, messageReport: Report, submessage: string="") {
     const language = localStorage.getItem('language');
     let title = titleReport.vn;
     let message = messageReport.vn;
@@ -68,6 +71,7 @@ export class ToasterService {
       title = titleReport.en;
       message = messageReport.en
     } 
+    message = message + ' ' + submessage
     return this.show(title, message, 'warning');
   }
 

@@ -1,37 +1,44 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import {
-  ListOrderResponse,
   Order,
   OrderBodyData,
   OrderDetail,
+  OrderDetail2,
   OrderDetailBodyData,
-  OrderDetailResponse,
-  OrderResponse,
   TotalAndDiscount,
 } from '../../interfaces/order.interface';
 import { Observable } from 'rxjs';
 import { api } from '../../api';
+import { ApiResponse, ApiResponse2 } from '../../interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class OrderService {
-  constructor(private httpService: HttpClient) {}
+  constructor(private httpService: HttpClient) { }
 
-  getOderObservable(): Observable<ListOrderResponse> {
-    return this.httpService.get<ListOrderResponse>(
-      api.apiUrl + api.type.order + api.method.findByStatus + `/UNCHECKED`,
+  setHeader() {
+    const token = localStorage.getItem('token');
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+    return headers;
+  }
+
+  getOderObservable(status: string): Observable<ApiResponse<Order[]>> {
+    return this.httpService.get<ApiResponse<Order[]>>(
+      api.apiUrl + api.type.order + api.method.findByStatus + `/${status}`,
     );
   }
-  getOderByIdObservable(id: string): Observable<OrderResponse> {
-    return this.httpService.get<OrderResponse>(
+  getOderByIdObservable(id: string): Observable<ApiResponse<Order>> {
+    return this.httpService.get<ApiResponse<Order>>(
       api.apiUrl + api.type.order + api.method.findById + '/' + id,
     );
   }
 
-  createOrder(order: OrderBodyData): Observable<OrderResponse> {
-    return this.httpService.post<OrderResponse>(
+  createOrder(order: OrderBodyData): Observable<ApiResponse<Order>> {
+    return this.httpService.post<ApiResponse<Order>>(
       api.apiUrl + api.type.order + api.method.create,
       order,
     );
@@ -47,36 +54,36 @@ export class OrderService {
   updateOrderById(
     id: string,
     orderBody: OrderBodyData,
-  ): Observable<OrderResponse> {
-    return this.httpService.put<OrderResponse>(
+  ): Observable<ApiResponse<Order[]>> {
+    return this.httpService.put<ApiResponse<Order[]>>(
       api.apiUrl + api.type.order + api.method.update + '/' + id,
       orderBody,
     );
   }
 
-  getOrderDetail(orderId: string): Observable<OrderDetailResponse> {
-    return this.httpService.get<OrderDetailResponse>(
+  getOrderDetail(orderId: string): Observable<ApiResponse<OrderDetail2[]>> {
+    return this.httpService.get<ApiResponse<OrderDetail2[]>>(
       api.apiUrl +
-        api.type.orderDetail +
-        api.method.findByOrderId +
-        '/' +
-        orderId,
+      api.type.orderDetail +
+      api.method.findByOrderId +
+      '/' +
+      orderId,
     );
   }
 
-  getOrderByTableId(tableId: string): Observable<ListOrderResponse> {
-    return this.httpService.get<ListOrderResponse>(
+  getOrderByTableId(tableId: string): Observable<ApiResponse<Order[]>> {
+    return this.httpService.get<ApiResponse<Order[]>>(
       api.apiUrl +
-        api.type.order +
-        api.method.findByTableAndStatus +
-        '/' +
-        tableId +
-        '/UNCHECKED',
+      api.type.order +
+      api.method.findByTableAndStatus +
+      '/' +
+      tableId +
+      '/UNCHECKED',
     );
   }
 
-  getOneOrderByTableId(tableId: string): Observable<OrderResponse> {
-    return this.httpService.get<OrderResponse>(
+  getOneOrderByTableId(tableId: string): Observable<ApiResponse<Order>> {
+    return this.httpService.get<ApiResponse<Order>>(
       api.apiUrl +
       api.type.order +
       api.method.findOneByTableAndStatus +
@@ -86,51 +93,108 @@ export class OrderService {
     );
   }
 
+
   updateOrderDetail(
     orderDetailId: string,
-    orderDetailBody: OrderDetailBodyData,
-  ): Observable<OrderDetailResponse> {
-    return this.httpService.put<OrderDetailResponse>(
+    orderDetailBody: OrderDetail2,
+  ): Observable<ApiResponse<OrderDetail2[]>> {
+    return this.httpService.put<ApiResponse<OrderDetail2[]>>(
       api.apiUrl +
-        api.type.orderDetail +
-        api.method.update +
-        '/' +
-        orderDetailId,
+      api.type.orderDetail +
+      api.method.update +
+      '/' +
+      orderDetailId,
       orderDetailBody,
     );
   }
 
-  deleteOrderDetail(orderDetailId: string): Observable<OrderDetailResponse> {
-    return this.httpService.delete<OrderDetailResponse>(
+  deleteOrderDetail(orderDetailId: string): Observable<ApiResponse<OrderDetail2[]>> {
+    return this.httpService.delete<ApiResponse<OrderDetail2[]>>(
       api.apiUrl +
-        api.type.orderDetail +
-        api.method.delete +
-        '/' +
-        orderDetailId,
+      api.type.orderDetail +
+      api.method.delete +
+      '/' +
+      orderDetailId,
     );
   }
 
-  getAllOrderDetailByStatus(): Observable<OrderDetailResponse> {
-    return this.httpService.get<OrderDetailResponse>(
+  getAllOrderDetailByStatus(): Observable<ApiResponse<OrderDetail2[]>> {
+    return this.httpService.get<ApiResponse<OrderDetail2[]>>(
       api.apiUrl +
-        api.type.orderDetail +
-        api.method.findByStatus +
-        '/PROCESSING',
+      api.type.orderDetail +
+      api.method.findByStatus +
+      '/PROCESSING',
     );
   }
 
   createOrderDetail(
-    orderDetailList: OrderDetailBodyData[],
-  ): Observable<OrderDetailResponse> {
-    return this.httpService.post<OrderDetailResponse>(
+    orderDetailList: OrderDetail2[],
+  ): Observable<ApiResponse<OrderDetail2[]>> {
+    return this.httpService.post<ApiResponse<OrderDetail2[]>>(
       api.apiUrl + api.type.orderDetail + api.method.create,
       orderDetailList,
     );
   }
 
-  getTotalPrice(id: string): Observable<TotalAndDiscount> {
-    return this.httpService.get<TotalAndDiscount>(
+  getTotalPrice(id: string): Observable<ApiResponse<TotalAndDiscount>> {
+    return this.httpService.get<ApiResponse<TotalAndDiscount>>(
       api.apiUrl + api.type.orderDetail + '/' + 'getTotalPrice' + '/' + id,
     );
+  }
+
+  getOrderPaging(
+    page: number = 1,
+    sortBy: string = '',
+    sortDirection: string = '',
+    size: number = 10,
+    status: string = '',
+    table_id: string = '',
+    payment_method: string = '',
+    firstTime: string = '',
+    secondTime: string = ''
+  ): Observable<ApiResponse<Order[]>> {
+
+    const params = {
+      page,
+      sortBy,
+      sortDirection,
+      size,
+      status,
+      table_id,
+      payment_method,
+      firstTime,
+      secondTime
+    }
+
+    return this.httpService.get<ApiResponse<Order[]>>(
+      api.apiUrl + api.admin + api.type.order + api.method.ordersPaging,
+      {
+        headers: this.setHeader(),
+        params: params
+      }
+    )
+  }
+  deleteOrder(id: string): Observable<ApiResponse<Order[]>> {
+    return this.httpService.delete<ApiResponse<Order[]>>(
+      api.apiUrl + api.type.order + api.method.delete + `/${id}`,
+      {
+        headers: this.setHeader(),
+        withCredentials: true
+      }
+    )
+  }
+  countCartItem():Number {
+    const orderDetailString: string = localStorage.getItem('orderDetail') || '[]';
+    const listOrderDetail: [] = JSON.parse(orderDetailString);
+    return listOrderDetail.length;
+  }
+  deleteManyOrders(ids: string[] = []): Observable<ApiResponse2<Order[]>> {
+    return this.httpService.delete<ApiResponse2<Order[]>>(api.apiUrl + api.admin + api.type.order + api.method.deleteOrders,
+      {
+        body: ids,
+        headers: this.setHeader(),
+        withCredentials: true
+      }
+    )
   }
 }

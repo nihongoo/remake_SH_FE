@@ -1,0 +1,30 @@
+.click-btn {
+    cursor: pointer;
+}
+
+.data {
+    position: relative;
+}
+
+::ng-deep .mat-mdc-header-row {
+    position: sticky;
+    top: 0px;
+}
+
+.name-header {
+    align-self: center;
+}
+
+.group-btn {
+    display: flex;
+    flex-direction: column;
+
+    .click {
+        cursor: pointer;
+    }
+
+    .click:active {
+        border: black 1px solid;
+        border-radius: 5px
+    }
+}

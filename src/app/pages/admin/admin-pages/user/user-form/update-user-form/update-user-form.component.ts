@@ -1,0 +1,213 @@
+import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { UserService } from '../../../../../../../shared/services/user/user.service';
+import { Subject } from 'rxjs';
+import { UserManage } from '../../../../../../../shared/interfaces/user.interface';
+import {
+  NZ_MODAL_DATA,
+  NzModalModule,
+  NzModalRef,
+  NzModalService,
+} from 'ng-zorro-antd/modal';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzSelectModule } from 'ng-zorro-antd/select';
+import { NzInputModule } from 'ng-zorro-antd/input';
+import { report } from '../../../../../../../shared/report';
+import { ToasterService } from '../../../../../../toastr/toaster.service';
+import { NzTabsModule } from 'ng-zorro-antd/tabs';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+
+@Component({
+  selector: 'app-update-user-form',
+  standalone: true,
+  imports: [
+    MatButtonModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    FormsModule,
+    ReactiveFormsModule,
+    NzModalModule,
+    NzInputModule,
+    NzSelectModule,
+    NzButtonModule,
+    NzTabsModule,
+    NzIconModule
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './update-user-form.component.html',
+  styleUrl: './update-user-form.component.scss',
+})
+export class UpdateUserFormComponent {
+  constructor(
+    @Inject(NZ_MODAL_DATA) public data: any,
+    private userService: UserService,
+    private modal: NzModalRef,
+    private toastrService: ToasterService,
+  ) {}
+  private destroy$ = new Subject<void>();
+  user?: UserManage;
+  passwordVisible = false;
+
+  readonly roles = [
+    { label: 'Quản lý', value: 'MANAGE' },
+    { label: 'Nhân viên', value: 'STAFF' },
+    { label: 'Bếp', value: 'KITCHEN' },
+  ];
+  formPartial = new FormGroup({
+    name: new FormControl('', [Validators.required, Validators.nullValidator]),
+    email: new FormControl('', [
+      Validators.required,
+      Validators.email,
+      Validators.nullValidator,
+    ]),
+    phoneNumber: new FormControl('', [
+      Validators.required,
+      Validators.nullValidator,
+    ]),
+  });
+  formPassword = new FormGroup(
+    {
+      password: new FormControl('', [
+        Validators.required,
+        Validators.nullValidator,
+      ]),
+      passwordCheck: new FormControl('', [
+        Validators.required,
+        Validators.nullValidator,
+      ]),
+    },
+    { validators: this.passwordMatchValidator() },
+  );
+  formRole = new FormGroup({
+    role: new FormControl('', [Validators.required, Validators.nullValidator]),
+  });
+  ngOnInit(): void {
+    this.user = this.data.user;
+    console.log(this.data);
+
+    this.formPartial.patchValue({
+      name: this.user?.name,
+      email: this.user?.email,
+      phoneNumber: this.user?.phoneNumber,
+    });
+
+    this.formPassword.patchValue({
+      password: '',
+      passwordCheck: '',
+    });
+    this.formRole.patchValue({
+      role: this.user?.role,
+    });
+  }
+  handlePartialUpdate() {
+    // console.log(this.form.value);
+
+    if (this.formPartial.invalid) {
+      this.formPartial.markAllAsTouched();
+      return;
+    }
+
+    const name = this.formPartial.value.name;
+    const email = this.user?.email;
+    const phoneNumber = this.formPartial.value.phoneNumber;
+
+    this.userService
+      .updatePartial(this.data.user.id, {
+        name,
+        email,
+        phoneNumber,
+      })
+      .subscribe((res) => {
+        console.log(res);
+        if (res.statusCode === 'SUCCESS') {
+          this.toastrService.success(
+            report.type.success,
+            report.message.addToList_success,
+          );
+          this.modal.close(res.data);
+        }
+      });
+  }
+  handlePasswordUpdate() {
+    // console.log(this.form.value);
+
+    if (this.formPartial.invalid) {
+      this.formPartial.markAllAsTouched();
+      return;
+    }
+
+    const password = this.formPassword.value.password;
+    if (!password) {
+      return;
+    }
+    this.userService
+      .updatePassword(this.data.user.id, password)
+      .subscribe((res) => {
+        console.log(res);
+        if (res.statusCode === 'SUCCESS') {
+          this.toastrService.success(
+            report.type.success,
+            report.message.addToList_success,
+          );
+          this.modal.close(res.data);
+        }
+      });
+  }
+  handleRoleUpdate() {
+    // console.log(this.form.value);
+
+    if (this.formRole.invalid) {
+      this.formRole.markAllAsTouched();
+      return;
+    }
+
+    const role = this.formRole.value.role;
+    if (!role) {
+      return;
+    }
+    this.userService.updateRole(this.data.user.id, role).subscribe((res) => {
+      console.log(res);
+      if (res.statusCode === 'SUCCESS') {
+        this.toastrService.success(
+          report.type.success,
+          report.message.addToList_success,
+        );
+        this.modal.close(res.data);
+      }
+    });
+  }
+  close(): void {
+    this.modal.close();
+  }
+
+  passwordMatchValidator(): ValidatorFn {
+    return (formGroup: AbstractControl): ValidationErrors | null => {
+      const password = formGroup.get('password')?.value;
+      const passwordCheck = formGroup.get('passwordCheck')?.value;
+
+      if (password !== passwordCheck) {
+        return { passwordMismatch: true };
+      }
+      return null;
+    };
+  }
+  blur(input: HTMLInputElement) {
+    input.blur();
+  }
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+}

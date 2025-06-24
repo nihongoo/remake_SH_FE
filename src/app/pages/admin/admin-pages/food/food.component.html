@@ -1,0 +1,53 @@
+<div class="action-bar justify-content-start mt-2 py-2">
+  <button nz-button nzType="primary" (click)="openAddForm()">
+      <span nz-icon nzType="plus" nzTheme="outline" ></span>
+      Tạo mới
+  </button>
+</div>
+<div class="food-page">
+  <div class="filter-bar justify-content-between">
+    <app-filter-bar
+      [haveInput]="true"
+      [listRadio]="listRadio"
+      [haveExpand]="true"
+      [haveListChecked]="listChecked.length > 0"
+      [titleSelection]="'Cập nhật trạng thái'"
+      (name)="handleSetName($event)"
+      (data)="handSetRadioData($event)"
+      (updateMany)="openUpdateManyForm()"
+      (deleteMany)="deleteMany()"
+      class="w-100"
+    >
+    </app-filter-bar>
+  </div>
+     
+  <div class="data">
+    <app-food-data
+      [done]="done"
+      [listProduct]="listProduct"
+      (refreshData)="getProductsPaging()"
+      (sortData)="handleSetDirection($event)"
+      (listChecked)="handleUpdate($event)"
+    ></app-food-data>
+  </div>
+  <div class="paginator">
+    <nz-pagination
+      [nzPageIndex]="currPage"
+      [nzTotal]="total"
+      nzShowSizeChanger
+      [nzPageSize]="pageSize"
+      [(nzPageIndex)]="currPage"
+      [(nzPageSize)]="pageSize"
+      [nzPageSizeOptions]="[5, 10, 25, 50, 100]"
+      (nzPageIndexChange)="getProductsPaging()"
+      (nzPageSizeChange)="getProductsPaging()"
+    >
+    </nz-pagination>
+  </div>
+</div>
+
+<app-food-update-many
+  [isVisible]="isVisible"
+  (close)="openUpdateManyForm()"
+  (update)="handleUpdateMany($event)"
+></app-food-update-many>

@@ -1,5 +1,6 @@
 import { ApiResponse } from '../interface';
-import { TableCategoryType, TableStatusType } from '../types/table.type';
+import { TableStatusType } from '../types/table.type';
+import { TableCategory } from './table-category.interface';
 
 export interface Table {
   id: string;
@@ -7,10 +8,14 @@ export interface Table {
   categoryId: string;
   status: TableStatusType;
 }
-
-export interface TableResponse extends ApiResponse {
-  data: Table;
+export interface TableWithTableCategory {
+  id: string;
+  name: string;
+  status: string;
+  category: TableCategory;
 }
+
+
 
 export interface TableBodyData {
   id: string;

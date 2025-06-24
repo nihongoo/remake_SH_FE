@@ -32,6 +32,7 @@ export class MenuComponent {
     name_en: '',
     name_vn: '',
     destination: undefined,
+    index: 0,
   };
 
   @Output() selectProductEvent = new EventEmitter<Product>();
@@ -46,7 +47,7 @@ export class MenuComponent {
     if (orderId && tableId) {
       this.orderService.getOneOrderByTableId(tableId).subscribe(
         (res) => {
-          if (res.data === null) {
+          if (res.errors) {
             this.toastr.info(report.type.info, report.message.qrScan)
             localStorage.removeItem('orderId');
             localStorage.removeItem('tableId');

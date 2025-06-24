@@ -1,0 +1,26 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzTitle="Cập nhật trạng thái"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+  [nzOkText]="'Cập nhật trạng thái'"
+>
+  <ng-container *nzModalContent>
+    <form nz-form [formGroup]="validateForm">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzFor="email">Trạng thái</nz-form-label>
+        <nz-form-control nzErrorTip="Vui lòng điền đầy đủ thông tin">
+          <nz-input-group>
+            <nz-select formControlName="status" nzPlaceHolder="Nhập trạng thái">
+              <nz-option [nzValue]="true" nzLabel="Sẵn sàng"></nz-option>
+              <nz-option
+                [nzValue]="false"
+                nzLabel="Hết nguyên liệu"
+              ></nz-option>
+            </nz-select>
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-container>
+</nz-modal>

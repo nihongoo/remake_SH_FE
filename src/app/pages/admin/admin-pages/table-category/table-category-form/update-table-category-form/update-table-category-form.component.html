@@ -1,0 +1,41 @@
+<form [formGroup]="form">
+  <label class="w-100 py-2">
+    Name:
+    <input
+      nz-input
+      formControlName="name"
+      [placeholder]="tableCategories?.name"
+    />
+    @if (form.get("name")?.touched && form.get("name")?.invalid) {
+      <small class="text-danger">Không được để trống</small>
+    }
+  </label>
+  <label class="w-50 py-2">
+                Cấp độ
+                <span class="text-danger">*</span>
+                <input nz-input type="number" formControlName="level" placeholder="tableCategories.level">
+                @if (form.get('level')?.touched&&form.get('level')?.invalid) {
+                @if (form.get('level')?.errors?.['required']) {
+                <small class="text-danger">
+                    Không được để trống
+                </small>
+                }
+                @if (form.get('level')?.errors?.['min']) {
+                <small class="text-danger">
+                    Cấp độ phải lớn hơn 0
+                </small>
+                }
+                }
+  </label>
+  <div class="d-flex justify-content-end gap-3 py-2 mt-2">
+    <button (click)="close()" nz-button nzType="default">Hủy</button>
+    <button
+      (click)="handleClick()"
+      [disabled]="form.invalid"
+      nzType="primary"
+      nz-button
+    >
+      Cập nhật
+    </button>
+  </div>
+</form>

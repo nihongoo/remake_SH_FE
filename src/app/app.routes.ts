@@ -8,6 +8,15 @@ import { RegisterComponent } from './pages/register/register.component';
 import { StaffOrderComponent } from './pages/staff/staff-order/staff-order.component';
 import { BillComponent } from './pages/staff/staff-order/bill/bill.component';
 import { KitchenComponent } from './pages/kitchen/kitchen.component';
+import { AdminComponent } from './pages/admin/admin.component';
+import { OrderComponent } from './pages/admin/admin-pages/order/order.component';
+import { FoodComponent } from './pages/admin/admin-pages/food/food.component';
+import { TableCategoryComponent } from './pages/admin/admin-pages/table-category/table-category.component';
+import { TableComponent } from './pages/admin/admin-pages/table/table.component';
+import { CategoryComponent } from './pages/admin/admin-pages/category/category.component';
+import { UserComponent } from './pages/admin/admin-pages/user/user.component';
+import { AdminGuardService } from '../shared/services/guard-route/admin/admin-guard.service';
+import { DashboardComponent } from './pages/admin/admin-pages/dashboard/dashboard.component';
 
 export const routes: Routes = [
   {
@@ -25,6 +34,8 @@ export const routes: Routes = [
   {
     path: 'staff',
     component: StaffComponent,
+    canActivate: [AdminGuardService],
+    data: { role: 'STAFF' },
     children: [
       {
         path: '',
@@ -45,14 +56,57 @@ export const routes: Routes = [
       },
     ],
   },
-  {
-    path: 'register',
-    component: RegisterComponent,
-  },
+  // {
+  //   path: 'register',
+  //   component: RegisterComponent,
+  // },
 
   {
     path: 'kitchen',
     component: KitchenComponent,
+    canActivate: [AdminGuardService],
+    data: { role: 'KITCHEN' },
+  },
+  {
+    path: 'admin',
+    component: AdminComponent,
+    canActivate: [AdminGuardService],
+    data: {role: 'MANAGE'},
+    children: [
+      {
+        path: 'order',
+        component: OrderComponent,
+      },
+      {
+        path: 'food',
+        component: FoodComponent,
+      },
+      {
+        path: 'table-category',
+        component: TableCategoryComponent,
+      },
+      {
+        path: "table",
+        component: TableComponent
+      },
+      {
+        path: "food-category",
+        component: CategoryComponent
+      },
+      {
+        path: 'user',
+        component: UserComponent
+      },
+      {
+        path: '',
+        redirectTo: 'home',
+        pathMatch: 'full',
+      },
+      {
+        path: 'home',
+        component: DashboardComponent
+      }
+    ]
   },
   {
     path: ':tableId',

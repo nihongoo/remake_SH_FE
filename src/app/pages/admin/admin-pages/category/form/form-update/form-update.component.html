@@ -1,0 +1,43 @@
+<!-- <mat-dialog-content>
+  <h6>Chi tiết</h6>
+  <div class="form">
+    <mat-form-field>
+      <mat-label>Tên(VN)</mat-label>
+      <input matInput type="text" [(ngModel)]="name_vn" (blur)="validate()" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Tên(EN)</mat-label>
+      <input matInput type="text" [(ngModel)]="name_en" (blur)="validate()" />
+    </mat-form-field>
+    @if (invalid) {
+      <span class="text-danger">*Vui lòng điền đầy đủ thông tin</span>
+    }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="d-flex gap-1">
+  <button class="btn btn-danger" (click)="deleteCategory(category.id)">Xóa</button>
+  <button class="btn btn-info" (click)="updateCategory()" [disabled]="invalid">sửa</button>
+</mat-dialog-actions> -->
+<form action="">
+  <label for="name_vn">Tên danh mục(VN):</label>
+  <input
+    nz-input
+    placeholder="Tên danh mục(VN)"
+    [(ngModel)]="name_vn"
+    type="text"
+    id="name_vn"
+    [ngModelOptions]="{ standalone: true }"
+  />
+  <label for="name_vn">Tên danh mục(EN):</label>
+  <input
+    nz-input
+    placeholder="Tên danh mục(EN)"
+    [(ngModel)]="name_en"
+    type="text"
+    id="name_en"
+    [ngModelOptions]="{ standalone: true }"
+  />
+  <div class="mt-1 w-100 d-flex justify-content-end">
+    <button nz-button nzType="primary" (click)="updateCategory()">Cập nhật</button>
+  </div>
+</form>

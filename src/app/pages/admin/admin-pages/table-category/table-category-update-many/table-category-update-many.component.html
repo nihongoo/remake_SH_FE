@@ -1,0 +1,24 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzTitle="Cập nhật cấp bậc"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+  [nzOkText]="'Cập nhật'"
+>
+  <ng-container *nzModalContent>
+    <form nz-form [formGroup]="validateForm">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzFor="level">Cấp bậc</nz-form-label>
+        <nz-form-control nzErrorTip="Vui lòng điền đầy đủ thông tin">
+          <nz-input-number
+            style="width: 100%"
+            formControlName="level"
+            nzMin="1"
+            nzMax="100"
+            nzPlaceHolder="Nhập cấp bậc"
+          ></nz-input-number>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-container>
+</nz-modal>

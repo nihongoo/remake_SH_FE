@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Mali&display=swap&subset=vietnamese');
 .container {
   color: white;
   display: flex;
@@ -28,6 +29,7 @@
 
 .group {
   padding: 10px 20px;
+  
 }
 
 .header {
@@ -53,9 +55,15 @@
   font-weight: 800;
 }
 
+.menu-sub-group{
+  font-family: 'Mali',sans-serif;
+}
+
 img {
   width: 100%;
 }
+
+
 
 @media (min-width: 768px) {
   .container {

@@ -3,9 +3,9 @@
     <mat-card-title class="title"
       ><b>
         @if (language==='VN') {
-          {{ orderDetail.product.name_vn }}
+          {{ orderDetail.productNameVn }}
         }@else {
-          {{ orderDetail.product.name_en }}
+          {{ orderDetail.productNameEn }}
         }
       </b>
       @if (orderDetail.note && orderDetail.note !== "") {

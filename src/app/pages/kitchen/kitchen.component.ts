@@ -27,15 +27,17 @@ export class KitchenComponent implements OnInit, OnDestroy {
     private webSocketService: WebsocketService,
   ) {}
   ngOnInit(): void {
-    this.userService.getCurrentUser().subscribe(
+    this.userService.getCurrentUser()
+      .pipe()
+      .subscribe(
       (res) => {
+        if (res.errors) {
+          this.router.navigate(['/']);
+        }
         if (res.data.role === 'STAFF') {
           this.router.navigate(['/staff']);
         }
-      },
-      (err) => {
-        this.router.navigate(['/']);
-      },
+      }
     );
     this.getAllOrderDetailByStatus();
     this.webSocketService.onMessage().subscribe(message => {
@@ -47,6 +49,8 @@ export class KitchenComponent implements OnInit, OnDestroy {
 
   getAllOrderDetailByStatus() {
     this.orderService.getAllOrderDetailByStatus().subscribe((res) => {
+      console.log(res);
+      
       const orderDetailList: OrderDetailGroupBy[] = [];
       const kitchen = res.data
         .filter((f) => f.destination === 'KITCHEN')
@@ -54,7 +58,7 @@ export class KitchenComponent implements OnInit, OnDestroy {
       from(kitchen)
         .pipe(
           groupBy(
-            (orderDetail) => orderDetail.product.name_vn,
+            (orderDetail) => orderDetail.productNameVn,
             (orderDetail) => orderDetail,
           ),
           mergeMap((group) => zip(of(group.key), group.pipe(toArray()))),
@@ -74,6 +78,8 @@ export class KitchenComponent implements OnInit, OnDestroy {
       this.orderDetailListGroupBy = orderDetailList.sort(
         (a, b) => parseInt(a.time) - parseInt(b.time),
       );
+      console.log("test: ", orderDetailList);
+      
     });
   }
   handleRefresh(orderDetail: OrderDetail) {

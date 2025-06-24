@@ -1,0 +1,59 @@
+
+<form action="">
+  <label for="name_vn">Tên danh mục(VN):</label>
+  <input
+    nz-input
+    placeholder="Tên danh mục(VN)"
+    [(ngModel)]="name_vn"
+    type="text"
+    id="name_vn"
+    [ngModelOptions]="{ standalone: true }"
+  />
+  <label for="name_vn">Tên danh mục(EN):</label>
+  <input
+    nz-input
+    placeholder="Tên danh mục(EN)"
+    [(ngModel)]="name_en"
+    type="text"
+    id="name_en"
+    [ngModelOptions]="{ standalone: true }"
+  />
+  <div class="d-flex">
+    <div>
+      <label for="category">Danh mục lớn:</label>
+      <nz-input-group>
+        <nz-select
+          [(ngModel)]="parentId"
+          [ngModelOptions]="{ standalone: true }"
+          id="category"
+          nzPlaceHolder="Danh mục"
+          nzAllowClear
+          [nzDisabled]="destination"
+        >
+          @for (item of parentCategory; track item.id) {
+            <nz-option [nzValue]="item.id" [nzLabel]="item.name_vn"></nz-option>
+          }
+        </nz-select>
+      </nz-input-group>
+    </div>
+    <div>
+      <label for="destination">Nơi nhận:</label>
+      <nz-input-group>
+        <nz-select
+          [(ngModel)]="destination"
+          [ngModelOptions]="{ standalone: true }"
+          id="destination"
+          nzPlaceHolder="Nơi nhận"
+          nzAllowClear
+          [nzDisabled]="parentId"
+        >
+          <nz-option nzValue="STAFF" nzLabel="Nhân viên"></nz-option>
+          <nz-option nzValue="KITCHEN" nzLabel="Bếp"></nz-option>
+        </nz-select>
+      </nz-input-group>
+    </div>
+  </div>
+  <div class="w-100 d-flex justify-content-end">
+    <button nz-button nzType="primary" (click)="addCategory()">Thêm</button>
+  </div>
+</form>

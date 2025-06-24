@@ -1,0 +1,55 @@
+<div class="action-bar justify-content-start mt-2 py-2">
+    <button nz-button nzType="primary" (click)="openAddForm()">
+        <span nz-icon nzType="plus" nzTheme="outline" ></span>
+        Tạo mới
+    </button>
+</div>
+<div class="user-page">
+    <div class="filter-bar justify-content-between">
+        <app-filter-bar 
+            [haveInput]="true"
+            [listRadio]="listRadio"
+            [haveExpand]="true"
+            [haveListChecked]="listChecked.length > 0"
+            [titleSelection]="'Cập nhật vai trò'"
+            (name)="handleSetName($event)"
+            (data)="handleSetRole($event)"
+            (updateMany)="openUpdateManyForm()"
+            (deleteMany)="deleteMany()"
+            class="w-100"
+        ></app-filter-bar>
+    </div>
+  
+    <div class="data ">
+        <app-user-data 
+            [listUser]="listUser" 
+            [done]="done"
+            (refreshData)="getUsersPaging()"
+            (sortData)="handleSetDirection($event)"
+            (listChecked)="handleUpdate($event)"
+        ></app-user-data>
+    </div>
+ 
+    <div class="paginator">
+        <nz-pagination
+            [nzPageIndex]="currPage" 
+            [nzTotal]="total" 
+            nzShowSizeChanger 
+            [nzPageSize]="pageSize" 
+            [(nzPageIndex)]="currPage" 
+            [(nzPageSize)]="pageSize"
+            [nzPageSizeOptions]="[5,10,25,50,100]"
+            (nzPageIndexChange)="handlePage()"
+            (nzPageSizeChange)="handlePage()"
+            
+        >
+        </nz-pagination>
+    </div>
+</div>
+
+<app-user-update-many
+[isVisible]="isVisible"
+(close)="openUpdateManyForm()"
+(update)="handleUpdateMany($event)"
+>
+</app-user-update-many>

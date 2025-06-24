@@ -1,0 +1,75 @@
+.user-page {
+    height: 100%;
+    position: relative;
+
+    .filter-bar {
+        display: flex;
+        gap: 5px;
+        position: sticky;
+        top: 0;
+        background-color: white;
+
+        .select {
+            border-radius: 5px;
+        }
+
+        .nav-btn {
+            background-color: rgb(5, 75, 215);
+            color: white;
+        }
+
+        .sortDirection {
+            height: 56px;
+            display: flex;
+            flex-wrap: nowrap;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+
+            .up-down {
+                cursor: pointer;
+                font-weight: 800;
+                height: 100%;
+                border: black 1px solid;
+                width: fit-content;
+                max-height: fit-content;
+                padding: 0px 9px;
+                border-radius: 5px;
+            }
+
+            .active {
+                background-color: rgb(44, 134, 243);
+                color: white;
+            }
+        }
+    }
+
+    .paginator {
+        display: flex;
+        justify-content: end;
+    }
+
+    .circle-btn {
+        position: fixed;
+        cursor: pointer;
+        bottom: 10px;
+    }
+
+    .circle-btn:active {
+        height: 60px;
+        width: 60px;
+    }
+
+}
+.action-bar {
+    display: flex;
+    gap: 5px;
+    position: sticky;
+    top: 0;
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

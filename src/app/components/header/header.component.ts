@@ -3,12 +3,18 @@ import {
   DoCheck,
   OnInit
 } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { HeaderNavbarCardComponent } from './header-navbar-card/header-navbar-card.component';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatButtonModule } from '@angular/material/button';
 import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
 import { HeaderMessageComponent } from './header-message/header-message.component';
+import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+import { UserService } from '../../../shared/services/user/user.service';
+import { OrderService } from '../../../shared/services/order/order.service';
+import { OrderDetail2 } from '../../../shared/interfaces/order.interface';
 
 @Component({
   selector: 'app-header',
@@ -18,16 +24,33 @@ import { HeaderMessageComponent } from './header-message/header-message.componen
     HeaderNavbarCardComponent,
     MatButtonModule,
     MatMenuModule,
-    HeaderMessageComponent
+    HeaderMessageComponent,
+    NzDropDownModule,
+    NzButtonModule,
+    NzIconModule
   ],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent implements OnInit, DoCheck {
-  constructor(private webSocketService: WebsocketService
+logout() {
+  this.userService.logout().subscribe(
+    res => {
+      localStorage.removeItem('role');
+      localStorage.removeItem('token');
+      this.router.navigate(['/']);
+    }
+  )
+}
+  constructor(
+    private webSocketService: WebsocketService,
+    private userService: UserService,
+    public orderService: OrderService,
+    private router: Router
   ) { }
+  list = localStorage.getItem('orderDetail');
   role = '';
-  orderDetail: any[] = [];
+  orderDetail: OrderDetail2[] = [];
   orderDetailNumber: number = 0;
   numberOrder: number = 0;
   listFuction: any = [];
@@ -60,6 +83,13 @@ export class HeaderComponent implements OnInit, DoCheck {
   ];
 
   kitchenFuction = [
+    {
+      id: 1,
+      name: 'Đăng xuất',
+      className: 'bi bi-person-fill',
+    },
+  ];
+  manageFuction = [
     {
       id: 1,
       name: 'Đăng xuất',
@@ -106,6 +136,8 @@ export class HeaderComponent implements OnInit, DoCheck {
       }
       if (messageSub[0] === "DONE"&&role === "STAFF") {
         audio.play();
+        console.log(messageSub);
+        
         const orderDetail = JSON.parse(messageSub[2]);
         const messageHeader: any = { ...orderDetail, time: messageSub[1] }
         this.message.push(messageHeader);
@@ -121,20 +153,23 @@ export class HeaderComponent implements OnInit, DoCheck {
 
 
   ngDoCheck(): void {
-    const orderDetailString = localStorage.getItem('orderDetail') || '[]';
+    // const orderDetailString = localStorage.getItem('orderDetail') || '[]';
     const role = localStorage.getItem('role') || '';
     this.role = role;
-    this.orderDetail = JSON.parse(orderDetailString);
-    let detailNumber = 0;
-    this.orderDetail.map((f) => detailNumber++);
-    this.orderDetailNumber = detailNumber;
+    // this.orderDetail = JSON.parse(orderDetailString);
+    // let detailNumber = 0;
+    // this.orderDetail.map((f) => detailNumber++);
+    // this.orderDetailNumber = detailNumber;
     if (role === 'STAFF') {
       this.listFuction = this.staffFuction;
     }
     if (role === 'KITCHEN') {
       this.listFuction = this.kitchenFuction;
     }
-    if (role !== 'STAFF' && role !== 'KITCHEN') {
+    if (role === 'MANAGE') {
+      this.listFuction = this.manageFuction;
+    }
+    if (role !== 'STAFF' && role !== 'KITCHEN' && role !== 'MANAGE') {
       this.listFuction = this.homeFuction;
     }
   }
@@ -148,6 +183,8 @@ export class HeaderComponent implements OnInit, DoCheck {
 
   onDropdownChange(value: string) {
     this.language = value;
+    localStorage.setItem('language', this.language);
+    window.location.reload();
     localStorage.setItem('language', this.language);
     window.location.reload();
   }
