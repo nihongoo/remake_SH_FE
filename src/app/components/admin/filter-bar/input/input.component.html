@@ -1,0 +1,19 @@
+<form class="input-form" nz-tooltip nzTooltipTitle="Tìm kiếm">
+  <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton" [nzSuffix]="inputClearTpl">
+    <input type="text" nz-input placeholder="Tìm kiếm" [(ngModel)]="name" [ngModelOptions]="{standalone: true}"/>
+  </nz-input-group>
+  <ng-template #inputClearTpl>
+    @if (name !== '') {
+      <span
+        nz-icon
+        class="ant-input-clear-icon"
+        nzTheme="fill"
+        nzType="close-circle"
+        (click)="reset()"
+      ></span>
+    }
+  </ng-template>
+  <ng-template #suffixIconButton>
+    <button nz-button nzType="primary" (click)="search()" nzSearch><span nz-icon nzType="search"></span></button>
+  </ng-template>
+</form>

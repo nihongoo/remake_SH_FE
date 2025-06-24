@@ -88,7 +88,7 @@ export class StaffTableComponent implements OnInit, OnDestroy {
   handleTableOnClick(table: Tables) {
     this.orderService.getOneOrderByTableId(table.id).subscribe(
       (res) => {
-        if (res.data !== null) {
+        if (!res.errors) {
           this.order = res.data;
           const ref = this.bottomSheet.open(TableModalComponent, {
             data: this.order,

@@ -30,10 +30,10 @@ export class StaffTableCardComponent implements OnInit, OnDestroy {
     this.webSocketService.onMessage().subscribe(message => {
       console.log("Recive message websocket");
       if (this.status === "SET") {
-        this.orderService.getOrderByTableId(this.id).subscribe(
+        this.orderService.getOneOrderByTableId(this.id).subscribe(
           (res) => {
-            if (res.data !== null) {
-              this.getAndCheckOrderDetail(res.data[0].id);
+            if (!res.errors) {
+              this.getAndCheckOrderDetail(res.data.id);
             }
           },
           (err) => {
@@ -45,7 +45,7 @@ export class StaffTableCardComponent implements OnInit, OnDestroy {
     if (this.status === 'SET') {
       this.orderService.getOrderByTableId(this.id).subscribe(
         (res) => {
-          if (res.data !== null) {
+          if (!res.errors) {
             this.getAndCheckOrderDetail(res.data[0].id);
           }
         },

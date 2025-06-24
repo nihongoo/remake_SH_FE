@@ -6,9 +6,7 @@ export interface Background {
   name: string;
 }
 
-export interface CategoryTableResponse extends ApiResponse {
-  data: CategoryTable[];
-}
+
 
 export interface CategoryTable {
   id: string;
@@ -30,29 +28,45 @@ export interface RegisterForm {
   role: string;
 }
 
-export interface ResponseLogin extends ApiResponse {
-  data: {
-    user: {
-      type: string;
-      id: string;
-      name: '';
-      role: '';
-    };
-    access_token: string;
+export interface ResponseLogin {
+  user: {
+    type: string;
+    id: string;
+    name: '';
+    role: '';
   };
+  access_token: string;
+
 }
 
-export interface ResponseRegister extends ApiResponse {
-  data: RegisterForm[];
-}
 
-export interface ApiResponse {
-  statuscode: number;
+export interface ApiResponse<T> {
+  errors?: string[];
   message: string;
   meta: any;
+  statusCode: string;
+  data: T
 }
 
 export interface Report {
   en: string;
   vn: string;
+}
+
+export interface ISelect {
+  value: string;
+  name: string;
+  col?: string;
+}
+
+export interface ApiResponse2<T> {
+  errors?: string[];
+  message: string;
+  meta: any;
+  statusCode: string;
+  data: {
+    success: number;
+    failed: number;
+    data: T;
+  }
 }

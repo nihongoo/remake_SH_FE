@@ -1,0 +1,19 @@
+.filter {
+    padding: 0px;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+
+    .upper {
+        display: flex;
+        padding: 5px;
+    }
+
+    .find {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        .input{
+            width: 100%;
+            min-width: 250px;
+        }
+    }
+}

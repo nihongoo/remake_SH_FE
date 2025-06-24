@@ -1,0 +1,26 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzTitle="Cập nhật nơi nhận"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+  [nzOkText]="'Cập nhật'"
+>
+  <ng-container *nzModalContent>
+    <form nz-form [formGroup]="validateForm">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzFor="email">Nơi nhận</nz-form-label>
+        <nz-form-control nzErrorTip="Vui lòng điền đầy đủ thông tin">
+          <nz-input-group>
+            <nz-select
+              formControlName="destination"
+              nzPlaceHolder="Nhập nơi nhận"
+            >
+              <nz-option [nzValue]="'STAFF'" nzLabel="Nhân viên"></nz-option>
+              <nz-option [nzValue]="'KITCHEN'" nzLabel="Bếp"></nz-option>
+            </nz-select>
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-container>
+</nz-modal>

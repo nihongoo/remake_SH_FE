@@ -11,6 +11,7 @@ import {
   Order,
   OrderBodyData,
   OrderDetail,
+  OrderDetail2,
   OrderDetailBodyData,
 } from '../../../../shared/interfaces/order.interface';
 import { DatePipe } from '@angular/common';
@@ -27,7 +28,7 @@ import { OrderService } from '../../../../shared/services/order/order.service';
   styleUrl: './bill-detail.component.scss',
 })
 export class BillDetailComponent implements OnChanges {
-  updateOrderDetail?: OrderDetail;
+  updateOrderDetail?: OrderDetail2;
   isOpen = false;
   
   @Output() reloadOrder = new EventEmitter();
@@ -42,7 +43,7 @@ export class BillDetailComponent implements OnChanges {
   @Input() order?: Order;
   orderComplete = true;
   newFinalPrice = 0;
-  @Input() listOrderDetail: OrderDetail[] = [];
+  @Input() listOrderDetail: OrderDetail2[] = [];
   constructor(private orderService: OrderService) {}
   ngOnChanges(changes: SimpleChanges): void {
     if (!this.order) {
@@ -71,13 +72,13 @@ export class BillDetailComponent implements OnChanges {
   handleOpenModalSubmit() {
     this.openModalSubmit.emit();
   }
-  handleChangeTotalPrice(orderDetail: OrderDetail | undefined) {
+  handleChangeTotalPrice(orderDetail: OrderDetail2 | undefined) {
     if (!orderDetail) {
       return;
     }
-    const orderDetailUpdate: OrderDetailBodyData = {
+    const orderDetailUpdate: OrderDetail2 = {
       ...orderDetail,
-      productId: orderDetail.product.id,
+      productId: orderDetail.productId,
       totalPrice: this.newTotalPrice,
     };
     
@@ -107,10 +108,6 @@ export class BillDetailComponent implements OnChanges {
           });
         }
       });
-  }
-  handleOpenModal(orderDetail: OrderDetail) {
-    this.isOpen = true;
-    this.updateOrderDetail = orderDetail;
   }
   closeModal() {
     this.isOpen = false;

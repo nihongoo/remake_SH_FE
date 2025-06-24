@@ -1,0 +1,27 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  nzTitle="Cập nhật danh mục"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+  [nzOkText]="'Cập nhật'"
+>
+  <ng-container *nzModalContent>
+    <form nz-form [formGroup]="validateForm">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzFor="email">Danh mục</nz-form-label>
+        <nz-form-control nzErrorTip="Vui lòng điền đầy đủ thông tin">
+          <nz-input-group>
+            <nz-select formControlName="categoryId" nzPlaceHolder="Nhập danh mục">
+              @for (category of categories; track category.id) {
+                <nz-option
+                  [nzValue]="category.id"
+                  [nzLabel]="category.name"
+                ></nz-option>
+              }
+            </nz-select>
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </ng-container>
+</nz-modal>

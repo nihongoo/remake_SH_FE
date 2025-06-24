@@ -1,0 +1,116 @@
+<div class="dashboard">
+    <div class="row p-3 row-info">
+        <div class="col-md-6 row-info-col">
+            <div class="mx-auto w-100 h-100 category-list">
+                <div class="item-info w-100 min-h-80 d-flex justify-content-between">
+                    <div class="left-info">
+                        <div class="top-left" [countUp]="totalCount?.category || 0"></div>
+                        <div class="bottom-left">
+                            <button [routerLink]="['/admin/food-category']" matButton="outlined"
+                                class="nav-btn {{route==='food-category'&&'active'}}">
+                                Danh mục món ăn
+                                <div class="hover-icon">
+                                    <mat-icon>last_page</mat-icon>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="right-info">
+                        <mat-icon class="font-icon">fastfood</mat-icon>
+                    </div>
+                </div>
+                <div class="see-all w-100 min-h-20">
+                    <button [routerLink]="['/admin/food-category']" matButton="outlined"
+                        class="nav-btn {{route==='food-category'&&'active'}}">
+                        Xem thông tin
+                        <mat-icon>forward</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 row-info-col">
+            <div class="mx-auto w-100 h-100 product-list">
+                <div class="item-info w-100 min-h-80 d-flex justify-content-between">
+                    <div class="left-info">
+                        <div class="top-left" [countUp]="totalCount?.product || 0"></div>
+                        <div class="bottom-left">
+                            <button [routerLink]="['/admin/food']" matButton="outlined"
+                                class="nav-btn {{route==='food'&&'active'}}">
+                                Món ăn
+                                <div class="hover-icon">
+                                    <mat-icon>last_page</mat-icon>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="right-info">
+                        <mat-icon>restaurant</mat-icon>
+                    </div>
+                </div>
+                <div class="see-all w-100 min-h-20">
+                    <button [routerLink]="['/admin/food']" matButton="outlined"
+                        class="nav-btn {{route==='food'&&'active'}}">
+                        Xem thông tin
+                        <mat-icon>forward</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 row-info-col">
+            <div class="mx-auto w-100 h-100 table-category-list">
+                <div class="item-info w-100 min-h-80 d-flex justify-content-between">
+                    <div class="left-info">
+                        <div class="top-left" [countUp]="totalCount?.tableCategory || 0"></div>
+                        <div class="bottom-left">
+                            <button [routerLink]="['/admin/table-category']" matButton="outlined"
+                                class="nav-btn {{route==='table-category'&&'active'}}">
+                                Danh mục bàn
+                                <div class="hover-icon">
+                                    <mat-icon>last_page</mat-icon>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="right-info">
+                        <mat-icon>table_chart</mat-icon>
+                    </div>
+                </div>
+                <div class="see-all w-100 min-h-20">
+                    <button [routerLink]="['/admin/table-category']" matButton="outlined"
+                        class="nav-btn {{route==='table-category'&&'active'}}">
+                        Xem thông tin
+                        <mat-icon>forward</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 row-info-col">
+            <div class="mx-auto w-100 h-100 table-list">
+                <div class="item-info w-100 min-h-80 d-flex justify-content-between">
+                    <div class="left-info">
+                        <div class="top-left" [countUp]="totalCount?.table || 0"></div>
+                        <div class="bottom-left ">
+                            <button [routerLink]="['/admin/table']" matButton="outlined"
+                                class="nav-btn {{route==='table'&&'active'}}">
+                                Bàn
+                                <div class="hover-icon ">
+                                    <mat-icon>last_page</mat-icon>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="right-info">
+                        <mat-icon>table_restaurant</mat-icon>
+                    </div>
+                </div>
+                <div class="see-all w-100 min-h-20">
+                    <button [routerLink]="['/admin/table']" matButton="outlined"
+                        class="nav-btn {{route==='table'&&'active'}}">
+                        Xem thông tin
+                        <mat-icon>forward</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

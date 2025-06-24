@@ -1,0 +1,54 @@
+<div class="action-bar justify-content-start mt-2 py-2">
+  <button nz-button nzType="primary" (click)="openAddForm()">
+    <span nz-icon nzType="plus" nzTheme="outline"></span>
+    Tạo mới
+  </button>
+  <button nz-button nzType="primary" (click)="openDragAndDrop()">
+    <span nz-icon nzType="ordered-list" nzTheme="outline"></span>
+    Sắp xếp
+  </button>
+</div>
+<div class="category">
+  <div class="filter-bar">
+    <app-filter-bar
+      [haveInput]="true"
+      [haveExpand]="true"
+      [haveListChecked]="listChecked.length > 0"
+      [titleSelection]="'Cập nhật nơi nhận'"
+      (name)="setKeyword($event)"
+      (updateMany)="openUpdateManyForm()"
+      (deleteMany)="deleteMany()"
+      class="w-100"
+    >
+    </app-filter-bar>
+  </div>
+
+  <div class="category-data">
+    <app-category-data
+      [done]="done"
+      (refreshData)="getAllCategory()"
+      [listCategory]="listCategory"
+      (sortData)="setDirection($event)"
+      (listChecked)="handleUpdate($event)"
+    ></app-category-data>
+  </div>
+  <div class="paginator">
+    <nz-pagination
+      [nzPageIndex]="currPage"
+      [nzTotal]="total"
+      nzShowSizeChanger
+      [nzPageSize]="pageSize"
+      [(nzPageIndex)]="currPage"
+      [(nzPageSize)]="pageSize"
+      [nzPageSizeOptions]="[5, 10, 25, 50, 100]"
+      (nzPageIndexChange)="getCategoryPaging()"
+      (nzPageSizeChange)="getCategoryPaging()"
+    >
+    </nz-pagination>
+  </div>
+</div>
+<app-category-update-many
+  [isVisible]="isVisible"
+  (close)="openUpdateManyForm()"
+  (update)="handleUpdateMany($event)"
+></app-category-update-many>

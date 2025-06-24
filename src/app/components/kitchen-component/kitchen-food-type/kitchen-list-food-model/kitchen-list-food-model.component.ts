@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {
   OrderDetail,
+  OrderDetail2,
   OrderDetailBodyData,
 } from '../../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../../shared/services/order/order.service';
@@ -22,29 +23,14 @@ export class KitchenListFoodModelComponent implements OnInit {
 
   @Output() decreaseQuantity = new EventEmitter();
   @Output() refresh = new EventEmitter();
-  @Input() orderDetail: OrderDetail = {
+  @Input() orderDetail: OrderDetail2 = {
     id: '',
     orderId: '',
     quantity: 0,
-    product: {
-      id: '',
-      category: {
-        id: '',
-        name_en: '',
-        name_vn: '',
-        category: undefined,
-        destination: undefined,
-      },
-      name_en: '',
-      name_vn: '',
-      price: 0,
-      status: true,
-      description_en: '',
-      description_vn: '',
-      image: '',
-      unit: undefined,
-      weight: undefined,
-    },
+    productId: '',
+    productNameEn: '',
+    productNameVn: '',
+    productPrice:0,
     totalPrice: 0,
     discount: 0,
     note: undefined,
@@ -62,7 +48,10 @@ export class KitchenListFoodModelComponent implements OnInit {
     this.quantityNotDone = this.orderDetail.remaining || 0;
     console.log(this.quantityNotDone);
   }
-  handleSubmit(orderDetail: OrderDetail) {
+  handleSubmit(orderDetail: OrderDetail2) {
+    if (this.quantityNotDone<1) {
+      return;
+    }
     this.quantityNotDone--;
     this.decreaseQuantity.emit();
     let status:OrderDetailType = "PROCESSING";
@@ -70,17 +59,21 @@ export class KitchenListFoodModelComponent implements OnInit {
       status = "DONE"
     }
 
-    const orderDetailBodyData: OrderDetailBodyData = {
+    const orderDetailBodyData: OrderDetail2 = {
       id: orderDetail.id,
       orderId: orderDetail.orderId,
-      productId: orderDetail.product.id,
+      productId: orderDetail.productId,
       discount: orderDetail.discount,
       note: orderDetail.note,
       quantity: orderDetail.quantity,
       totalPrice: orderDetail.totalPrice,
       status: status,
       created_at: orderDetail.created_at,
-      remaining: this.quantityNotDone
+      remaining: this.quantityNotDone,
+      productNameEn: orderDetail.productNameEn,
+      productNameVn: orderDetail.productNameVn,
+      productPrice: orderDetail.productPrice,
+      destination: orderDetail.destination
     };
     this.orderService
       .updateOrderDetail(orderDetail.id, orderDetailBodyData)
@@ -90,7 +83,7 @@ export class KitchenListFoodModelComponent implements OnInit {
           this.orderService.getOderByIdObservable(orderDetail.orderId).subscribe(
             (res) => {
               const time = new Date(Date.now());
-              console.log("time",time);
+              console.log("table",res);
               const modifyOrderDetail = {...orderDetail,table_name: res.data.table.name,time: time}
               const orderDetailString = JSON.stringify(modifyOrderDetail);
               

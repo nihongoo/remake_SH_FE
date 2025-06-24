@@ -6,13 +6,14 @@ import {
   Validators,
 } from '@angular/forms';
 import { UserService } from '../../../shared/services/user/user.service';
-import { JsonPipe } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ToasterService } from '../../toastr/toaster.service';
+import { report } from '../../../shared/report';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
@@ -20,7 +21,8 @@ export class LoginComponent implements OnInit {
   constructor(
     private readonly userService: UserService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toastr: ToasterService
   ) { }
   loginForm: FormGroup = new FormGroup({
     username: new FormControl('', [Validators.required, Validators.email]),
@@ -37,6 +39,10 @@ export class LoginComponent implements OnInit {
       });
       this.userService.login(loginForm.value).subscribe(
         (res) => {
+          if (res.errors) {
+            this.toastr.error(report.type.error, report.message.login_fail);
+            return;
+          }
           localStorage.setItem('token', res.data.access_token);
           this.userService.getCurrentUser().subscribe((res) => {
             localStorage.setItem('role', res.data.role);
@@ -44,18 +50,21 @@ export class LoginComponent implements OnInit {
               this.router.navigate(['staff']);
             } else if (res.data.role === 'KITCHEN') {
               this.router.navigate(['kitchen']);
+            } else if (res.data.role === 'MANAGE') {
+              this.router.navigate(['admin'])
             }
           });
-        },
-        (err) => {
-          console.log('denied');
-        },
+        }
       );
     }
   }
   handleSubmit() {
     this.userService.login(this.loginForm.value).subscribe(
       (res) => {
+        if (res.errors) {
+          this.toastr.info(report.type.info, report.message.login_fail);
+          return;
+        }
         localStorage.setItem('token', res.data.access_token);
         this.userService.getCurrentUser().subscribe((res) => {
           localStorage.setItem('role', res.data.role);
@@ -63,12 +72,14 @@ export class LoginComponent implements OnInit {
             this.router.navigate(['staff']);
           } else if (res.data.role === 'KITCHEN') {
             this.router.navigate(['kitchen']);
+          } else if (res.data.role === 'MANAGE') {
+            this.router.navigate(['admin'])
           }
         });
       },
       (err) => {
-        console.log('denied');
-      },
+        this.toastr.info(report.type.info, report.message.login_fail);
+      }
     );
   }
 }

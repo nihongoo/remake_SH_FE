@@ -1,0 +1,135 @@
+  
+<form [formGroup]="form">
+  <label class="w-100">
+    Tên món(EN):
+    <input
+      nz-input
+      formControlName="name_en"
+      type="text"
+      placeholder="Tên món(EN)"
+    />
+    @if (form.get("name_en")?.touched && form.get("name_en")?.invalid) {
+      <small class="text-danger">Tên món không hợp lệ hoặc để trống</small>
+    }
+  </label>
+  <label class="w-100">
+    Tên món(VN):
+    <input
+      nz-input
+      formControlName="name_vn"
+      type="text"
+      placeholder="Tên món(VN)"
+    />
+    @if (form.get("name_vn")?.touched && form.get("name_vn")?.invalid) {
+      <small class="text-danger">Tên món không hợp lệ hoặc để trống</small>
+    }
+  </label>
+
+  <div class="row my-2">
+    <div class="col-6">
+      <label class="w-100">
+        Mô tả(VN):
+        <textarea
+          nz-input
+          formControlName="description_vn"
+          type="text"
+          placeholder="Mô tả(VN)"
+          [nzAutosize]="{ minRows: 2, maxRows: 6 }"
+        >
+        </textarea>
+        @if (form.get("description_vn")?.touched && form.get("description_vn")?.invalid) {
+          <small class="text-danger">Tên món không hợp lệ hoặc để trống</small>
+        }
+      </label>
+    </div>
+    <div class="col-6">
+      <label class="w-100">
+        Mô tả(EN):
+        <textarea
+          nz-input
+          formControlName="description_en"
+          type="text"
+          placeholder="Mô tả(EN)"
+          [nzAutosize]="{ minRows: 2, maxRows: 6 }"
+        >
+        </textarea>
+        @if (form.get("description_en")?.touched && form.get("description_en")?.invalid) {
+          <small class="text-danger">Tên món không hợp lệ hoặc để trống</small>
+        }
+      </label>
+    </div>
+  </div>
+
+  <div class="row my-2">
+    <div class="col-4">
+      <label class="w-100">
+        Giá thành:
+        <input
+          nz-input
+          formControlName="price"
+          placeholder="Giá thành"
+          type="number"
+        />
+        @if (
+          form.get("price")?.touched && form.get("price")?.invalid
+        ) {
+          <small class="text-danger">Không được để trống</small>
+        }
+      </label>
+    </div>
+    <div class="col-4">
+      <label class="w-100">
+        Định lượng:
+        <input
+          nz-input
+          formControlName="unit"
+          placeholder="Định lượng"
+          type="number"
+        />
+        @if (
+          form.get("unit")?.touched && form.get("unit")?.invalid
+        ) {
+          <small class="text-danger">Không được để trống</small>
+        }
+      </label>
+    </div>
+    <div class="col-4">
+      <label class="w-100">
+        Đơn vị:
+        <input
+          nz-input
+          formControlName="weight"
+          placeholder="Đơn vị"
+          type="text"
+        />
+        @if (
+          form.get("weight")?.touched && form.get("weight")?.invalid
+        ) {
+          <small class="text-danger">Không được để trống</small>
+        }
+      </label>
+    </div>
+  </div>
+  <label class="w-100" for="category">
+    Danh mục: <br>
+    <nz-select formControlName="category" id="category">
+      @for (item of category; track item.id) {
+        <nz-option [nzValue]="item.id" [nzLabel]="item.name_vn"></nz-option>
+      }
+    </nz-select>
+  </label>
+
+  <div class="d-flex justify-content-end gap-3 py-2 mt-2">
+    <button (click)="close()" nz-button nzType="default">
+      Hủy
+    </button>
+    <button
+      (click)="handleSubmit()"
+      [disabled]="form.invalid"
+        nzType="primary"
+      nz-button
+    >
+      Thêm
+    </button>
+  </div>
+</form>

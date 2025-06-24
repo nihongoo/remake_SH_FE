@@ -1,0 +1,85 @@
+<div class="filter">
+  <div class="upper">    
+    <div class="find gap-1">
+      <app-input 
+        class="input"
+        (findName)="setName($event)" 
+        [hidden]="!haveInput"
+      ></app-input>
+      <app-date-picker
+        [hidden]="!haveDate"
+        (selectDateValue)="setDate($event)"
+      ></app-date-picker>
+      @for (item of listRadio; track $index) {
+        <app-radio
+          [listRadio]="item.data"
+          [name]="item.name"
+          [field]="item.field"
+          (radioValue)="handleSetRadioValue($event)"
+        ></app-radio>
+      }
+    </div>
+
+    <!-- <div class="no" [hidden]="!haveExpand">
+      <button
+        (click)="openExpand()"
+        class="btn text-info d-flex gap-1 align-self-center"
+      >
+        <span nz-icon nzType="more" nzTheme="outline"></span>
+      </button>
+    </div> -->
+  </div>
+
+  <div class="d-flex gap-2 mx-2 py-2">
+    @if (haveUpdateBtn && haveListChecked) {
+      <button
+        nz-button
+        nzType="primary"
+        (click)="handleUpdate()"
+      >
+        {{titleSelection}}
+      </button>
+    }
+    @if (haveListChecked) {
+      <button
+      nz-button
+      nzDanger
+      nzType="primary"
+      nz-popconfirm
+      nzPopconfirmTitle="Xác nhận xóa?"
+      nzPopconfirmPlacement="bottom"
+      (nzOnConfirm)="handleDelete()"
+    >
+      Xóa
+    </button>
+    }
+  </div>
+  <!-- <div class="expand">
+    <div class="radio">
+      @for (item of listRadio; track $index) {
+        <app-radio
+          [listRadio]="item.data"
+          [name]="item.name"
+          [field]="item.field"
+          (radioValue)="handleSetRadioValue($event)"
+          class="filter-check"
+        ></app-radio>
+      }
+    </div>
+  </div> -->
+</div>
+<!-- <mat-accordion>
+  <mat-expansion-panel [expanded]="isOpen">
+    <div [hidden]="!isOpen" class="row w-100 expand">
+        @for (item of listRadio; track $index) {
+            <app-radio 
+            [listRadio]="item.data" 
+            [name]="item.name"
+            [field]="item.field"
+            (radioValue)="handleSetRadioValue($event)"
+            class="col-6"
+            ></app-radio>
+        }
+    </div>
+  </mat-expansion-panel>
+</mat-accordion> -->

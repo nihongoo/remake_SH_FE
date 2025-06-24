@@ -1,0 +1,156 @@
+<nz-tabset>
+  <nz-tab nzTitle="Cập nhật thông tin cơ bản">
+    <form [formGroup]="formPartial">
+      <label class="w-100 py-2">
+        Email:
+        <input nz-input [placeholder]="user?.email" [disabled]="true" />
+        @if (
+          formPartial.get("email")?.touched && formPartial.get("email")?.invalid
+        ) {
+          <small class="text-danger">Email không hợp lệ hoặc để trống</small>
+        }
+      </label>
+      <label class="w-100">
+        Tên tài khoản:
+        <input nz-input formControlName="name" placeholder="Tên tài khoản" />
+        @if (
+          formPartial.get("name")?.touched && formPartial.get("name")?.invalid
+        ) {
+          <small class="text-danger">Không được để trống</small>
+        }
+      </label>
+
+      <div class="my-2">
+        <label class="w-100">
+          Số điện thoại:
+          <input
+            nz-input
+            formControlName="phoneNumber"
+            placeholder="Số điện thoại"
+          />
+          @if (
+            formPartial.get("phoneNumber")?.touched &&
+            formPartial.get("phoneNumber")?.invalid
+          ) {
+            <small class="text-danger">Không được để trống</small>
+          }
+        </label>
+      </div>
+
+      <div class="d-flex justify-content-end gap-3 py-2 mt-2">
+        <button (click)="close()" nz-button nzType="default">Hủy</button>
+        <button
+          (click)="handlePartialUpdate()"
+          [disabled]="formPartial.invalid"
+          nzType="primary"
+          nz-button
+        >
+          Cập nhật
+        </button>
+      </div>
+    </form>
+  </nz-tab>
+  <nz-tab nzTitle="Cập nhật mật khẩu">
+    <form [formGroup]="formPassword">
+      <div class="row my-2">
+        <div class="col-6">
+          <label class="w-100">
+            Mật khẩu:
+            <nz-input-group [nzSuffix]="suffixTemplate">
+              <input
+                [type]="passwordVisible ? 'text' : 'password'"
+                nz-input
+                formControlName="password"
+                type="password"
+                placeholder="Mật khẩu"
+              />
+            </nz-input-group>
+            <ng-template #suffixTemplate>
+              <span
+                nz-icon
+                class="ant-input-password-icon"
+                [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                (click)="passwordVisible = !passwordVisible"
+              ></span>
+            </ng-template>
+            @if (
+              formPassword.get("password")?.touched &&
+              formPassword.get("password")?.invalid
+            ) {
+              @if (formPassword.get("password")?.errors?.["required"]) {
+                <small class="text-danger">Không được để trống</small>
+              }
+            }
+          </label>
+        </div>
+        <div class="col-6">
+          <label class="w-100">
+            Nhập lại mật khẩu:
+            <nz-input-group [nzSuffix]="suffixTemplate">
+              <input
+                [type]="passwordVisible ? 'text' : 'password'"
+                nz-input
+                formControlName="passwordCheck"
+                type="password"
+                placeholder="Mật khẩu"
+              />
+            </nz-input-group>
+            <ng-template #suffixTemplate>
+              <span
+                nz-icon
+                class="ant-input-password-icon"
+                [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+                (click)="passwordVisible = !passwordVisible"
+              ></span>
+            </ng-template>
+            @if (
+              formPassword.hasError("passwordMismatch") &&
+              formPassword.get("passwordCheck")?.touched
+            ) {
+              <small class="text-danger">Mật khẩu không khớp nhau!</small>
+            }
+          </label>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end gap-3 py-2 mt-2">
+        <button (click)="close()" nz-button nzType="default">Hủy</button>
+        <button
+          (click)="handlePasswordUpdate()"
+          [disabled]="formPassword.invalid"
+          nzType="primary"
+          nz-button
+        >
+          Cập nhật
+        </button>
+      </div>
+    </form>
+  </nz-tab>
+  <nz-tab nzTitle="Cập nhật vai trò">
+    <form [formGroup]="formRole">
+      <label class="w-100">Vai trò:</label>
+      <nz-select
+        formControlName="role"
+        nzPlaceHolder="Chọn vai trò"
+        class="w-50"
+      >
+        @for (role of roles; track role) {
+          <nz-option [nzLabel]="role.label" [nzValue]="role.value"></nz-option>
+        }
+      </nz-select>
+      @if (formRole.get("role")?.touched && formRole.get("role")?.invalid) {
+        <small class="text-danger">Không được để trống</small>
+      }
+      <div class="d-flex justify-content-end gap-3 py-2 mt-2">
+        <button (click)="close()" nz-button nzType="default">Hủy</button>
+        <button
+          (click)="handleRoleUpdate()"
+          [disabled]="formRole.invalid"
+          nzType="primary"
+          nz-button
+        >
+          Cập nhật
+        </button>
+      </div>
+    </form>
+  </nz-tab>
+</nz-tabset>

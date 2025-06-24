@@ -1,0 +1,112 @@
+<nz-table
+  nzShowSizeChanger
+  [nzLoading]="!listUser"
+  [nzData]="listUser || []"
+  nzTableLayout="fixed"
+  [nzFrontPagination]="false"
+  (nzQueryParams)="onQueryParamsChange($event)"
+  class="data"
+>
+  <thead>
+    <tr>
+      <th
+        [nzChecked]="checked"
+        [nzIndeterminate]="indeterminate"
+        nzLabel="Select all"
+        (nzCheckedChange)="onAllChecked($event)"
+        nzWidth="50px"
+      ></th>
+      <th nzColumnKey="name" [nzSortFn]="true">Tên</th>
+      <th nzColumnKey="email" [nzSortFn]="true">Email</th>
+      <th nzColumnKey="phoneNumber">Số điện thoại</th>
+      <th nzColumnKey="role">Vai trò</th>
+      <th nzColumnKey="action">Tùy chỉnh</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (data of listUser; track data.id) {
+      <!-- <tr (click)="handleClick(data)"> -->
+      <tr>
+        <td
+          [nzChecked]="setOfCheckedId.has(data.id)"
+          [nzLabel]="data.name"
+          (nzCheckedChange)="onItemChecked(data.id, $event)"
+        ></td>
+        <td>{{ data.name }}</td>
+        <td>{{ data.email }}</td>
+        <td>{{ data.phoneNumber }}</td>
+        <td>
+          @if (data.role === "STAFF") {
+            Nhân viên
+          }
+          @if (data.role === "KITCHEN") {
+            Bếp
+          }
+          @if (data.role === "MANAGE") {
+            Quản lý
+          }
+        </td>
+        <td>
+          <span>
+            <button
+              nzTooltipTitle="Xem chi tiết"
+              [nzTooltipPlacement]="['topLeft', 'leftTop']"
+              nz-button
+              nz-tooltip
+              style="border: none; background-color: transparent"
+            >
+              <span
+                nz-icon
+                nzType="info-circle"
+                nzTheme="outline"
+                style="color: blue"
+                (click)="handleClick(data)"
+              >
+              </span>
+            </button>
+          </span>
+          <span>
+              <button
+                nzTooltipTitle="Cập nhật"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                style="border: none; background-color: transparent"
+                (click)="openUpdateDialog(data)"
+              >
+                <span
+                  nz-icon
+                  nzType="edit"
+                  nzTheme="outline"
+                  style="color: orange"
+                >
+                </span>
+              </button>
+          </span>
+
+          <span>
+              <button
+                nzTooltipTitle="Xoá"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                nzDanger
+                style="border: none; background-color: transparent"
+                nz-popconfirm
+                nzPopconfirmTitle="Xác nhận xóa?"
+                nzPopconfirmPlacement="bottom"
+                (nzOnConfirm)="deleteUser(data.id)"
+              >
+                <span
+                  nz-icon
+                  nzType="delete"
+                  nzTheme="outline"
+                  style="color: red"
+                ></span>
+              </button>
+          </span>
+        </td>
+      </tr>
+    }
+  </tbody>
+</nz-table>

@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { StaffOrderCardComponent } from '../../../components/staff-component/staff-order-card/staff-order-card.component';
 import { OrderService } from '../../../../shared/services/order/order.service';
 import { Order } from '../../../../shared/interfaces/order.interface';
-import { interval, startWith, Subscription, switchMap } from 'rxjs';
 import { WebsocketService } from '../../../../shared/services/websocket/websocket.service';
 
 @Component({
@@ -28,7 +27,7 @@ export class StaffOrderComponent implements OnInit, OnDestroy {
   }
 
   getOrders() {
-    this.orderService.getOderObservable().subscribe((res) => {
+    this.orderService.getOderObservable('UNCHECKED').subscribe((res) => {
       this.listOrder = res.data.sort((a, b) => {
         const aTime = new Date(a.createdAt).getTime();
         const bTime = new Date(b.createdAt).getTime();

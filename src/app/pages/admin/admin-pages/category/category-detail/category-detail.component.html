@@ -1,0 +1,88 @@
+<button
+  nz-button
+  [nzSize]="size"
+  nzType="primary"
+  (click)="handleChangeLanguage()"
+>
+  {{ language }}
+</button>
+
+@if (language === "VN") {
+  <nz-descriptions nzTitle="Chi tiết danh mục" nzBordered>
+    <nz-descriptions-item nzTitle="Tên" [nzSpan]="3">{{
+      data.name_vn
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Danh mục nhỏ" [nzSpan]="3">
+      {{ listSubCate_vn }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Nơi nhận" [nzSpan]="1">
+      @if (data.destination === "STAFF") {
+        Nhân viên
+      }
+      @if (data.destination === "KITCHEN") {
+        Bếp
+      }
+    </nz-descriptions-item>
+  </nz-descriptions>
+  <div class="d-flex justify-content-end my-2 gap-2">
+    <button
+      nz-button
+      [nzSize]="size"
+      nzType="primary"
+      (click)="openUpdateDialog()"
+    >
+      Cập nhật
+    </button>
+
+    <button
+      style="border: none; background-color: transparent"
+      nz-popconfirm
+      nzPopconfirmTitle="Xác nhận xóa?"
+      nzPopconfirmPlacement="bottom"
+      nz-button
+      [nzSize]="size"
+      nzType="default"
+      (nzOnConfirm)="deleteCategory(data.id)"
+      style="background-color: red; color: #fff"
+    >
+      Xóa
+    </button>
+  </div>
+}
+@if (language === "EN") {
+  <nz-descriptions nzTitle="Category detail" nzBordered>
+    <nz-descriptions-item nzTitle="Name" [nzSpan]="3">{{
+      data.name_en
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Subcategory" [nzSpan]="3">
+      {{ listSubCate_en }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Destination" [nzSpan]="1">{{
+      data.destination
+    }}</nz-descriptions-item>
+  </nz-descriptions>
+  <div class="d-flex justify-content-end my-2 gap-2">
+    <button
+      nz-button
+      [nzSize]="size"
+      nzType="primary"
+      (click)="openUpdateDialog()"
+    >
+      Update
+    </button>
+
+    <button
+      style="border: none; background-color: transparent"
+      nz-popconfirm
+      nzPopconfirmTitle="Xác nhận xóa?"
+      nzPopconfirmPlacement="bottom"
+      nz-button
+      [nzSize]="size"
+      nzType="default"
+      (nzOnConfirm)="deleteCategory(data.id)"
+      style="background-color: red; color: #fff"
+    >
+      Delete
+    </button>
+  </div>
+}

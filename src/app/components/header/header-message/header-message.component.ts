@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { OrderDetail } from '../../../../shared/interfaces/order.interface';
+
+import { Component,Input} from '@angular/core';
 import { DatePipe } from '@angular/common';
 
 @Component({

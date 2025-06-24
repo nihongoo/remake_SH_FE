@@ -1,0 +1,51 @@
+<div class="order-page">
+  <div class="filter-bar">
+    <app-filter-bar
+      [haveDate]="true"
+      [listRadio]="listRadio"
+      [haveExpand]="true"
+      [haveListChecked]="listChecked.length > 0"
+      [haveUpdateBtn]="false"
+      (selectDate)="setDateValue($event)"
+      (data)="setDataFilter($event)"
+      (deleteMany)="deleteMany()"
+      class="w-100"
+    ></app-filter-bar>
+  </div>
+      <!-- <div class="action-bar justify-content-end mt-2 py-2">
+        <button nz-button nzType="primary" (click)="openAddForm()">
+            <span nz-icon nzType="plus" nzTheme="outline" ></span>
+            Tạo mới
+        </button>
+    </div> -->
+  <div class="data">
+    <app-order-data
+      [done]="done"
+      (refreshData)="getOrderPaging()"
+      [listOrder]="listOrder"
+      (sortData)="setSortData($event)"
+      (listChecked)="handleUpdate($event)"
+    ></app-order-data>
+  </div>
+  <div class="paginator">
+    <nz-pagination
+      [nzPageIndex]="currPage"
+      [nzTotal]="totalOrder"
+      nzShowSizeChanger
+      [nzPageSize]="pageSize"
+      [(nzPageIndex)]="currPage"
+      [(nzPageSize)]="pageSize"
+      [nzPageSizeOptions]="[5,10,25,50,100]"
+      (nzPageIndexChange)="handlePage()"
+      (nzPageSizeChange)="handlePage()"
+    >
+    </nz-pagination>
+    <!-- <mat-paginator 
+            (page)="handlePage($event)"
+            [length]="totalOrder"
+            [pageSize]="10"
+            [pageSizeOptions]="[5, 10, 25, 100]"
+            aria-label="Select page">
+        </mat-paginator> -->
+  </div>
+</div>

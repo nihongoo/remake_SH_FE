@@ -1,0 +1,64 @@
+<div class="action-bar justify-content-start mt-2 py-2">
+  <button nz-button nzType="primary" (click)="openAddForm()">
+      <span nz-icon nzType="plus" nzTheme="outline" ></span>
+      Tạo mới
+  </button>
+</div>
+<div class="table-category-page">
+  <div class="filter-bar">
+    <app-filter-bar
+      [haveInput]="true"
+      [haveExpand]="true"
+      [haveListChecked]="listChecked.length > 0"
+      [titleSelection]="'Cập nhật cấp bậc'"
+      (name)="handleSetName($event)"
+      (updateMany)="openUpdateManyForm()"
+      (deleteMany)="deleteMany()"
+      class="w-100"
+    >
+    </app-filter-bar>
+  </div>
+
+    
+
+  <div class="data">
+    <app-table-category-data
+    [done]="done"
+      [listTableCategory]="listTableCategory"
+      (refreshData)="handleSearch()"
+      (sortData)="handleSetDirection($event)"
+      (listChecked)="handleUpdate($event)"
+    ></app-table-category-data>
+  </div>
+  <div class="paginator">
+    <nz-pagination
+      [nzPageIndex]="currPage"
+      [nzTotal]="total"
+      nzShowSizeChanger
+      [nzPageSize]="pageSize"
+      [(nzPageIndex)]="currPage"
+      [(nzPageSize)]="pageSize"
+      [nzPageSizeOptions]="[5, 10, 25, 50, 100]"
+      (nzPageIndexChange)="handlePage()"
+      (nzPageSizeChange)="handlePage()"
+    >
+    </nz-pagination>
+    <!-- <mat-paginator
+            (page)="handlePage($event)"
+            [length]="total"
+            [pageSize]="10"
+            [pageSizeOptions]="[5, 10, 25, 100]"
+            aria-label="Select page">
+        </mat-paginator> -->
+  </div>
+
+  <!-- <div class="circle-btn" (click)="openAddForm()">
+        <i class="bi bi-plus-circle"></i>
+    </div> -->
+</div>
+<app-table-category-update-many
+[isVisible]="isVisible"
+(close)="openUpdateManyForm()"
+(update)="handleUpdateMany($event)"
+>
+</app-table-category-update-many>

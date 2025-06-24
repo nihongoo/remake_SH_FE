@@ -8,7 +8,7 @@ import {
   SimpleChanges,
 } from '@angular/core';
 import { OrderDetailComponent } from './order-detail/order-detail.component';
-import { OrderDetail } from '../../../../../shared/interfaces/order.interface';
+import { OrderDetail, OrderDetail2 } from '../../../../../shared/interfaces/order.interface';
 
 @Component({
   selector: 'app-list-order-detail',
@@ -18,8 +18,8 @@ import { OrderDetail } from '../../../../../shared/interfaces/order.interface';
   styleUrl: './list-order-detail.component.scss',
 })
 export class ListOrderDetailComponent implements OnChanges {
-  @Input() orderDetailList: OrderDetail[] = [];
-  @Input() orderDetailListNonFilter: OrderDetail[] = [];
+  @Input() orderDetailList: OrderDetail2[] = [];
+  @Input() orderDetailListNonFilter: OrderDetail2[] = [];
   @Output() refreshModal = new EventEmitter();
   ngOnChanges(changes: SimpleChanges): void {}
   handleRemoveOrderDetail() {

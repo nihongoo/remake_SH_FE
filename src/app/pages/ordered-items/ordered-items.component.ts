@@ -2,9 +2,8 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CardComponent } from '../../components/ordered-items-component/card/card.component';
 import {
   Order,
-  OrderBodyData,
   OrderDetail,
-  OrderResponse,
+  OrderDetail2,
 } from '../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { TableService } from '../../../shared/services/table/table.service';
@@ -14,11 +13,20 @@ import { ToasterService } from '../../toastr/toaster.service';
 import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { report } from '../../../shared/report';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-ordered-items',
   standalone: true,
-  imports: [CardComponent, OrderSubmitComponent],
+  imports: [
+    CardComponent,
+    OrderSubmitComponent,
+    NzButtonModule,
+    NzIconModule,
+    RouterLink
+  ],
   templateUrl: './ordered-items.component.html',
   styleUrl: './ordered-items.component.scss',
 })
@@ -26,8 +34,8 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
   loading = false;
   filterType: string = 'non-ordered';
   orderId: string = '';
-  orderDetailList: OrderDetail[] = [];
-  termOrderDetailList: OrderDetail[] = [];
+  orderDetailList: OrderDetail2[] = [];
+  termOrderDetailList: OrderDetail2[] = [];
   total: number = 0;
   totalTerm: number = 0;
   table: Table = {
@@ -37,38 +45,33 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
     status: 'UNSET',
   };
 
-  orderResponse: OrderResponse = {
-    statusCode: 0,
-    message: '',
-    meta: '',
-    data: {
+  order: Order = {
+    id: '',
+    completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+    createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+    finalPrice: 0,
+    orderDetails: [],
+    paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
+    paymentMethod: 'TRANSFER',
+    discountPrice: 0,
+    coupon: 0,
+    status: 'UNCHECKED',
+    table: {
       id: '',
-      completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-      createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-      finalPrice: 0,
-      orderDetails: [],
-      paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
-      paymentMethod: 'TRANSFER',
-      discountPrice: 0,
-      coupon: 0,
-      status: 'UNCHECKED',
-      table: {
-        id: '',
-        name: '',
-        categoryId: '',
-        status: 'UNSET',
-      },
-      customerId: '',
-      totalPrice: 0,
-      user: {
-        id: '',
-        name: '',
-        email: '',
-        password: '',
-        phone: '',
-        role: 'STAFF',
-      },
+      name: '',
+      categoryId: '',
+      status: 'UNSET',
     },
+    customerId: '',
+    totalPrice: 0,
+    user: {
+      id: '',
+      name: '',
+      email: '',
+      password: '',
+      phone: '',
+      role: 'STAFF',
+    }
   };
 
   language = '';
@@ -102,19 +105,40 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
   getOrderDetailListTerm() {
     const listOrderDetailTermString = localStorage.getItem('orderDetail');
     if (listOrderDetailTermString !== null) {
-      const listOrderDetailTerm = JSON.parse(listOrderDetailTermString);
-      this.termOrderDetailList = listOrderDetailTerm;
+      const listOrderDetailTerm: OrderDetail[] = JSON.parse(listOrderDetailTermString);
+      this.termOrderDetailList = listOrderDetailTerm.map(orderDetail => {
+        let destination = orderDetail.product.category.destination;
+        if (orderDetail.product.category.destination === null) {
+          destination = orderDetail.product.category.category?.destination;
+        }
+        return {
+          id: orderDetail.id,
+          created_at: orderDetail.created_at,
+          orderId: orderDetail.orderId,
+          productId: orderDetail.product.id,
+          productNameEn: orderDetail.product.name_en,
+          productNameVn: orderDetail.product.name_vn,
+          productPrice: orderDetail.product.price,
+          quantity: orderDetail.quantity,
+          remaining: orderDetail.quantity,
+          status: orderDetail.status,
+          totalPrice: orderDetail.totalPrice,
+          destination: destination,
+          discount: orderDetail.discount,
+          note: orderDetail.note
+        }
+      })
       this.termOrderDetailList.map((orderDetail) => {
         this.totalTerm += orderDetail.totalPrice;
       });
     }
   }
 
-  getOrderByTableId(tableId: string): OrderResponse {
+  getOrderByTableId(tableId: string): Order {
     this.orderService.getOneOrderByTableId(tableId).subscribe(
       (res) => {
-        this.orderResponse = res;
-        
+        this.order = res.data;
+
 
         if (res.data === null) {
           localStorage.removeItem('orderId');
@@ -126,19 +150,7 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
         console.log(err);
       },
     );
-    return this.orderResponse;
-  }
-
-  getAllOrderDetailByOrderId(orderId: string) {
-    this.orderService.getOrderDetail(orderId).subscribe(
-      (res) => {
-        this.orderDetailList = res.data;
-        this.updateOrder();
-      },
-      (err) => {
-        console.log(err);
-      },
-    );
+    return this.order;
   }
 
   handleClick(): void {
@@ -192,68 +204,30 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
     }
   }
 
-  createOrderDetail(termOrderDetailList: OrderDetail[]) {
-    const orderDetailListBody = termOrderDetailList.map((orderDetail) => ({
+  createOrderDetail(termOrderDetailList: OrderDetail2[]) {
+    const orderDetailListBody: OrderDetail2[] = termOrderDetailList.map((orderDetail) => ({
       id: orderDetail.id,
       orderId: orderDetail.orderId,
-      productId: orderDetail.product.id,
+      productId: orderDetail.productId,
       quantity: orderDetail.quantity,
       totalPrice: orderDetail.totalPrice,
       note: orderDetail.note,
       status: orderDetail.status,
       created_at: orderDetail.created_at,
-      remaining: orderDetail.quantity
-    }));
-    
+      remaining: orderDetail.quantity,
+      destination: orderDetail.destination,
+      productNameEn: orderDetail.productNameEn,
+      productNameVn: orderDetail.productNameVn,
+      productPrice: orderDetail.productPrice,
+      discount: orderDetail.discount,
+    } as OrderDetail2));
+
+
     this.orderService.createOrderDetail(orderDetailListBody).subscribe(
       (res) => {
-        if (this.getOrderByTableId(this.table.id).data?.completedAt || this.getOrderByTableId(this.table.id).data?.completedAt !== null) {
-          this.getAllOrderDetailByOrderId(this.orderId);
-        } else {
-          localStorage.removeItem('orderDetail');
-          this.createOrder();
-        }
-      },
-      (err) => {
-        console.log(err);
-      },
-    );
-  }
-
-  createOrder() {
-    if (this.orderId === null) {
-      console.log('create order required orderId');
-      return;
-    }
-    let total = 0;
-    let discount = 0;
-    this.termOrderDetailList.map((termOrderDetail) => {
-      if (termOrderDetail.discount) {
-        discount += termOrderDetail.discount;
-      }
-      total += termOrderDetail.totalPrice;
-    });
-    this.termOrderDetailList = [];
-    const finalPrice = this.totalTerm - discount;
-    const tableId = localStorage.getItem('tableId') || '';
-    const orderBodyData: OrderBodyData = {
-      id: this.orderId,
-      tableId: tableId,
-      userId: '67ef64b4cb41160882da5002',
-      totalPrice: total,
-      discountPrice: discount,
-      coupon: 0,
-      finalPrice: finalPrice,
-      customerId: '0123456789',
-      paymentMethod: 'CASH',
-      createdAt: new Date(Date.now()),
-      paymentedAt: new Date(Date.now()),
-      completedAt: new Date(Date.now()),
-      status: 'UNCHECKED',
-    };
-    this.orderService.updateOrderById(this.orderId, orderBodyData).subscribe(
-      (res) => {
-        this.webSocketService.sendMessage('orderDetail');
+        this.termOrderDetailList = [];
+        localStorage.removeItem('orderDetail');
+        this.webSocketService.sendMessage('PENDING');
         this.loading = false;
         this.toastrService.success(report.type.success, report.message.order_success);
       },
@@ -263,48 +237,7 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
     );
   }
 
-  updateOrder() {
-    const order: Order = this.orderResponse.data;
-    let total = 0;
-    let discount = 0;
-    this.orderDetailList.map((orderDetail) => {
-      if (orderDetail.discount) {
-        discount += orderDetail.discount;
-      }
-      total += orderDetail.totalPrice;
-    });
-    const orderBodyData: OrderBodyData = {
-      id: order.id,
-      tableId: order.table.id,
-      userId: order.user.id,
-      customerId: '0123456789',
-      totalPrice: total,
-      discountPrice: discount,
-      coupon: order.coupon,
-      finalPrice: total - discount,
-      paymentMethod: order.paymentMethod,
-      createdAt: order.createdAt,
-      paymentedAt: order.paymentedAt,
-      completedAt: order.completedAt,
-      status: order.status,
-    };
-    this.orderService
-      .updateOrderById(orderBodyData.id, orderBodyData)
-      .subscribe(
-        (res) => {
-          this.termOrderDetailList = [];
-          localStorage.removeItem('orderDetail');
-          this.webSocketService.sendMessage('PENDING');
-          this.loading = false;
-          this.toastrService.success(report.type.success, report.message.order_success);
-        },
-        (err) => {
-          console.log(err);
-        },
-      );
-  }
-
-  handleRefresh(orderDetailListNew: OrderDetail[]) {
+  handleRefresh(orderDetailListNew: OrderDetail2[]) {
     this.orderDetailList = orderDetailListNew;
     this.total = 0;
     this.orderDetailList.map((orderDetail) => {
@@ -312,7 +245,7 @@ export class OrderedItemsComponent implements OnInit, OnDestroy {
     });
     this.webSocketService.sendMessage('orderDetail');
   }
-  handleRefresh2(orderDetailListNew: OrderDetail[]) {
+  handleRefresh2(orderDetailListNew: OrderDetail2[]) {
     this.termOrderDetailList = orderDetailListNew;
     this.totalTerm = 0;
     this.termOrderDetailList.map((orderDetail) => {

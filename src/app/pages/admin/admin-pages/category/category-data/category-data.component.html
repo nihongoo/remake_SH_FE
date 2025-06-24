@@ -1,0 +1,207 @@
+<nz-table
+  #rowSelectionTable
+  [nzLoading]="listCategory.length<1"
+  [nzData]="listCategory || []"
+  nzTableLayout="fixed"
+  [nzFrontPagination]="false"
+  (nzQueryParams)="onQueryParamsChange($event)"
+  class="data"
+>
+  <thead>
+    <tr>
+      <th
+        [nzChecked]="checked"
+        (nzCheckedChange)="onAllChecked($event)"
+        nzWidth="50px"
+      ></th>
+      <th nzColumnKey="name_vn" [nzSortFn]="true">Tên(VN)</th>
+      <th nzColumnKey="name_en" [nzSortFn]="true">Tên(EN)</th>
+      <th nzColumnKey="category.name_vn">Nơi nhận</th>
+      <th nzWidth="120px"></th>
+      <th nzColumnKey="action" nzWidth="180px">Tùy chỉnh</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (data of listCategory; track data.id) {
+      <tr>
+        @if (data.destination) {
+          <td
+            [nzChecked]="setOfCheckedId.has(data.id)"
+            [nzLabel]="data.name_vn"
+            (nzCheckedChange)="onItemChecked(data.id, $event)"
+          ></td>
+        } @else {
+          <td></td>
+        }
+        <td>{{ data.name_vn }}</td>
+        <td>{{ data.name_en }}</td>
+        <td>
+          @if (data.destination === "STAFF") {
+            Nhân viên
+          }
+          @if (data.destination === "KITCHEN") {
+            Bếp
+          }
+        </td>
+        <!-- <td (click)="openEditForm(data)" class="text-center">
+          <button nz-button nzType="primary">Sửa</button>
+        </td> -->
+        @if (data.category && data.category.length > 0) {
+          <td
+            [nzExpand]="expandId.includes(data.id)"
+            (nzExpandChange)="onExpandChange(data.id)"
+          ></td>
+        } @else {
+          <td></td>
+        }
+        <td>
+          <span>
+            <button
+              nzTooltipTitle="Xem chi tiết"
+              [nzTooltipPlacement]="['topLeft', 'leftTop']"
+              nz-button
+              nz-tooltip
+              style="border: none; background-color: transparent"
+            >
+              <span
+                nz-icon
+                nzType="info-circle"
+                nzTheme="outline"
+                style="color: blue"
+                (click)="openCategoryDetail(data)"
+              >
+              </span>
+            </button>
+          </span>
+          <span>
+            <button
+              nzTooltipTitle="Cập nhật"
+              [nzTooltipPlacement]="['topLeft', 'leftTop']"
+              nz-button
+              nz-tooltip
+              style="border: none; background-color: transparent"
+              (click)="openEditForm(data)"
+            >
+              <span
+                nz-icon
+                nzType="edit"
+                nzTheme="outline"
+                style="color: orange"
+              >
+              </span>
+            </button>
+          </span>
+
+
+          <span>
+            <button
+              nzTooltipTitle="Xoá"
+              [nzTooltipPlacement]="['topLeft', 'leftTop']"
+              nz-button
+              nz-tooltip
+              nzDanger
+              style="border: none; background-color: transparent"
+              nz-popconfirm
+              nzPopconfirmTitle="Xác nhận xóa?"
+              nzPopconfirmPlacement="bottom"
+              (nzOnConfirm)="deleteCategory(data.id)"
+            >
+              <span
+                nz-icon
+                nzType="delete"
+                nzTheme="outline"
+                style="color: red"
+              ></span>
+            </button>
+          </span>
+          @if (data.category.length>1) {
+            <span>
+              <button
+                nzTooltipTitle="Sắp xếp"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                style="border: none; background-color: transparent"
+                (click)="openDragAndDrop(data)"
+              >
+              <span nz-icon nzType="ordered-list" nzTheme="outline"></span>
+              </button>
+            </span>
+          }
+        </td>
+      </tr>
+      @for (item of data.category; track item.id) {
+        <tr
+          [hidden]="!expandId.includes(data.id)"
+          style="background-color: #e9edec"
+        >
+          <td style="width: 50px"></td>
+          <td>{{ item.name_vn }}</td>
+          <td>{{ item.name_en }}</td>
+          <td></td>
+          <td></td>
+          <td>
+            <span>
+              <button
+                nzTooltipTitle="Xem chi tiết"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                style="border: none; background-color: transparent"
+              >
+                <span
+                  nz-icon
+                  nzType="info-circle"
+                  nzTheme="outline"
+                  style="color: blue"
+                  (click)="openCategoryDetail(item)"
+                >
+                </span>
+              </button>
+            </span>
+            <span>
+              <button
+                nzTooltipTitle="Cập nhật"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                style="border: none; background-color: transparent"
+                (click)="openEditForm(item)"
+              >
+                <span
+                  nz-icon
+                  nzType="edit"
+                  nzTheme="outline"
+                  style="color: orange"
+                >
+                </span>
+              </button>
+            </span>
+
+            <span>
+              <button
+                nzTooltipTitle="Xoá"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                nzDanger
+                style="border: none; background-color: transparent"
+                nz-popconfirm
+                nzPopconfirmTitle="Xác nhận xóa?"
+                nzPopconfirmPlacement="bottom"
+                (nzOnConfirm)="deleteCategory(item.id)"
+              >
+                <span
+                  nz-icon
+                  nzType="delete"
+                  nzTheme="outline"
+                  style="color: red"
+                ></span>
+              </button>
+            </span>
+          </td>
+        </tr>
+      }
+    }
+  </tbody>
+</nz-table>

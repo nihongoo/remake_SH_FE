@@ -11,9 +11,9 @@ import {
 import { KitchenListFoodModelComponent } from './kitchen-list-food-model/kitchen-list-food-model.component';
 import {
   OrderDetail,
+  OrderDetail2,
   OrderDetailGroupBy,
 } from '../../../../shared/interfaces/order.interface';
-import { map } from 'rxjs';
 
 @Component({
   selector: 'app-kitchen-food-type',
@@ -25,13 +25,7 @@ import { map } from 'rxjs';
 export class KitchenFoodTypeComponent implements OnChanges {
   @Output() refreshToKitchen = new EventEmitter();
   totalQuantity = 0;
-  refresh(orderDetail: OrderDetail) {
-    this.refreshToKitchen.emit(orderDetail);
-    const newListOrderDetail = this.orderDetailList.data.filter(
-      (f) => f.id !== orderDetail.id,
-    );
-    this.orderDetailListSort = newListOrderDetail.sort();
-  }
+  
 
   @Input() orderDetailList: OrderDetailGroupBy = {
     name: '',
@@ -39,7 +33,7 @@ export class KitchenFoodTypeComponent implements OnChanges {
     quantity: 0,
     time: '',
   };
-  orderDetailListSort: OrderDetail[] = [];
+  orderDetailListSort: OrderDetail2[] = [];
   ngOnChanges(changes: SimpleChanges): void {
     this.orderDetailListSort = this.orderDetailList.data;
     if (localStorage.getItem(this.orderDetailList.name) === null) {
@@ -54,7 +48,10 @@ export class KitchenFoodTypeComponent implements OnChanges {
       );
     }
   }
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    console.log(this.orderDetailList);
+    
+  }
 
   isModelOpen = false;
   open = '';
@@ -75,5 +72,12 @@ export class KitchenFoodTypeComponent implements OnChanges {
     } else {
       this.totalQuantity = this.totalQuantity - 1;
     }
+  }
+  refresh(orderDetail: OrderDetail) {
+    this.refreshToKitchen.emit(orderDetail);
+    const newListOrderDetail = this.orderDetailList.data.filter(
+      (f) => f.id !== orderDetail.id,
+    );
+    this.orderDetailListSort = newListOrderDetail.sort();
   }
 }
