@@ -8,7 +8,7 @@ import { TableService } from '../../../../../shared/services/table/table.service
 import { FilterBarComponent } from '../../../../components/admin/filter-bar/filter-bar.component';
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 import { ToasterService } from '../../../../toastr/toaster.service';
-import { report } from '../../../../../shared/report';
+import { report } from '../../../../../shared/message/report';
 
 @Component({
   selector: 'app-order',
@@ -78,7 +78,7 @@ export class OrderComponent implements OnInit {
 
   ];
   currPage: number = 1;
-  pageSize: number = 10;
+  pageSize: number = 25;
   totalOrder: number = 0;
   paymentType: string = '';
   status: string = '';
@@ -177,26 +177,26 @@ export class OrderComponent implements OnInit {
     this.getOrderPaging();
   }
 
-   handleUpdate(listChecked: any) {
-      this.listChecked = listChecked;
-    }
-  
-    deleteMany() {
-      this.done = true;
-      this.orderService.deleteManyOrders(this.listChecked).subscribe(
-        res => {
-          if (res.errors) {
-            return;
-          }
-          if (res.data.failed > 0) {
-            this.toastrService.info(report.type.info, report.message.success, `${res.data.success}/${res.data.success + res.data.failed}`)
-          } else {
-            this.toastrService.success(report.type.success, report.message.success)
-          }
-          this.listChecked = [];
-          this.done = false;
-          this.getOrderPaging();
+  handleUpdate(listChecked: any) {
+    this.listChecked = listChecked;
+  }
+
+  deleteMany() {
+    this.done = true;
+    this.orderService.deleteManyOrders(this.listChecked).subscribe(
+      res => {
+        if (res.errors) {
+          return;
         }
-      )
-    }
+        if (res.data.failed > 0) {
+          this.toastrService.info(report.type.info, report.message.success, `${res.data.success}/${res.data.success + res.data.failed}`)
+        } else {
+          this.toastrService.success(report.type.success, report.message.success)
+        }
+        this.listChecked = [];
+        this.done = false;
+        this.getOrderPaging();
+      }
+    )
+  }
 }

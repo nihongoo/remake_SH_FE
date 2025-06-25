@@ -5,7 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { UpdateTableCategoryFormComponent } from '../table-category-form/update-table-category-form/update-table-category-form.component';
 import { TableCategoryService } from '../../../../../../shared/services/table-category/table-category.service';
 import { ToasterService } from '../../../../../toastr/toaster.service';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { ConfirmComponent } from '../../../../../components/admin/confirm/confirm.component';
 import { Subject, takeUntil } from 'rxjs';
 import { NzDrawerModule, NzDrawerRef } from 'ng-zorro-antd/drawer';

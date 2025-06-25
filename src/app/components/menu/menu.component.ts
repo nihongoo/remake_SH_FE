@@ -11,7 +11,7 @@ import { Product } from '../../../shared/interfaces/product.interface';
 import { Category } from '../../../shared/interfaces/category.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { ToasterService } from '../../toastr/toaster.service';
-import { report } from '../../../shared/report';
+import { report } from '../../../shared/message/report';
 
 @Component({
   selector: 'app-menu',
@@ -39,7 +39,7 @@ export class MenuComponent {
   constructor(
     private toastr: ToasterService,
     private orderService: OrderService
-  ) {}
+  ) { }
 
   onSelectProduct(product: Product) {
     const orderId = localStorage.getItem("orderId");

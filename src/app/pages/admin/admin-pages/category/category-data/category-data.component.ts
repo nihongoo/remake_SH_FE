@@ -11,7 +11,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ConfirmComponent } from '../../../../../components/admin/confirm/confirm.component';
 import { ToasterService } from '../../../../../toastr/toaster.service';
 import { CategoryService } from '../../../../../../shared/services/category/category.service';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { NzDrawerModule, NzDrawerService } from 'ng-zorro-antd/drawer';
 import { CategoryDetailComponent } from '../category-detail/category-detail.component';
 import { NzModalService } from 'ng-zorro-antd/modal';
@@ -152,7 +152,7 @@ export class CategoryDataComponent implements OnChanges {
   }
 
   openDragAndDrop(category: CategoryFormat) {
-    const category_child = category.category.sort((a,b)=>a.index-b.index);
+    const category_child = category.category.sort((a, b) => a.index - b.index);
     if (!category_child) {
       return;
     }

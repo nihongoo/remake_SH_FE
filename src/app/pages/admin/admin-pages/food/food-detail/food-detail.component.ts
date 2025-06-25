@@ -9,7 +9,7 @@ import { CategoryService } from '../../../../../../shared/services/category/cate
 import { Category } from '../../../../../../shared/interfaces/category.interface';
 import { MenuService } from '../../../../../../shared/services/menu.service';
 import { ToasterService } from '../../../../../toastr/toaster.service';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { CommonModule } from '@angular/common';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';

@@ -16,7 +16,7 @@ import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ToasterService } from '../../../../toastr/toaster.service';
-import { report } from '../../../../../shared/report';
+import { report } from '../../../../../shared/message/report';
 import { TableUpdateManyComponent } from "./table-update-many/table-update-many.component";
 import { NzModalService } from 'ng-zorro-antd/modal';
 import { NzDrawerService } from 'ng-zorro-antd/drawer';
@@ -51,7 +51,7 @@ export class TableComponent {
   }
   total = 0;
   currPage = 1;
-  pageSize = 10;
+  pageSize = 25;
   keyword = '';
   sortBy = '';
   sortDirection = 'DESC';

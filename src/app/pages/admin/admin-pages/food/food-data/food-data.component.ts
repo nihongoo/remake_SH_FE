@@ -13,7 +13,7 @@ import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { UpdateFormComponent } from '../food-form/update-form/update-form.component';
 import { ToasterService } from '../../../../../toastr/toaster.service';
 import { MenuService } from '../../../../../../shared/services/menu.service';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { Category } from '../../../../../../shared/interfaces/category.interface';
 import { CategoryService } from '../../../../../../shared/services/category/category.service';
 import { NzDrawerModule, NzDrawerService } from 'ng-zorro-antd/drawer';

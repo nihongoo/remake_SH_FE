@@ -18,7 +18,7 @@ import { TableBodyData } from '../../../shared/interfaces/table.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { OrderBodyData } from '../../../shared/interfaces/order.interface';
 import { LanguageService } from '../../../shared/services/language/language.service';
-import { report } from '../../../shared/report';
+import { report } from '../../../shared/message/report';
 
 @Component({
   selector: 'app-home',
@@ -57,7 +57,7 @@ export class HomeComponent implements OnInit {
     name_en: '',
     name_vn: '',
     destination: undefined,
-    index:0,
+    index: 0,
   };
 
   backgrounds: Background[] = [];
@@ -70,7 +70,7 @@ export class HomeComponent implements OnInit {
       name_en: '',
       name_vn: '',
       destination: undefined,
-      index:0,
+      index: 0,
     },
     id: '',
     name_en: '',
@@ -123,13 +123,13 @@ export class HomeComponent implements OnInit {
     });
 
     this.menuService.getAllProducts().subscribe((res) => {
-      this.products = res.data.filter(f=>f.status!==false)  ;
+      this.products = res.data.filter(f => f.status !== false);
     });
   }
   getTableUnset(tableId: string) {
     this.tableService.getTableById(tableId).subscribe((res) => {
       if (res.errors) {
-        this.toastr.info(report.type.info,report.message.qrScan)
+        this.toastr.info(report.type.info, report.message.qrScan)
         return;
       }
       const tableIdLocal = localStorage.getItem('tableId');
@@ -142,7 +142,7 @@ export class HomeComponent implements OnInit {
         status: 'SET',
       };
       this.tableService.updateTable(tableId, updateTable).subscribe(
-        (res) => { 
+        (res) => {
           if (res.errors) {
             console.log(res.errors);
             return;
@@ -161,7 +161,7 @@ export class HomeComponent implements OnInit {
     this.orderService.getOneOrderByTableId(tableId).subscribe(
       (res) => {
         if (res.errors) {
-          this.orderService.createOrder({ tableId: tableId, userId: '67ef64b4cb41160882da5002', totalPrice: 0, finalPrice: 0, discountPrice: 0, coupon: 0,status: "UNCHECKED"} as OrderBodyData).subscribe(
+          this.orderService.createOrder({ tableId: tableId, userId: '67ef64b4cb41160882da5002', totalPrice: 0, finalPrice: 0, discountPrice: 0, coupon: 0, status: "UNCHECKED" } as OrderBodyData).subscribe(
             (res) => {
               localStorage.setItem("orderId", res.data.id);
             }
@@ -184,6 +184,6 @@ export class HomeComponent implements OnInit {
           (child) => child.category && child.category.id === parent.id,
         ),
       };
-    }).sort((a,b)=>a.index - b.index);
+    }).sort((a, b) => a.index - b.index);
   }
 }

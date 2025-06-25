@@ -8,7 +8,7 @@ import {
 import { UserService } from '../../../shared/services/user/user.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToasterService } from '../../toastr/toaster.service';
-import { report } from '../../../shared/report';
+import { report } from '../../../shared/message/report';
 
 @Component({
   selector: 'app-login',

@@ -14,7 +14,8 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { ToasterService } from '../../../../../../toastr/toaster.service';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-update-form',
@@ -106,7 +107,14 @@ export class UpdateFormComponent implements OnInit, OnDestroy {
     this.menuService.updateProduct(this.data.product.id, updateData).subscribe(
       (res) => {
         if (res.errors) {
-          this.toastrService.error(report.type.error, report.message.error)
+          res.errors.forEach(err => {
+            for (const key in error.food) {
+              const keyErr = key as keyof typeof error.food;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.food[keyErr]);
+              }
+            }
+          })
           return;
         }
         this.modal.close(res.data);

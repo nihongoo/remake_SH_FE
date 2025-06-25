@@ -6,7 +6,7 @@ import { CustomCurrencyPipe } from '../../../../../../shared/pipes/customCurrenc
 import { OrderService } from '../../../../../../shared/services/order/order.service';
 import { FormUpdateComponent } from './form-update/form-update.component';
 import { ToasterService } from '../../../../../toastr/toaster.service';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { Subject, takeUntil } from 'rxjs';
 import { NzDrawerModule, NzDrawerRef } from 'ng-zorro-antd/drawer';
 import { NzDescriptionsModule } from 'ng-zorro-antd/descriptions';
@@ -32,7 +32,7 @@ import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
   templateUrl: './order-detail.component.html',
   styleUrl: './order-detail.component.scss'
 })
-export class OrderDetailComponent implements OnInit,OnDestroy {
+export class OrderDetailComponent implements OnInit, OnDestroy {
   @Input() order!: Order;
 
   constructor(
@@ -48,14 +48,14 @@ export class OrderDetailComponent implements OnInit,OnDestroy {
     this.orderService.getOrderDetail(this.order.id)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-      (res) => {
-        if (res.errors) {
-          this.orderDetail = []
-        } else {
-          this.orderDetail = res.data
+        (res) => {
+          if (res.errors) {
+            this.orderDetail = []
+          } else {
+            this.orderDetail = res.data
+          }
         }
-      }
-    )
+      )
   }
   deleteOrder(id: string) {
     this.orderService.deleteOrder(id).subscribe(
@@ -64,7 +64,7 @@ export class OrderDetailComponent implements OnInit,OnDestroy {
           this.toastr.success(report.type.success, report.message.success);
           this.drawRef.close();
         } else {
-          this.toastr.error(report.type.error, report.message.error);    
+          this.toastr.error(report.type.error, report.message.error);
         }
       }
     )

@@ -6,7 +6,7 @@ import { TableCategoryService } from '../../../../../../shared/services/table-ca
 import { TableService } from '../../../../../../shared/services/table/table.service';
 import { ToasterService } from '../../../../../toastr/toaster.service';
 import { UpdateFormComponent } from '../../food/food-form/update-form/update-form.component';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { MatButtonModule } from '@angular/material/button';
 import { UpdateTableFormComponent } from '../table-form/update-table-form/update-table-form.component';
 import { ConfirmComponent } from '../../../../../components/admin/confirm/confirm.component';

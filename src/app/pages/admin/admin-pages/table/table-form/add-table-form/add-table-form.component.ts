@@ -10,11 +10,12 @@ import { ToasterService } from '../../../../../../toastr/toaster.service';
 import { TableService } from '../../../../../../../shared/services/table/table.service';
 import { Subject } from 'rxjs';
 import { Report } from '../../../../../../../shared/interface';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
 import { NZ_MODAL_DATA, NzModalModule, NzModalRef, NzModalService } from 'ng-zorro-antd/modal';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-add-table-form',
@@ -67,11 +68,15 @@ export class AddTableFormComponent {
     this.tableService.createTable({ id, name, categoryId, status }).subscribe(
       (res) => {
         if (res.errors) {
-          const errorRp: Report = {
-            en: res.errors.join(', '),
-            vn: res.errors.join(', ')
-          }
-          this.toastrService.error(report.type.error, errorRp);
+          res.errors.forEach(err => {
+            for (const key in error.table) {
+              const keyErr = key as keyof typeof error.table;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.table[keyErr]);
+              }
+            }
+          })
+          return;
         }
         if (res.statusCode === "SUCCESS") {
           this.toastrService.success(report.type.success, report.message.addToList_success);

@@ -7,11 +7,12 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { CategoryService } from '../../../../../../../shared/services/category/category.service';
 import { ToasterService } from '../../../../../../toastr/toaster.service';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NZ_MODAL_DATA, NzModalRef } from 'ng-zorro-antd/modal';
 import { NzButtonModule } from 'ng-zorro-antd/button';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-form-add',
@@ -29,7 +30,7 @@ export class FormAddComponent {
 
   constructor(
     private categoryService: CategoryService,
-    private toastr: ToasterService,
+    private toastrService: ToasterService,
     private modeRef: NzModalRef,
     @Inject(NZ_MODAL_DATA) public allCategory: Category[]
   ) { }
@@ -41,6 +42,7 @@ export class FormAddComponent {
   ngOnInit(): void {
     this.parentCategory = this.allCategory.filter(f => f.category === null);
   }
+
   addCategory() {
     const addData = {
       name_vn: this.name_vn,
@@ -51,12 +53,20 @@ export class FormAddComponent {
 
     this.categoryService.addCategory(addData).subscribe(
       (res) => {
-        if (res.statusCode === 'SUCCESS') {
-          this.toastr.success(report.type.success, report.message.success);
-          this.modeRef.close();
-        }else {
-          this.toastr.error(report.type.error, report.message.error);
+        if (res.errors) {
+          res.errors.forEach(err => {
+            for (const key in error.category) {
+              const keyErr = key as keyof typeof error.category;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.category[keyErr]);
+              }
+            }
+          })
           return;
+        }
+        if (res.statusCode === 'SUCCESS') {
+          this.toastrService.success(report.type.success, report.message.success);
+          this.modeRef.close();
         }
       }
     )

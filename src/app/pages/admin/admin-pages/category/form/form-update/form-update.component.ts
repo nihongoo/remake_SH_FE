@@ -7,13 +7,14 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { CategoryService } from '../../../../../../../shared/services/category/category.service';
 import { ToasterService } from '../../../../../../toastr/toaster.service';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
 import { ConfirmComponent } from '../../../../../../components/admin/confirm/confirm.component';
 
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NZ_MODAL_DATA, NzModalRef } from 'ng-zorro-antd/modal';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-form-update',
@@ -31,10 +32,9 @@ export class FormUpdateComponent implements OnInit {
   constructor(
     @Inject(NZ_MODAL_DATA) public category: CategoryFormat,
     private categoryService: CategoryService,
-    private toastr: ToasterService,
-    private dialog: MatDialog,
+    private toastrService: ToasterService,
     private modal: NzModalRef,
-  ) {}
+  ) { }
   name_vn = '';
   name_en = '';
   destination = undefined;
@@ -54,17 +54,24 @@ export class FormUpdateComponent implements OnInit {
       parentId: this.category.parentId,
       destination: this.destination
     }
-    
+
 
     this.categoryService
       .updateCategory(this.category.id, updateCategory)
       .subscribe((res) => {
         if (res.errors) {
-          this.toastr.error(report.type.error, report.message.error);
+          res.errors.forEach(err => {
+            for (const key in error.category) {
+              const keyErr = key as keyof typeof error.category;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.category[keyErr]);
+              }
+            }
+          })
           return;
         }
         this.modal.close(res.data);
-        this.toastr.success(report.type.success, report.message.success);
+        this.toastrService.success(report.type.success, report.message.success);
       });
   }
   validate() {

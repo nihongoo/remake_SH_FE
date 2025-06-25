@@ -13,7 +13,7 @@ import { TableService } from '../../../../../shared/services/table/table.service
 import { Tables } from '../../../../../shared/interface';
 import { FormsModule } from '@angular/forms';
 import { WebsocketService } from '../../../../../shared/services/websocket/websocket.service';
-import { report } from '../../../../../shared/report';
+import { report } from '../../../../../shared/message/report';
 
 @Component({
   selector: 'app-bill',
@@ -66,7 +66,7 @@ export class BillComponent implements OnInit {
     private toastrService: ToasterService,
     private tableService: TableService,
     private webSocketService: WebsocketService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -217,7 +217,7 @@ export class BillComponent implements OnInit {
   }
   minusFinalPrice(coupon: number) {
     this.coupon = coupon;
-    this.newFinalPrice = this.order.finalPrice - (this.order.totalPrice * coupon)/100;
+    this.newFinalPrice = this.order.finalPrice - (this.order.totalPrice * coupon) / 100;
     this.customerPay = this.newFinalPrice;
   }
   handleReloadOrder() {

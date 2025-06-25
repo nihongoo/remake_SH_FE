@@ -5,7 +5,7 @@ import { FormUpdateComponent } from '../form/form-update/form-update.component';
 import { CategoryService } from '../../../../../../shared/services/category/category.service';
 import { ToasterService } from '../../../../../toastr/toaster.service';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { MatButtonModule } from '@angular/material/button';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { CommonModule } from '@angular/common';

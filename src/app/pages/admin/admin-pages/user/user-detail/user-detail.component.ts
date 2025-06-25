@@ -8,7 +8,7 @@ import { UserManage } from '../../../../../../shared/interfaces/user.interface';
 import { UserService } from '../../../../../../shared/services/user/user.service';
 import { ToasterService } from '../../../../../toastr/toaster.service';
 import { UpdateUserFormComponent } from '../user-form/update-user-form/update-user-form.component';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { MatButtonModule } from '@angular/material/button';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzDrawerModule, NzDrawerRef } from 'ng-zorro-antd/drawer';
@@ -90,7 +90,7 @@ export class UserDetailComponent {
         report.message.success,
       );
       this.drawerRef.close();
-      
+
     });
   }
 

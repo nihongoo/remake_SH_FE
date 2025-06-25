@@ -1,6 +1,6 @@
 <form [formGroup]="form">
   <label class="w-100 py-2">
-    Name:
+    Tên:
     <input
       nz-input
       formControlName="name"
@@ -27,7 +27,6 @@
     <button (click)="close()" nz-button nzType="default">Hủy</button>
     <button
       (click)="handleClick()"
-      (click)="close()"
       [disabled]="form.invalid"
       nzType="primary"
       nz-button

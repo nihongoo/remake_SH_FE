@@ -14,7 +14,7 @@ import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { ToasterService } from '../../../../toastr/toaster.service';
-import { report } from '../../../../../shared/report';
+import { report } from '../../../../../shared/message/report';
 import { UserUpdateManyComponent } from "./user-update-many/user-update-many.component";
 import { NzModalService } from 'ng-zorro-antd/modal';
 
@@ -38,7 +38,7 @@ export class UserComponent {
 
   total = 0;
   currPage = 1;
-  pageSize = 10;
+  pageSize = 25;
   keyword = '';
   sortBy = '';
   sortDirection = 'DESC';
@@ -119,8 +119,8 @@ export class UserComponent {
       nzClosable: true,
     })
     modalRef.afterClose.asObservable().subscribe(result => {
-        this.getUsersPaging();
-      
+      this.getUsersPaging();
+
     })
   }
   handleUpdate(listChecked: any) {

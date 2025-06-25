@@ -10,7 +10,7 @@ import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { ToasterService } from '../../../../../toastr/toaster.service';
 import { TableService } from '../../../../../../shared/services/table/table.service';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { TableCategoryService } from '../../../../../../shared/services/table-category/table-category.service';
 import { TableCategory } from '../../../../../../shared/interfaces/table-category.interface';
@@ -45,7 +45,7 @@ export class TableDataComponent {
     private tableCategoryService: TableCategoryService
   ) {
     this.getAllTableCategories();
-   }
+  }
   @Input() listTable?: TableWithTableCategory[];
   @Input() done: boolean = false;
   @Output() refreshData = new EventEmitter();
@@ -79,12 +79,12 @@ export class TableDataComponent {
   }
   handleClick(table: TableWithTableCategory) {
     const drawerRef = this.drawerService.create({
-        nzTitle: "Thông tin Bàn",
-        nzContent: TableDetailComponent,
-        nzWidth: '60%',
-        nzContentParams:{
+      nzTitle: "Thông tin Bàn",
+      nzContent: TableDetailComponent,
+      nzWidth: '60%',
+      nzContentParams: {
         data: table,
-        }
+      }
     }
     );
     drawerRef.afterClose.subscribe(result => {
@@ -139,7 +139,7 @@ export class TableDataComponent {
     const modalRef = this.modal.create({
       nzTitle: "Cập nhật bàn",
       nzContent: UpdateTableFormComponent,
-      nzData : data1,
+      nzData: data1,
       nzFooter: null
     })
     modalRef.afterClose.asObservable().subscribe(

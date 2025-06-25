@@ -11,13 +11,14 @@ import { UserService } from '../../../../../../../shared/services/user/user.serv
 import { ToasterService } from '../../../../../../toastr/toaster.service';
 import { Subject } from 'rxjs';
 import { Report } from '../../../../../../../shared/interface';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
 import { NzModalRef } from 'ng-zorro-antd/modal';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-add-user-form',
@@ -40,7 +41,7 @@ export class AddUserFormComponent {
     private userService: UserService,
     private toastrService: ToasterService,
     private modal: NzModalRef,
-  ) {}
+  ) { }
   private destroy$ = new Subject<void>();
   visible = false;
   passwordVisible = false;
@@ -68,7 +69,7 @@ export class AddUserFormComponent {
     role: new FormControl('', [Validators.required, Validators.nullValidator]),
   });
 
-  ngOnInit(): void {}
+  ngOnInit(): void { }
 
   handleSubmit() {
     if (this.form.invalid) {
@@ -85,11 +86,14 @@ export class AddUserFormComponent {
       .createUser({ name, email, password, phoneNumber, role })
       .subscribe((res) => {
         if (res.errors) {
-          const errorRp: Report = {
-            en: res.errors.join(','),
-            vn: res.errors.join(','),
-          };
-          this.toastrService.error(report.type.error, errorRp);
+          res.errors.forEach(err => {
+            for (const key in error.user) {
+              const keyErr = key as keyof typeof error.user;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.user[keyErr]);
+              }
+            }
+          })
         }
         if (res.statusCode === 'SUCCESS') {
           this.toastrService.success(

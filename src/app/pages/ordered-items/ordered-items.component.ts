@@ -12,7 +12,7 @@ import { OrderSubmitComponent } from '../../components/ordered-items-component/o
 import { ToasterService } from '../../toastr/toaster.service';
 import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
-import { report } from '../../../shared/report';
+import { report } from '../../../shared/message/report';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { RouterLink } from '@angular/router';
