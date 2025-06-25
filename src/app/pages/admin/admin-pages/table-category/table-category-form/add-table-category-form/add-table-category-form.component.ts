@@ -10,13 +10,14 @@ import { ToasterService } from '../../../../../../toastr/toaster.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { Subject } from 'rxjs';
 import { Report } from '../../../../../../../shared/interface';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
 import { TableCategory } from '../../../../../../../shared/interfaces/table-category.interface';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzModalModule, NzModalRef, NzModalService } from 'ng-zorro-antd/modal';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzDrawerModule, NzDrawerService } from 'ng-zorro-antd/drawer';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-add-table-category-form',
@@ -66,11 +67,15 @@ export class AddTableCategoryFormComponent {
     this.tableCategoryService.createTableCategory({ name, level }).subscribe(
       (res) => {
         if (res.errors) {
-          const errorRp: Report = {
-            en: res.errors.join(', '),
-            vn: res.errors.join(', ')
-          }
-          this.toastrService.error(report.type.error, errorRp);
+          res.errors.forEach(err => {
+            for (const key in error.tableCategory) {
+              const keyErr = key as keyof typeof error.tableCategory;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.tableCategory[keyErr]);
+              }
+            }
+          })
+          return;
         }
         if (res.statusCode === 'SUCCESS') {
           this.toastrService.success(report.type.success, report.message.addToList_success);

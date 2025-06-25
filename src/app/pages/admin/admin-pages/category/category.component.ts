@@ -11,7 +11,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { CategoryUpdateManyComponent } from './form/category-update-many/category-update-many.component';
 import { ToasterService } from '../../../../toastr/toaster.service';
-import { report } from '../../../../../shared/report';
+import { report } from '../../../../../shared/message/report';
 import { NzModalService } from 'ng-zorro-antd/modal';
 import { CategoryDragAndDropComponent } from './category-drag-and-drop/category-drag-and-drop.component';
 
@@ -40,7 +40,7 @@ export class CategoryComponent implements OnInit {
   ) { }
   total = 0;
   currPage = 1;
-  pageSize = 10;
+  pageSize = 25;
   keyword = '';
   sortBy = '';
   sortDirection = 'DESC';
@@ -105,7 +105,7 @@ export class CategoryComponent implements OnInit {
     )
   }
   openDragAndDrop() {
-    const category = this.allCategory.filter(f => f.category === null).sort((a,b)=>a.index-b.index);
+    const category = this.allCategory.filter(f => f.category === null).sort((a, b) => a.index - b.index);
     const modalRef = this.modal.create({
       nzTitle: "Sắp xếp danh mục",
       nzContent: CategoryDragAndDropComponent,
@@ -141,7 +141,7 @@ export class CategoryComponent implements OnInit {
         }
         this.getAllCategory();
         this.done = false;
-        
+
       }
     )
   }

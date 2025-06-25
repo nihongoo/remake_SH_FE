@@ -11,7 +11,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { TableCategoryUpdateManyComponent } from './table-category-update-many/table-category-update-many.component';
 import { ToasterService } from '../../../../toastr/toaster.service';
-import { report } from '../../../../../shared/report';
+import { report } from '../../../../../shared/message/report';
 import { NzModalModule, NzModalRef, NzModalService } from 'ng-zorro-antd/modal';
 import { NzDrawerModule, NzDrawerService } from 'ng-zorro-antd/drawer';
 import { MatButtonModule } from '@angular/material/button';
@@ -39,7 +39,7 @@ export class TableCategoryComponent {
 
   total = 0;
   currPage = 1;
-  pageSize = 10;
+  pageSize = 25;
   keyword = '';
   sortBy = '';
   sortDirection = '';
@@ -54,7 +54,7 @@ export class TableCategoryComponent {
     private toastrService: ToasterService,
     private modal: NzModalService,
     private drawerService: NzDrawerService,
-  ) {}
+  ) { }
   ngOnInit(): void {
     this.getTableCategoriesPaging();
   }
@@ -96,7 +96,7 @@ export class TableCategoryComponent {
     modalRef.afterClose.asObservable().subscribe(
       result => {
         this.getTableCategoriesPaging();
-        
+
       }
     )
     // modalRef.afterClose.asObservable().subscribe(result => {

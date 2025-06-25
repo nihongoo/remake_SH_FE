@@ -14,7 +14,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { FoodUpdateManyComponent } from './food-form/food-update-many/food-update-many.component';
 import { ToasterService } from '../../../../toastr/toaster.service';
-import { report } from '../../../../../shared/report';
+import { report } from '../../../../../shared/message/report';
 import { NzModalService } from 'ng-zorro-antd/modal';
 
 @Component({
@@ -35,7 +35,7 @@ export class FoodComponent implements OnInit {
 
   total = 0;
   currPage = 1;
-  pageSize = 10;
+  pageSize = 25;
   keyword = '';
   sortBy = '';
   sortDirection = 'DESC';
@@ -125,10 +125,10 @@ export class FoodComponent implements OnInit {
       nzFooter: null,
       nzWidth: '55%',
       nzClosable: true,
-      nzData:this.category
+      nzData: this.category
     })
     modalRef.afterClose.subscribe((result) => {
-        this.getProductsPaging();
+      this.getProductsPaging();
     })
 
   }

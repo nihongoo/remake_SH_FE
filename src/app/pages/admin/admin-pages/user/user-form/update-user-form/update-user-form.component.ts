@@ -24,10 +24,11 @@ import {
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzInputModule } from 'ng-zorro-antd/input';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
 import { ToasterService } from '../../../../../../toastr/toaster.service';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-update-user-form',
@@ -55,7 +56,7 @@ export class UpdateUserFormComponent {
     private userService: UserService,
     private modal: NzModalRef,
     private toastrService: ToasterService,
-  ) {}
+  ) { }
   private destroy$ = new Subject<void>();
   user?: UserManage;
   passwordVisible = false;
@@ -130,11 +131,21 @@ export class UpdateUserFormComponent {
         phoneNumber,
       })
       .subscribe((res) => {
-        console.log(res);
+        if (res.errors) {
+          res.errors.forEach(err => {
+            for (const key in error.user) {
+              const keyErr = key as keyof typeof error.user;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.user[keyErr]);
+              }
+            }
+          })
+          return;
+        }
         if (res.statusCode === 'SUCCESS') {
           this.toastrService.success(
             report.type.success,
-            report.message.addToList_success,
+            report.message.success,
           );
           this.modal.close(res.data);
         }
@@ -155,7 +166,17 @@ export class UpdateUserFormComponent {
     this.userService
       .updatePassword(this.data.user.id, password)
       .subscribe((res) => {
-        console.log(res);
+        if (res.errors) {
+          res.errors.forEach(err => {
+            for (const key in error.user) {
+              const keyErr = key as keyof typeof error.user;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.user[keyErr]);
+              }
+            }
+          })
+          return;
+        }
         if (res.statusCode === 'SUCCESS') {
           this.toastrService.success(
             report.type.success,
@@ -178,7 +199,17 @@ export class UpdateUserFormComponent {
       return;
     }
     this.userService.updateRole(this.data.user.id, role).subscribe((res) => {
-      console.log(res);
+      if (res.errors) {
+        res.errors.forEach(err => {
+          for (const key in error.user) {
+            const keyErr = key as keyof typeof error.user;
+            if (err === keyErr) {
+              this.toastrService.error(report.type.error, report.message.blank, error.user[keyErr]);
+            }
+          }
+        })
+        return;
+      }
       if (res.statusCode === 'SUCCESS') {
         this.toastrService.success(
           report.type.success,

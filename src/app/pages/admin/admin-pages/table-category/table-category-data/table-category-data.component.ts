@@ -8,7 +8,7 @@ import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { UpdateTableCategoryFormComponent } from '../table-category-form/update-table-category-form/update-table-category-form.component';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { ToasterService } from '../../../../../toastr/toaster.service';
 import { TableCategoryService } from '../../../../../../shared/services/table-category/table-category.service';
 import { NzIconModule } from 'ng-zorro-antd/icon';

@@ -15,7 +15,7 @@ import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
 import { UpdateUserFormComponent } from '../user-form/update-user-form/update-user-form.component';
 import { ToasterService } from '../../../../../toastr/toaster.service';
 import { UserService } from '../../../../../../shared/services/user/user.service';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
 import { NzDrawerModule, NzDrawerService } from 'ng-zorro-antd/drawer';
 import { CommonModule } from '@angular/common';
@@ -43,7 +43,7 @@ export class UserDataComponent {
     private userService: UserService,
     private modal: NzModalService,
     private toastrService: ToasterService,
-  ) {}
+  ) { }
 
   @Input() done = false;
   @Input() listUser?: UserManage[];
@@ -143,7 +143,7 @@ export class UserDataComponent {
       nzTitle: 'Cập nhật người dùng',
       nzContent: UpdateUserFormComponent,
       nzData: {
-          user: user,
+        user: user,
       },
       nzFooter: null,
       nzWidth: '55%',

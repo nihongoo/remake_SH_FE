@@ -11,7 +11,7 @@ import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { OrderService } from '../../../../../../shared/services/order/order.service';
 import { ToasterService } from '../../../../../toastr/toaster.service';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzDrawerModule, NzDrawerService } from 'ng-zorro-antd/drawer';
 
@@ -32,12 +32,12 @@ import { NzDrawerModule, NzDrawerService } from 'ng-zorro-antd/drawer';
   templateUrl: './order-data.component.html',
   styleUrl: './order-data.component.scss',
 })
-export class OrderDataComponent implements OnChanges{
+export class OrderDataComponent implements OnChanges {
   constructor(
     private orderService: OrderService,
     private toastrService: ToasterService,
     private drawerService: NzDrawerService,
-  ) {}
+  ) { }
   @Input() listOrder?: Order[];
   @Input() done = false;
   @Output() refreshData = new EventEmitter();
@@ -49,9 +49,9 @@ export class OrderDataComponent implements OnChanges{
   setOfCheckedId = new Set<string>();
 
   ngOnChanges(changes: SimpleChanges): void {
-      if (this.done) {
-        this.setOfCheckedId.clear();
-      }
+    if (this.done) {
+      this.setOfCheckedId.clear();
+    }
   }
   setSortByAndSortDirection(params: NzTableQueryParams) {
     this.listOrder = undefined;

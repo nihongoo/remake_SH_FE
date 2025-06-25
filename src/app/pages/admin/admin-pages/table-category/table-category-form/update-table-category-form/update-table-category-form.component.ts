@@ -9,11 +9,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { ToasterService } from '../../../../../../toastr/toaster.service';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NZ_MODAL_DATA, NzModalModule, NzModalRef } from 'ng-zorro-antd/modal';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-update-table-category-form',
@@ -40,7 +41,7 @@ export class UpdateTableCategoryFormComponent {
   constructor(
     @Inject(NZ_MODAL_DATA) public data: any,
     private tableCategoryService: TableCategoryService,
-    private toastService: ToasterService,
+    private toastrService: ToasterService,
     private modal: NzModalRef,
   ) { console.log({ data }) }
   private destroy$ = new Subject<void>();
@@ -72,16 +73,23 @@ export class UpdateTableCategoryFormComponent {
     const level = this.form.value.level;
 
     if (this.tableCategories?.id === undefined || this.tableCategories?.id === null) {
-      this.toastService.error(report.type.error, report.type.error);
+      this.toastrService.error(report.type.error, report.type.error);
       return;
     }
     this.tableCategoryService.updateTableCategory(this.tableCategories?.id, { name, level }).subscribe(
       (res) => {
         if (res.errors) {
-          this.toastService.error(report.type.error, report.message.error);
+          res.errors.forEach(err => {
+            for (const key in error.tableCategory) {
+              const keyErr = key as keyof typeof error.tableCategory;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.tableCategory[keyErr]);
+              }
+            }
+          })
           return;
         }
-        this.toastService.success(report.type.success, report.message.success);
+        this.toastrService.success(report.type.success, report.message.success);
         this.modal.close(res.data);
       })
   }

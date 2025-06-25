@@ -10,13 +10,14 @@ import { Category } from '../../../../../../../shared/interfaces/category.interf
 import { MenuService } from '../../../../../../../shared/services/menu.service';
 import { ToasterService } from '../../../../../../toastr/toaster.service';
 import { Report } from '../../../../../../../shared/interface';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
 import { Dialog } from '@angular/cdk/dialog';
 import { NZ_MODAL_DATA, NzModalModule, NzModalRef } from 'ng-zorro-antd/modal';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-add-form',
@@ -94,17 +95,20 @@ export class AddFormComponent implements OnInit, OnDestroy {
     this.menuService.createProduct({ name_en, name_vn, description_en, description_vn, categoryId, price, unit, weight, image, status }).subscribe(
       (res) => {
         if (res.errors) {
-          const errorRp: Report = {
-            en: res.errors.join(','),
-            vn: res.errors.join(','),
-          }
-          this.toastrService.error(report.type.error, errorRp);
+          res.errors.forEach(err => {
+            for (const key in error.food) {
+              const keyErr = key as keyof typeof error.food;
+              if (err === keyErr) {
+                this.toastrService.error(report.type.error, report.message.blank, error.food[keyErr]);
+              }
+            }
+          })
+          return;
         }
-        if (res.statusCode === "SUCCESS") {
-          this.toastrService.success(report.type.success, report.message.addToList_success);
-          this.modal.close();
-          this.dialog.closeAll();
-        }
+        this.toastrService.success(report.type.success, report.message.addToList_success);
+        this.modal.close();
+        this.dialog.closeAll();
+
       }
     )
 

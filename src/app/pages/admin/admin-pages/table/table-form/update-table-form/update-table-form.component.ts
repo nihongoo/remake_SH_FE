@@ -14,7 +14,8 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { ToasterService } from '../../../../../../toastr/toaster.service';
-import { report } from '../../../../../../../shared/report';
+import { report } from '../../../../../../../shared/message/report';
+import { error } from '../../../../../../../shared/message/error';
 
 @Component({
   selector: 'app-update-table-form',
@@ -75,7 +76,14 @@ export class UpdateTableFormComponent {
     this.tableService.updateTable(this.data.table.id, { id, name, categoryId, status }).subscribe((res) => {
 
       if (res.errors) {
-        this.toastrService.error(report.type.error, report.message.error);
+        res.errors.forEach(err => {
+          for (const key in error.table) {
+            const keyErr = key as keyof typeof error.table;
+            if (err === keyErr) {
+              this.toastrService.error(report.type.error, report.message.blank, error.table[keyErr]);
+            }
+          }
+        })
         return;
       }
       this.modal.close(res.data);

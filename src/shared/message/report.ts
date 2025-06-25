@@ -18,9 +18,13 @@ export const report = {
         }
     },
     message: {
+        blank: {
+            en: '',
+            vn: ''
+        },
         success: {
             en: 'Success',
-            vn: 'Thành công'  
+            vn: 'Thành công'
         },
         error: {
             en: 'Fail',

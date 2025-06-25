@@ -5,7 +5,7 @@ import { Category } from '../../../../../../shared/interfaces/category.interface
 import { CategoryService } from '../../../../../../shared/services/category/category.service';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { ToasterService } from '../../../../../toastr/toaster.service';
-import { report } from '../../../../../../shared/report';
+import { report } from '../../../../../../shared/message/report';
 import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
 
 @Component({

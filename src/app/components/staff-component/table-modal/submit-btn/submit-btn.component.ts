@@ -8,7 +8,7 @@ import { OrderService } from '../../../../../shared/services/order/order.service
 import { ToasterService } from '../../../../toastr/toaster.service';
 import { forkJoin, isEmpty } from 'rxjs';
 import { WebsocketService } from '../../../../../shared/services/websocket/websocket.service';
-import { report } from '../../../../../shared/report';
+import { report } from '../../../../../shared/message/report';
 
 @Component({
   selector: 'app-submit-btn',
@@ -17,7 +17,7 @@ import { report } from '../../../../../shared/report';
   templateUrl: './submit-btn.component.html',
   styleUrl: './submit-btn.component.scss',
 })
-export class SubmitBtnComponent implements OnChanges{
+export class SubmitBtnComponent implements OnChanges {
   @Input() orderDetailList: OrderDetail2[] = [];
   @Input() orderDetailListNonFilter: OrderDetail2[] = [];
   @Output() refresh = new EventEmitter();
@@ -34,7 +34,7 @@ export class SubmitBtnComponent implements OnChanges{
     if (this.orderDetailList.length === 0) {
       return;
     }
-    
+
     this.loading = true;
     const updateOrderDetail = this.orderDetailList.map((f) => {
       const orderDetailBodyData: OrderDetail2 = {
@@ -65,7 +65,7 @@ export class SubmitBtnComponent implements OnChanges{
         console.error('Lỗi khi cập nhật một trong các order detail:', err);
       }
     });
-    
+
   }
   handleCancel() {
     if (this.orderDetailList.length === 0) {

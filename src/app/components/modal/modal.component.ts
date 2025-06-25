@@ -16,7 +16,7 @@ import { CustomCurrencyPipe } from '../../../shared/pipes/customCurrency.pipe';
 import { Tables } from '../../../shared/interface';
 import { WebsocketService } from '../../../shared/services/websocket/websocket.service';
 import { LanguageService } from '../../../shared/services/language/language.service';
-import { report } from '../../../shared/report';
+import { report } from '../../../shared/message/report';
 
 @Component({
   selector: 'app-modal',
@@ -63,7 +63,7 @@ export class ModalComponent implements OnInit, OnDestroy {
         name_en: '',
         name_vn: '',
         destination: undefined,
-        index:0,
+        index: 0,
       },
     },
     quantity: 0,
@@ -110,7 +110,7 @@ export class ModalComponent implements OnInit, OnDestroy {
   language = 'VN';
 
   ngOnInit(): void {
-    this.language = this.languageService.language();    
+    this.language = this.languageService.language();
 
     const tableId = localStorage.getItem('tableId');
 
