@@ -36,13 +36,12 @@ export class OrderInvoiceComponent {
   getQrCode() {
     this.orderService.getQrCodeBank().subscribe(
       res => {
-        this.url = res.data[0].domain + res.data[0].qrCodeUrl;
+        this.url = "/" + res.data[0].qrCodeUrl;
       }
     )
   }
   exportPDF() {
     this.loading = true;
-    console.log(this.loading);
     
     const invoiceContentElement = document.getElementById('order_pdf_export') as HTMLElement;
     this.modalRef.updateConfig({
