@@ -38,7 +38,7 @@ export class OrderQrComponent implements OnInit {
   getQrCodeBankImage() {
     this.orderService.getQrCodeBank().subscribe(
       res => {
-        this.url = res.data[0].domain + res.data[0].qrCodeUrl;
+        this.url = "/" + res.data[0].qrCodeUrl;
 
       }
     )
