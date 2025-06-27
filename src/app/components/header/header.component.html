@@ -6,8 +6,9 @@
         nz-dropdown
         [nzDropdownMenu]="menu"
         nzPlacement="bottomLeft"
+        class="menu-btn"
       >
-        <span nz-icon nzType="menu" style="font-size: 26px;" nzTheme="outline"></span>
+        <span nz-icon nzType="menu" style="font-size: 35px;" nzTheme="outline"></span>
       </button>
       <nz-dropdown-menu #menu="nzDropdownMenu">
         <ul nz-menu>
@@ -46,7 +47,7 @@
         <div class="dropdown">
           <button
             class="dropdown-toggle"
-            style="margin-right: 20px"
+            style="margin-right: 20px;font-size: 20px;"
             data-bs-toggle="dropdown"
           >
             {{ language }}

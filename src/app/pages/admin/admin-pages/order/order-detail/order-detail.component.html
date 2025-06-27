@@ -1,58 +1,11 @@
-<!-- <h2 mat-dialog-title>Chi tiết</h2>
-<mat-dialog-content class="mat-typography">
-  <p><b>Mã: </b>{{ order.id }}</p>
-  <p><b>Ngày: </b>{{ order.createdAt | date: "dd/MM/yyyy" }}</p>
-  <p><b>Bàn: </b>{{ order.table.name }}</p>
-  <div class="data">
-
-    <table style="border: black 1px solid;">
-        <thead>
-            <th>Tên món</th>
-            <th>Số lượng</th>
-            <th>Tổng giá</th>
-        </thead>
-        <tbody>
-            @for (item of orderDetail; track item.id) {
-                <tr>
-                    <td>
-                        {{item.productNameVn}}
-                    </td>
-                    <td class="text-center">
-                        {{item.quantity}}
-                    </td>
-                    <td class="text-end">
-                        {{item.totalPrice | customCurrency }}
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-  </div>
-  <p><b>Phương thức thanh toán: </b>{{ order.paymentMethod }}</p>
-  <p><b>Tổng: </b>{{ order.totalPrice | customCurrency }}</p>
-  <p><b>Giảm giá: </b>{{ order.discountPrice | customCurrency }}</p>
-  <p>
-    <b>Khuyến mãi: </b>
-    @if (order.coupon) {
-      {{ order.coupon }}%
-    }
-  </p>
-  <p><b>Khách phải trả: </b>{{ order.finalPrice | customCurrency }}</p>
-  <p><b>Trạng thái: </b>{{ order.status }}</p>
-</mat-dialog-content>
-<mat-dialog-actions align="end" class="action">
-  <button matButton class="btn btn-danger" (click)="deleteOrder(order.id)">Xoá</button>
-  <button matButton class="btn btn-info" (click)="openUpdateOrderForm()">Cập nhật</button>
-</mat-dialog-actions> -->
-
 <nz-descriptions nzTitle="Chi tiết hóa đơn" nzBordered>
   <nz-descriptions-item nzTitle="Tên" [nzSpan]="2">{{
     order.id
   }}</nz-descriptions-item>
-  <nz-descriptions-item nzTitle="Bàn" nzSpan="1">
+  <nz-descriptions-item nzTitle="Bàn" [nzSpan]="2">
     {{ order.table.name }}
   </nz-descriptions-item>
-  <nz-descriptions-item nzTitle="Chi tiết món" nzSpan="3">
+  <nz-descriptions-item nzTitle="Chi tiết món" nzSpan="4">
     <nz-list [nzItemLayout]="'horizontal'" [nzBordered]="true">
       @for (detail of orderDetail; track detail.id) {
         <nz-list-item>
@@ -65,59 +18,50 @@
             </div>
           </div>
         </nz-list-item>
-        <!-- <nz-list-item>
-            <nz-list-item-meta
-              nzAvatar="https://api.dicebear.com/7.x/initials/svg?seed={{
-                detail.productNameEn || 'P'
-              }}"
-              [nzTitle]="detail.productNameEn"
-              [nzDescription]="
-                'Số lượng: ' +
-                detail.quantity +
-                ' • Giá: ' +
-                detail.totalPrice +
-                ' VND'
-              "
-            ></nz-list-item-meta>
-
-            <ul nz-list-item-actions>
-              <nz-list-item-action>
-                <span nz-icon nzType="shopping-cart"></span>
-                {{ detail.quantity }}
-              </nz-list-item-action>
-              <nz-list-item-action>
-                <span nz-icon nzType="dollar"></span>
-                {{ detail.totalPrice }}
-              </nz-list-item-action>
-            </ul>
-          </nz-list-item> -->
       }
     </nz-list>
   </nz-descriptions-item>
 
   <nz-descriptions-item nzTitle="Phương thức thanh toán" [nzSpan]="2">
-    {{ order.paymentMethod }}
+    @if (order.paymentMethod === 'CASH') {
+      Tiền mặt
+    }
+    @if (order.paymentMethod === 'TRANSFER') {
+      Chuyển khoản
+    }
+    @if (order.paymentMethod === 'CREDIT') {
+      Quẹt thẻ
+    }
+    @if (order.paymentMethod === 'DEBIT') {
+      Ghi nợ
+    }
   </nz-descriptions-item>
-  <nz-descriptions-item nzTitle="Ngày tạo" [nzSpan]="1">
+  <nz-descriptions-item nzTitle="Ngày tạo" [nzSpan]="2">
     {{ order.createdAt | date: "dd/MM/yyyy" }}
   </nz-descriptions-item>
   <nz-descriptions-item nzTitle="Khuyến mãi" [nzSpan]="2">
     {{ order.coupon }}
   </nz-descriptions-item>
-  <nz-descriptions-item nzTitle="Trạng thái" [nzSpan]="1">
-    <nz-badge nzStatus="processing" [nzText]="order.status"></nz-badge>
+  <nz-descriptions-item nzTitle="Trạng thái" [nzSpan]="2">
+    <nz-badge nzStatus="processing" [nzText]="order.status === 'CHECKED'?'Đã xác nhận':'Chưa xác nhận'"></nz-badge>
   </nz-descriptions-item>
   <nz-descriptions-item nzTitle="Tổng tiền" [nzSpan]="2">
     {{ order.totalPrice | customCurrency }}
   </nz-descriptions-item>
-  <nz-descriptions-item nzTitle="Tiền khách phải trả" [nzSpan]="1">
+  <nz-descriptions-item nzTitle="Tiền khách phải trả" [nzSpan]="2">
     {{ order.finalPrice | customCurrency }}
+  </nz-descriptions-item>
+  <nz-descriptions-item nzTitle="khách nợ" [nzSpan]="4">
+    {{ order.note}}
   </nz-descriptions-item>
 </nz-descriptions>
 <div class="d-flex justify-content-end my-2 gap-2">
-  <!-- <button matButton class="btn btn-info" (click)="openUpdateOrderForm()">
-    Cập nhật
-  </button> -->
+  <button
+    nz-button
+    nzType="primary"
+    (click)="openInvoice()">
+    Xuất PDF
+  </button>
   <button
     style="border: none; background-color: transparent"
     nz-popconfirm

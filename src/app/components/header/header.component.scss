@@ -1,6 +1,15 @@
 .container {
   background: #132052;
   max-width: 100%;
+  
+  .row{
+    .col{
+      .menu-btn{
+        height: 50px;
+        width: 50px;
+      }
+    }
+  }
 }
 
 i {
@@ -21,7 +30,8 @@ i {
 }
 
 img {
-  max-width: 30px;
+  height: 35px;
+  width: 40px;
 }
 
 button {

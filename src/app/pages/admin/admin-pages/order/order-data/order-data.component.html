@@ -16,7 +16,7 @@
         (nzCheckedChange)="onAllChecked($event)"
         nzWidth="50px"
       ></th>
-      <th nzColumnKey="_id">ID</th>
+      <th nzColumnKey="_id">Mã hóa đơn</th>
       <th nzColumnKey="table.name">Bàn</th>
       <th nzColumnKey="created_at" [nzSortFn]="true">Ngày tạo</th>
       <th nzColumnKey="payment_method" [nzSortFn]="true">Phương thức thanh toán</th>
@@ -60,13 +60,14 @@
               nz-button
               nz-tooltip
               style="border: none; background-color: transparent"
+              (click)="handleClick(data)"
             >
               <span
                 nz-icon
                 nzType="info-circle"
                 nzTheme="outline"
                 style="color: blue"
-                (click)="handleClick(data)"
+                
               >
               </span>
             </button>

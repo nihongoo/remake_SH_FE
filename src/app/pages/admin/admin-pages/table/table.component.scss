@@ -5,40 +5,6 @@
         position: sticky;
         top: 0;
         background-color: white;
-
-        .select {
-            border-radius: 5px;
-        }
-
-        .nav-btn {
-            background-color: rgb(5, 75, 215);
-            color: white;
-        }
-
-        .sortDirection {
-            height: 56px;
-            display: flex;
-            flex-wrap: nowrap;
-            flex-direction: column;
-            justify-content: center;
-            gap: 2px;
-
-            .up-down {
-                cursor: pointer;
-                font-weight: 800;
-                height: 100%;
-                border: black 1px solid;
-                width: fit-content;
-                max-height: fit-content;
-                padding: 0px 9px;
-                border-radius: 5px;
-            }
-
-            .active {
-                background-color: rgb(44, 134, 243);
-                color: white;
-            }
-        }
     }
 
     .paginator {

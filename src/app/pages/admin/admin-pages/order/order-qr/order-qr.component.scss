@@ -1,0 +1,11 @@
+.qr-code {
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+
+    image {
+        height: 20rem;
+        width: 20rem;
+    }
+}

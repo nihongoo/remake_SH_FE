@@ -39,6 +39,11 @@ logout() {
       localStorage.removeItem('role');
       localStorage.removeItem('token');
       this.router.navigate(['/']);
+    },
+    err => {
+      localStorage.removeItem('role');
+      localStorage.removeItem('token');
+      this.router.navigate(['/']);
     }
   )
 }

@@ -57,12 +57,14 @@
 
       <div class="row">
         <div class="col-7">Tổng giá:</div>
-        <div class="col-5 money">{{ order?.totalPrice||0 | customCurrency }}</div>
+        <div class="col-5 money">
+          {{ order?.totalPrice || 0 | customCurrency }}
+        </div>
       </div>
       <div class="row">
         <div class="col-7">Tiền khuyến mãi:</div>
         <div class="col-5 money">
-          -{{ order?.discountPrice||0 | customCurrency }}
+          -{{ order?.discountPrice || 0 | customCurrency }}
         </div>
       </div>
       <div class="row">
@@ -72,7 +74,7 @@
             type="number"
             name=""
             value="0"
-            id=""
+            id="coupon"
             class="money-percent"
             [(ngModel)]="coupon"
             (change)="handleRefresh()"
@@ -82,22 +84,11 @@
     </div>
     <div class="row">
       <strong class="col-7">Khách phải trả: </strong>
-      <strong class="col-5 money">{{ newFinalPrice | customCurrency }}</strong>
+      <strong class="col-5 money">{{ order!.finalPrice - couponPrice!||0 | customCurrency }}</strong>
     </div>
-    <!-- <button
-      class="btn order-btn"
-      (click)="handleOpenModalSubmit()"
-      [disabled]="isModalOpen || !orderComplete"
-    >
-      {{ orderComplete ? "Thanh toán" : "Đang phục vụ" }}
-    </button> -->
+
+    <div class="qr-code">
+      <img [src]="bankUrl" alt="ssss" width="200px" />
+    </div>
   </div>
-  <!-- 
-  <div class="modal-gift p-2 text-white" [hidden]="!isOpen">
-    <input type="number" class="input-newPrice" [(ngModel)]="newTotalPrice">
-    <div class="btn-submit d-flex justify-content-evenly mt-4">
-      <button class="btn-cancel" (click)="closeModal()">Hủy</button>
-      <button class="btn-submition" (click)="handleChangeTotalPrice(updateOrderDetail)">Xác nhận</button>
-    </div>
-  </div> -->
 </div>

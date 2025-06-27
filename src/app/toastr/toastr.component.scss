@@ -1,6 +1,6 @@
 .toastr-container {
   position: fixed;
-  top: 20px;
+  top: 60px;
   right: 20px;
   z-index: 10000;
   display: flex;
@@ -15,7 +15,7 @@
 .toast {
   display: flex;
   align-items: center;
-  width: 320px;
+  width: 260px;
   min-height: 64px;
   border-radius: 4px;
   margin-bottom: 16px;

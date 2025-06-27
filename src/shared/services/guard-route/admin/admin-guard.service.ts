@@ -18,6 +18,7 @@ export class AdminGuardService implements CanActivate {
 
     const isAuth = this.authService.isAuthenticated();
     const role = this.authService.getRole();
+    
     if (!isAuth) {
       localStorage.removeItem('token');
       localStorage.removeItem('role');

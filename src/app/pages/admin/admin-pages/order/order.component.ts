@@ -9,6 +9,9 @@ import { FilterBarComponent } from '../../../../components/admin/filter-bar/filt
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
 import { ToasterService } from '../../../../toastr/toaster.service';
 import { report } from '../../../../../shared/message/report';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
+import { OrderQrComponent } from './order-qr/order-qr.component';
 
 @Component({
   selector: 'app-order',
@@ -17,65 +20,66 @@ import { report } from '../../../../../shared/message/report';
     OrderDataComponent,
     MatPaginatorModule,
     FilterBarComponent,
-    NzPaginationModule
+    NzPaginationModule,
+    NzButtonModule,
+    NzModalModule,
   ],
   templateUrl: './order.component.html',
-  styleUrl: './order.component.scss'
+  styleUrl: './order.component.scss',
 })
 export class OrderComponent implements OnInit {
   listOrder: Order[] = [];
   listPaymentSelect: ISelect[] = [
     {
-      name: "Tiền mặt",
-      value: "CASH",
-      col: '6'
+      name: 'Tiền mặt',
+      value: 'CASH',
+      col: '6',
     },
     {
-      name: "Chuyển khoản",
-      value: "TRANSFER",
-      col: '6'
+      name: 'Chuyển khoản',
+      value: 'TRANSFER',
+      col: '6',
     },
     {
-      name: "Quẹt thẻ",
-      value: "CREDIT",
-      col: '6'
+      name: 'Quẹt thẻ',
+      value: 'CREDIT',
+      col: '6',
     },
     {
-      name: "Ghi nợ",
-      value: "DEBIT",
-      col: '6'
-    }
-  ]
+      name: 'Ghi nợ',
+      value: 'DEBIT',
+      col: '6',
+    },
+  ];
   listTableSelect: ISelect[] = [];
   listStatusSelect: ISelect[] = [
     {
       name: 'Chưa xác nhận',
       value: 'UNCHECKED',
-      col: '6'
+      col: '6',
     },
     {
       name: 'Đã xác nhận',
       value: 'CHECKED',
-      col: '6'
-    }
+      col: '6',
+    },
   ];
   listRadio: any[] = [
     {
       name: 'Bàn',
       field: 'table_id',
-      data: this.listTableSelect
+      data: this.listTableSelect,
     },
     {
       name: 'Trạng thái',
       field: 'status',
-      data: this.listStatusSelect
+      data: this.listStatusSelect,
     },
     {
       name: 'Phương thức thanh toán',
       field: 'payment',
-      data: this.listPaymentSelect
+      data: this.listPaymentSelect,
     },
-
   ];
   currPage: number = 1;
   pageSize: number = 25;
@@ -85,6 +89,7 @@ export class OrderComponent implements OnInit {
   table: string = '';
   firstTime: string = '';
   secondTime: string = '';
+  search: string = '';
   sortBy: string = '';
   sortDirection: string = '';
   listChecked: string[] = [];
@@ -93,51 +98,54 @@ export class OrderComponent implements OnInit {
   constructor(
     private orderService: OrderService,
     private tableService: TableService,
-    private toastrService: ToasterService
-  ) { }
+    private toastrService: ToasterService,
+    private modal: NzModalService,
+  ) {}
   ngOnInit(): void {
-    this.tableService.getTableObservable().subscribe(
-      (res) => {
-        res.data.forEach(table => {
-          table.table.forEach(t => {
-            const pairTable = {
-              name: t.name,
-              value: t.id,
-              col: '6'
-            }
-            this.listTableSelect.push(pairTable);
-          })
-        })
-
-      }
-    )
-    this.getOrderPaging()
+    this.tableService.getTableObservable().subscribe((res) => {
+      res.data.forEach((table) => {
+        table.table.forEach((t) => {
+          const pairTable = {
+            name: t.name,
+            value: t.id,
+            col: '6',
+          };
+          this.listTableSelect.push(pairTable);
+        });
+      });
+    });
+    this.getOrderPaging();
   }
   getOrderPaging() {
-    this.orderService.getOrderPaging(
-      this.currPage,
-      this.sortBy,
-      this.sortDirection,
-      this.pageSize,
-      this.status,
-      this.table,
-      this.paymentType,
-      this.firstTime,
-      this.secondTime
-    ).subscribe(
-      (res) => {
+    this.orderService
+      .getOrderPaging(
+        this.currPage,
+        this.sortBy,
+        this.sortDirection,
+        this.pageSize,
+        this.status,
+        this.table,
+        this.paymentType,
+        this.firstTime,
+        this.secondTime,
+        this.search,
+      )
+      .subscribe((res) => {
         if (res.errors) {
           this.listOrder = [];
           this.totalOrder = 0;
         } else {
           this.listOrder = res.data;
-          this.totalOrder = res.meta.total
+          this.totalOrder = res.meta.total;
         }
-      }
-    )
+      });
+  }
+  handleSetName(search: string = '') {
+    this.search = search;
+    this.getOrderPaging();
   }
   handlePage() {
-    this.getOrderPaging()
+    this.getOrderPaging();
   }
   setDateValue(date: any) {
     console.log(date);
@@ -151,7 +159,6 @@ export class OrderComponent implements OnInit {
       this.secondTime = this.convertFormatTime(date.end);
       this.getOrderPaging();
     }
-
   }
   convertFormatTime(time: Date): string {
     const day = String(time.getDate()).padStart(2, '0');
@@ -167,9 +174,9 @@ export class OrderComponent implements OnInit {
       this.table = $event.value;
     }
     if ($event.field === 'status') {
-      this.status = $event.value
+      this.status = $event.value;
     }
-    this.getOrderPaging()
+    this.getOrderPaging();
   }
   setSortData($event: any) {
     this.sortBy = $event.sortBy;
@@ -183,20 +190,30 @@ export class OrderComponent implements OnInit {
 
   deleteMany() {
     this.done = true;
-    this.orderService.deleteManyOrders(this.listChecked).subscribe(
-      res => {
-        if (res.errors) {
-          return;
-        }
-        if (res.data.failed > 0) {
-          this.toastrService.info(report.type.info, report.message.success, `${res.data.success}/${res.data.success + res.data.failed}`)
-        } else {
-          this.toastrService.success(report.type.success, report.message.success)
-        }
-        this.listChecked = [];
-        this.done = false;
-        this.getOrderPaging();
+    this.orderService.deleteManyOrders(this.listChecked).subscribe((res) => {
+      if (res.errors) {
+        return;
       }
-    )
+      if (res.data.failed > 0) {
+        this.toastrService.info(
+          report.type.info,
+          report.message.success,
+          `${res.data.success}/${res.data.success + res.data.failed}`,
+        );
+      } else {
+        this.toastrService.success(report.type.success, report.message.success);
+      }
+      this.listChecked = [];
+      this.done = false;
+      this.getOrderPaging();
+    });
+  }
+  openQrModal() {
+    const modalRef = this.modal.create({
+      nzTitle: 'Mã Qr thanh toán',
+      nzContent: OrderQrComponent,
+      nzFooter: null,
+      nzClosable: true,
+    });
   }
 }

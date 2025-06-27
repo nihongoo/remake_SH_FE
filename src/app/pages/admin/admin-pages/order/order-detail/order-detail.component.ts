@@ -14,6 +14,8 @@ import { NzListModule } from 'ng-zorro-antd/list';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
+import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
+import { OrderInvoiceComponent } from '../order-invoice/order-invoice.component';
 
 @Component({
   selector: 'app-order-detail',
@@ -27,18 +29,21 @@ import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
     NzBadgeModule,
     NzButtonModule,
     NzDescriptionsModule,
-    NzPopconfirmModule
+    NzPopconfirmModule,
+    NzModalModule
   ],
   templateUrl: './order-detail.component.html',
   styleUrl: './order-detail.component.scss'
 })
 export class OrderDetailComponent implements OnInit, OnDestroy {
+
   @Input() order!: Order;
 
   constructor(
     private orderService: OrderService,
     private drawRef: NzDrawerRef,
-    private toastr: ToasterService
+    private toastr: ToasterService,
+    private modal: NzModalService
   ) { }
   private destroy$ = new Subject<void>();
   @Output() dataChange = new EventEmitter();
@@ -73,5 +78,16 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+  openInvoice() {
+    const order = this.order;
+    order.orderDetails = this.orderDetail;
+    
+    this.modal.create({
+      nzTitle: 'Hoá đơn',
+      nzContent: OrderInvoiceComponent,
+      nzData: order,
+      nzFooter: null,
+    })
   }
 }

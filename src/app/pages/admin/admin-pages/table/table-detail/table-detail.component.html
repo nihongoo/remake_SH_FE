@@ -1,29 +1,24 @@
-<button
-  nz-button
-  nzType="primary"
-  (click)="handleChangeLanguage()"
->
+<button nz-button nzType="primary" (click)="handleChangeLanguage()">
   {{ language }}
 </button>
 
-@if (language === 'VN') {
-<nz-descriptions nzTitle="Chi tiết bàn" nzBordered> 
+@if (language === "VN") {
+  <nz-descriptions nzTitle="Chi tiết bàn" nzBordered>
     <nz-descriptions-item nzTitle="Id" [nzSpan]="3">
-        {{data.id}}
+      {{ data.id }}
     </nz-descriptions-item>
     <nz-descriptions-item nzTitle="Tên" [nzSpan]="3">
-        {{data.name}}
+      {{ data.name }}
     </nz-descriptions-item>
     <nz-descriptions-item nzTitle="Loại bàn" [nzSpan]="3">
-        {{data.category.name}}
+      {{ data.category.name }}
     </nz-descriptions-item>
-</nz-descriptions>
-<div class="d-flex justify-content-end my-2 gap-2">
-    <button
-      nz-button
-      nzType="primary"
-      (click)="openUpdateDialog()"
-    >
+    <nz-descriptions-item nzTitle="Mã QR" [nzSpan]="3">
+      <nz-qrcode [nzValue]="origin"></nz-qrcode>
+    </nz-descriptions-item>
+  </nz-descriptions>
+  <div class="d-flex justify-content-end my-2 gap-2">
+    <button nz-button nzType="primary" (click)="openUpdateDialog()">
       Cập nhật
     </button>
 
@@ -36,30 +31,26 @@
       [nzSize]="size"
       nzType="default"
       (nzOnConfirm)="deleteTable(data.id)"
-      style="background-color: red; color: #fff;"
+      style="background-color: red; color: #fff"
     >
       Xóa
     </button>
   </div>
 }
-@if (language === 'EN') {
-<nz-descriptions nzTitle="Table Detail" nzBordered> 
+@if (language === "EN") {
+  <nz-descriptions nzTitle="Table Detail" nzBordered>
     <nz-descriptions-item nzTitle="Id" [nzSpan]="3">
-        {{data.id}}
+      {{ data.id }}
     </nz-descriptions-item>
     <nz-descriptions-item nzTitle="Name" [nzSpan]="3">
-        {{data.name}}
+      {{ data.name }}
     </nz-descriptions-item>
     <nz-descriptions-item nzTitle="Category" [nzSpan]="3">
-        {{data.category.name}}
+      {{ data.category.name }}
     </nz-descriptions-item>
-</nz-descriptions>
-<div class="d-flex justify-content-end my-2 gap-2">
-    <button
-      nz-button
-      nzType="primary"
-      (click)="openUpdateDialog()"
-    >
+  </nz-descriptions>
+  <div class="d-flex justify-content-end my-2 gap-2">
+    <button nz-button nzType="primary" (click)="openUpdateDialog()">
       Update
     </button>
 
@@ -72,7 +63,7 @@
       [nzSize]="size"
       nzType="default"
       (nzOnConfirm)="deleteTable(data.id)"
-      style="background-color: red; color: #fff;"
+      style="background-color: red; color: #fff"
     >
       Delete
     </button>

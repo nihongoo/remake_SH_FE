@@ -6,6 +6,7 @@
     (openModalSubmit)="openModalSubmit()"
     [order]="order"
     [listOrderDetail]="listOrderDetail"
+    [bankUrl]="bankUrl"
     class="bill"
   />
 
@@ -42,57 +43,78 @@
         Ghi nợ
       </div>
     </div>
-    <div
-      class="payment-customer gap-2"
-      [hidden]="order.paymentMethod !== 'CASH'"
-    >
-      <div class="customer-pay d-block">
-        <label for="pay"> Tiền khách đưa: </label><br />
-        <div class="pay-input d-flex">
-          <input
-            type="number"
-            [(ngModel)]="customerPay"
-            (change)="calculatePayment()"
-            id="pay"
-          />
-          <label for="pay">vnđ</label>
+    @if (order.paymentMethod === "CASH") {
+      <div>
+        <div class="payment-customer gap-2">
+          <div class="customer-pay d-block">
+            <label for="pay"> Tiền khách đưa: </label><br />
+            <div class="pay-input d-flex">
+              <input
+                type="number"
+                [(ngModel)]="customerPay"
+                (change)="calculatePayment()"
+                id="pay"
+              />
+              <label for="pay">vnđ</label>
+            </div>
+          </div>
+          <div class="customer-pay d-block">
+            <label for="pay"> Tiền trả khách: </label><br />
+            <div class="pay-input d-flex">
+              <input
+                type="number"
+                [(ngModel)]="payBackCustomer"
+                id="pay"
+                [readOnly]="true"
+              />
+              <label for="pay">vnđ</label>
+            </div>
+          </div>
+        </div>
+        <div class="value-list container-fluid">
+          <div class="row">
+            <div
+              class="value col-sm-3"
+              (click)="handleIncreaseCustomerPay(100000)"
+            >
+              100.000
+            </div>
+            <div
+              class="value col-sm-3"
+              (click)="handleIncreaseCustomerPay(200000)"
+            >
+              200.000
+            </div>
+            <div
+              class="value col-sm-3"
+              (click)="handleIncreaseCustomerPay(500000)"
+            >
+              500.000
+            </div>
+            <div
+              class="value col-sm-3"
+              (click)="handleIncreaseCustomerPay(1000000)"
+            >
+              1.000.000
+            </div>
+          </div>
         </div>
       </div>
-      <div class="customer-pay d-block">
-        <label for="pay"> Tiền trả khách: </label><br />
-        <div class="pay-input d-flex">
-          <input
-            type="number"
-            [(ngModel)]="payBackCustomer"
-            id="pay"
-            [readOnly]="true"
-          />
-          <label for="pay">vnđ</label>
-        </div>
+    }
+
+    @if (order.paymentMethod === 'DEBIT') {
+      <div class="note">
+        <textarea 
+          name="" 
+          id="note"
+          nz-input
+          rows="4"
+          [(ngModel)]="note"
+          placeholder="Ghi chú"
+        ></textarea>
       </div>
-    </div>
-    <div
-      class="value-list container-fluid"
-      [hidden]="order.paymentMethod !== 'CASH'"
-    >
-      <div class="row">
-        <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(100000)">
-          100.000
-        </div>
-        <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(200000)">
-          200.000
-        </div>
-        <div class="value col-sm-3" (click)="handleIncreaseCustomerPay(500000)">
-          500.000
-        </div>
-        <div
-          class="value col-sm-3"
-          (click)="handleIncreaseCustomerPay(1000000)"
-        >
-          1.000.000
-        </div>
-      </div>
-    </div>
+    }
+
     <div class="submit-order">
       <div class="btn btn-cancel" (click)="openModalSubmit()">Hủy</div>
       <button

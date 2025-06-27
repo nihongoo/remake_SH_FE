@@ -1,18 +1,25 @@
+<div class="action-bar justify-content-start mt-2 py-2">
+  <button nz-button nzType="primary" (click)="openQrModal()">
+    QR thanh toán
+  </button>
+</div>
 <div class="order-page">
   <div class="filter-bar">
     <app-filter-bar
+      [haveInput]="true"
       [haveDate]="true"
       [listRadio]="listRadio"
       [haveExpand]="true"
       [haveListChecked]="listChecked.length > 0"
       [haveUpdateBtn]="false"
+      (name)="handleSetName($event)"
       (selectDate)="setDateValue($event)"
       (data)="setDataFilter($event)"
       (deleteMany)="deleteMany()"
       class="w-100"
     ></app-filter-bar>
   </div>
-      <!-- <div class="action-bar justify-content-end mt-2 py-2">
+  <!-- <div class="action-bar justify-content-end mt-2 py-2">
         <button nz-button nzType="primary" (click)="openAddForm()">
             <span nz-icon nzType="plus" nzTheme="outline" ></span>
             Tạo mới
@@ -35,7 +42,7 @@
       [nzPageSize]="pageSize"
       [(nzPageIndex)]="currPage"
       [(nzPageSize)]="pageSize"
-      [nzPageSizeOptions]="[5,10,25,50,100]"
+      [nzPageSizeOptions]="[5, 10, 25, 50, 100]"
       (nzPageIndexChange)="handlePage()"
       (nzPageSizeChange)="handlePage()"
     >

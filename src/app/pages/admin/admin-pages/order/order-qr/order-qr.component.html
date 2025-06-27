@@ -1,0 +1,35 @@
+<div class="qr-code">
+  <div class="image">
+    <img
+      nz-image
+      width="100%"
+      height="100%"
+      nzDisablePreview
+      [nzSrc]="url"
+      alt="qrcode"
+    />
+  </div>
+</div>
+<div>
+  <!-- <label for="input-qr">Mã QR thanh toán</label>
+  <input type="file" (change)="OnFileSelected($event)" #fileInput id="input-qr"> <br>
+  <button 
+    nz-button
+    nzType="primary"
+    (click)="OnUpload()"
+  >Thay đổi mã Qr</button> -->
+  <nz-upload
+    [nzAction]="beDomain"
+    [nzHeaders]="{ authorization: auth }"
+    [nzData]="{folder: 'qrcode'}"
+    (nzChange)="handleChange($event)"
+  >
+    <button nz-button>
+      <span nz-icon nzType="upload"></span>
+      Nhấn để thay đổi mã QR
+    </button>
+  </nz-upload>
+</div>
+<div class="d-flex justify-content-end gap-1">
+  <button nz-button nzDanger>Hủy</button>
+</div>
