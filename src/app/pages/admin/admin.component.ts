@@ -38,13 +38,20 @@ export class AdminComponent {
   constructor(
     private userService: UserService,
     private router: Router,
-  ) {}
+  ) { }
   isCollapsed = false;
   logout() {
-    this.userService.logout().subscribe((res) => {
-      localStorage.removeItem('role');
-      localStorage.removeItem('token');
-      this.router.navigate(['/']);
-    });
+    this.userService.logout().subscribe(
+      (res) => {
+        localStorage.removeItem('role');
+        localStorage.removeItem('token');
+        this.router.navigate(['/']);
+      },
+      (err) => {
+        localStorage.removeItem('role');
+        localStorage.removeItem('token');
+        this.router.navigate(['/']);
+      }
+    );
   }
 }

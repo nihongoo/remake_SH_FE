@@ -21,6 +21,7 @@ export interface Order {
   completedAt: Date;
   status: CheckType;
   orderDetails: OrderDetail2[];
+  note?: string;
 }
 
 export interface OrderDetail {
@@ -67,6 +68,7 @@ export interface OrderBodyData {
   completedAt: Date;
   status: CheckType;
   customerId: string;
+  note?: string;
 }
 
 export interface OrderDetailBodyData {

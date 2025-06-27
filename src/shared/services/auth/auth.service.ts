@@ -28,6 +28,7 @@ export class AuthService {
       return "";
     }
     const decoded: UserJwtPayload = jwtDecode(token);
+    
     return decoded.authority;
   }
   isNotExprired(token:string):boolean {

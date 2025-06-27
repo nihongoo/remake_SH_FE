@@ -30,6 +30,7 @@ import { OrderService } from '../../../../shared/services/order/order.service';
 export class BillDetailComponent implements OnChanges {
   updateOrderDetail?: OrderDetail2;
   isOpen = false;
+  @Input() bankUrl = '';
   
   @Output() reloadOrder = new EventEmitter();
 
@@ -42,15 +43,16 @@ export class BillDetailComponent implements OnChanges {
   @Output() openModalSubmit = new EventEmitter();
   @Input() order?: Order;
   orderComplete = true;
-  newFinalPrice = 0;
+  couponPrice = 0;
+  // newFinalPrice = 0;
   @Input() listOrderDetail: OrderDetail2[] = [];
   constructor(private orderService: OrderService) {}
   ngOnChanges(changes: SimpleChanges): void {
     if (!this.order) {
       return;
     }
-    this.newFinalPrice = this.order.finalPrice;
-    this.newFinalPrice -= (this.coupon / 100) * this.order.finalPrice;
+    // this.newFinalPrice = this.order.finalPrice;
+    // this.newFinalPrice -= (this.coupon / 100) * this.order.finalPrice;
 
     let orderComplete = true;
     this.listOrderDetail.forEach((orderDetail) => {
@@ -64,8 +66,7 @@ export class BillDetailComponent implements OnChanges {
     if (!this.order) {
       return;
     }
-    this.newFinalPrice = this.order.finalPrice;
-    this.newFinalPrice -= (this.coupon / 100) * this.order.finalPrice;
+    this.couponPrice = this.coupon / 100 * this.order.totalPrice 
     this.refresh.emit(this.coupon);
   }
 
@@ -101,7 +102,7 @@ export class BillDetailComponent implements OnChanges {
             this.orderService
               .updateOrderById(this.order.id, orderBodyData)
               .subscribe((res) => {
-                this.newFinalPrice = 0;
+                // this.newFinalPrice = 0;
                 this.isOpen = false;
                 this.reloadOrder.emit();
               });

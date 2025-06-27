@@ -5,7 +5,6 @@ import { OrderService } from '../../../../../shared/services/order/order.service
 import {
   Order,
   OrderBodyData,
-  OrderDetail,
   OrderDetail2,
 } from '../../../../../shared/interfaces/order.interface';
 import { ToasterService } from '../../../../toastr/toaster.service';
@@ -14,15 +13,22 @@ import { Tables } from '../../../../../shared/interface';
 import { FormsModule } from '@angular/forms';
 import { WebsocketService } from '../../../../../shared/services/websocket/websocket.service';
 import { report } from '../../../../../shared/message/report';
+import { NzInputModule } from 'ng-zorro-antd/input';
 
 @Component({
   selector: 'app-bill',
   standalone: true,
-  imports: [BillDetailComponent, FormsModule],
+  imports: [
+    BillDetailComponent,
+    FormsModule,
+    NzInputModule
+  ],
   templateUrl: './bill.component.html',
   styleUrl: './bill.component.scss',
 })
 export class BillComponent implements OnInit {
+
+  bankUrl = ''
   newFinalPrice = 0;
   order: Order = {
     id: '',
@@ -58,6 +64,9 @@ export class BillComponent implements OnInit {
 
   listOrderDetail: OrderDetail2[] = [];
   coupon = 0;
+  couponPrice = 0
+
+  note = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -85,11 +94,8 @@ export class BillComponent implements OnInit {
     this.orderService.getOderByIdObservable(id).subscribe(
       (res) => {
         this.order = res.data;
-
-        if (this.newFinalPrice === 0) {
-          this.customerPay = this.order.finalPrice;
-          this.payBackCustomer = this.customerPay - this.order.finalPrice;
-        }
+        this.customerPay = this.order.totalPrice - this.couponPrice;
+        this.payBackCustomer = 0;
         this.getOrderDetail(this.order.id);
       },
       (err) => {
@@ -103,17 +109,21 @@ export class BillComponent implements OnInit {
       id: orderId,
       tableId: this.order.table.id,
       userId: this.order.user.id,
-      customerId: '0123456789',
+      customerId: '',
       totalPrice: this.order.totalPrice,
       discountPrice: this.order.discountPrice,
       coupon: this.coupon,
-      finalPrice: this.newFinalPrice,
+      finalPrice: this.order.totalPrice - this.couponPrice,
       paymentMethod: this.order.paymentMethod,
       createdAt: this.order.createdAt,
       paymentedAt: this.order.paymentedAt,
       completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
       status: 'CHECKED',
+      note: this.note||"",  
     };
+    console.log(orderBodyData);
+    
+    
     this.orderService.updateOrderById(orderId, orderBodyData).subscribe(
       (res) => {
         const tableUpdate: Tables = {
@@ -142,10 +152,6 @@ export class BillComponent implements OnInit {
     );
   }
   handleClick(payment: string, orderId: string) {
-    if (this.newFinalPrice === 0) {
-      this.newFinalPrice = this.order.finalPrice;
-    }
-    console.log(this.newFinalPrice);
 
     const orderBodyData: OrderBodyData = {
       id: orderId,
@@ -201,6 +207,11 @@ export class BillComponent implements OnInit {
           }
         });
         this.isOpen = open;
+        this.orderService.getQrCodeBank().subscribe(
+          res => {
+            this.bankUrl = res.data[0].domain+res.data[0].qrCodeUrl;
+          }
+        )
       }
     );
   }
@@ -210,15 +221,18 @@ export class BillComponent implements OnInit {
 
   handleIncreaseCustomerPay(number: number) {
     this.customerPay += number;
-    this.payBackCustomer = this.customerPay - this.newFinalPrice;
+    this.payBackCustomer = this.customerPay - (this.order.totalPrice - this.couponPrice);
   }
   calculatePayment() {
-    this.payBackCustomer = this.customerPay - this.newFinalPrice;
+    this.payBackCustomer = this.customerPay - (this.order.totalPrice - this.couponPrice);
   }
   minusFinalPrice(coupon: number) {
-    this.coupon = coupon;
-    this.newFinalPrice = this.order.finalPrice - (this.order.totalPrice * coupon) / 100;
-    this.customerPay = this.newFinalPrice;
+    this.coupon = coupon
+    this.couponPrice = this.order.totalPrice * coupon / 100;
+
+    this.customerPay = this.order.totalPrice - this.couponPrice;
+    this.payBackCustomer = this.customerPay - (this.order.totalPrice - this.couponPrice);
+
   }
   handleReloadOrder() {
     this.getOrderById(this.order.id);

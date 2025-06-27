@@ -151,7 +151,8 @@ export class OrderService {
     table_id: string = '',
     payment_method: string = '',
     firstTime: string = '',
-    secondTime: string = ''
+    secondTime: string = '',
+    search: string = ''
   ): Observable<ApiResponse<Order[]>> {
 
     const params = {
@@ -163,7 +164,8 @@ export class OrderService {
       table_id,
       payment_method,
       firstTime,
-      secondTime
+      secondTime,
+      search
     }
 
     return this.httpService.get<ApiResponse<Order[]>>(
@@ -196,5 +198,17 @@ export class OrderService {
         withCredentials: true
       }
     )
+  }
+
+  getQrCodeBank(): Observable<any> {
+    return this.httpService.get(api.apiUrl + "/qrcode/qrcodes");
+  }
+
+  upLoadQrCodeImage(formData: FormData): Observable<any>{
+    
+    return this.httpService.post<any>(api.apiUrl + api.admin + '/qrcode/upload', formData, {
+      headers: this.setHeader(),
+      withCredentials: true,
+    })
   }
 }

@@ -63,7 +63,6 @@ export class TableDataComponent {
       this.done = false;
       this.checked = false;
     }
-    console.log(this.setOfCheckedId);
 
   }
 

@@ -3,7 +3,6 @@ import { CategoryDataComponent } from './category-data/category-data.component';
 import { CategoryService } from '../../../../../shared/services/category/category.service';
 import { Category, CategoryFormat } from '../../../../../shared/interfaces/category.interface';
 import { FormsModule } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
 import { FormAddComponent } from './form/form-add/form-add.component';
 import { FilterBarComponent } from '../../../../components/admin/filter-bar/filter-bar.component';
 import { NzPaginationModule } from 'ng-zorro-antd/pagination';
@@ -34,7 +33,6 @@ export class CategoryComponent implements OnInit {
 
   constructor(
     private categoryService: CategoryService,
-    private dialog: MatDialog,
     private toastrService: ToasterService,
     private modal: NzModalService,
   ) { }
@@ -141,6 +139,7 @@ export class CategoryComponent implements OnInit {
         }
         this.getAllCategory();
         this.done = false;
+        this.listChecked = [];
 
       }
     )
