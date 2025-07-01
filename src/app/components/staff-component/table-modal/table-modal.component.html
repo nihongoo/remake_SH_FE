@@ -4,19 +4,19 @@
       <app-list-order-detail
         [orderDetailList]="pendingList"
         [orderDetailListNonFilter]="orderDetailList"
-        (refreshModal)="sendMessage()"
+        (refreshModal)="sendMessage('OrderDetail')"
       />
       <app-submit-btn
         [orderDetailList]="pendingList"
         [orderDetailListNonFilter]="orderDetailList"
-        (refresh)="sendMessage()"
+        (refresh)="sendMessage('KITCHEN')"
       />
     </mat-tab>
     <mat-tab label="Đang làm">
       <app-list-order-detail
         [orderDetailList]="processingList"
         [orderDetailListNonFilter]="orderDetailList"
-        (refreshModal)="sendMessage()"
+        (refreshModal)="sendMessage('OrderDetail')"
       />
     </mat-tab>
     <mat-tab label="Hoàn thành">

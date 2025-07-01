@@ -18,7 +18,7 @@
       ></th>
       <th nzColumnKey="_id" [nzSortFn]="true">Mã bàn</th>
       <th nzColumnKey="name" [nzSortFn]="true">Tên</th>
-      <th nzColumnKey="category.name" [nzSortFn]="true">Loại</th>
+      <th nzColumnKey="category.name" [nzSortFn]="true">Danh mục bàn</th>
       <th nzColumnKey="action" nzWidth="150px">Tùy chỉnh</th>
     </tr>
   </thead>
@@ -41,13 +41,14 @@
               nz-button
               nz-tooltip
               style="border: none; background-color: transparent"
+              (click)="handleClick(data)"
             >
               <span
                 nz-icon
                 nzType="info-circle"
                 nzTheme="outline"
                 style="color: blue"
-                (click)="handleClick(data)"
+                
               >
               </span>
             </button>

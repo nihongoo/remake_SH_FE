@@ -10,10 +10,9 @@ import {
   Category,
   GroupCategory,
 } from '../../../shared/interfaces/category.interface';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { TableService } from '../../../shared/services/table/table.service';
 import { ToasterService } from '../../toastr/toaster.service';
-import { TestBed } from '@angular/core/testing';
 import { TableBodyData } from '../../../shared/interfaces/table.interface';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { OrderBodyData } from '../../../shared/interfaces/order.interface';
@@ -161,7 +160,16 @@ export class HomeComponent implements OnInit {
     this.orderService.getOneOrderByTableId(tableId).subscribe(
       (res) => {
         if (res.errors) {
-          this.orderService.createOrder({ tableId: tableId, userId: '67ef64b4cb41160882da5002', totalPrice: 0, finalPrice: 0, discountPrice: 0, coupon: 0, status: "UNCHECKED" } as OrderBodyData).subscribe(
+          this.orderService.createOrder(
+            {
+              tableId: tableId,
+              userId: '67ef64b4cb41160882da5002',
+              totalPrice: 0,
+              finalPrice: 0,
+              discountPrice: 0,
+              coupon: 0,
+              status: "UNCHECKED"
+            } as OrderBodyData).subscribe(
             (res) => {
               localStorage.setItem("orderId", res.data.id);
             }

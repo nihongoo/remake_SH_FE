@@ -15,6 +15,10 @@
         font-weight: bold;
         line-height: 25px;
       }
+      .order-detail-note{
+        word-break: break-all;
+        white-space: normal;
+      }
     }
 
     .order-detail-quantity {
@@ -59,7 +63,8 @@
       align-items: center;
       display: flex;
       .open-button {
-        padding-left: 0;
+        font-size: 1.5rem;
+        padding-left: 4rem;
         padding-right: 0;
         border-radius: 0;
       }
@@ -75,6 +80,7 @@
       }
       .rotate-arrow {
         transform: rotate(180deg);
+        padding-left: 0px;
       }
     }
   }

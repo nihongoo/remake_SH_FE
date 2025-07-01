@@ -27,18 +27,6 @@ export class KitchenComponent implements OnInit, OnDestroy {
     private webSocketService: WebsocketService,
   ) {}
   ngOnInit(): void {
-    this.userService.getCurrentUser()
-      .pipe()
-      .subscribe(
-      (res) => {
-        if (res.errors) {
-          this.router.navigate(['/']);
-        }
-        if (res.data.role === 'STAFF') {
-          this.router.navigate(['/staff']);
-        }
-      }
-    );
     this.getAllOrderDetailByStatus();
     this.webSocketService.onMessage().subscribe(message => {
       console.log("Recive message websocket");

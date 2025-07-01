@@ -16,7 +16,6 @@ import { UserService } from '../shared/services/user/user.service';
 })
 export class AppComponent implements OnInit, OnDestroy {
   title = 'SafeHouse';
-  role$?: Promise<string>;
   constructor(
     private webSocketService: WebsocketService,
     public userService: UserService

@@ -1,20 +1,17 @@
-<div class="order-pdf p-2" id="order_pdf_export">
-  @if (loading) {
-    <nz-spin></nz-spin>
-  } @else {
-    <header class="w-100 text-center">
+<div class="order-pdf" id="invoice" #invoice>
+    <header id="header-invoice">
       <h5>Hoá đơn bán hàng</h5>
-      <p>{{ order.createdAt | date: "dd-MM-yy HH:mm:ss  " }}</p>
+      <p>{{ order.createdAt | date: "dd-MM-yyyy HH:mm:ss  " }}</p>
     </header>
     <main>
       <p>Mã hóa đơn: {{ order.id }}</p>
       <p>Bàn: {{ order.table.name }}</p>
       <p>Người bán: {{ order.user.name }}</p>
-      <table class="w-100 border-bottom">
-        <thead class="border-bottom">
+      <table >
+        <thead>
           <th>Đơn giá</th>
-          <th class="text-center">Số lượng</th>
-          <th class="text-end">Tổng</th>
+          <th class="qty">Số lượng</th>
+          <th class="total">Tổng</th>
         </thead>
         <tbody>
           @for (item of order.orderDetails; track item.id) {
@@ -25,35 +22,36 @@
             </tr>
             <tr>
               <td>{{ item.productPrice | customCurrency }}</td>
-              <td class="text-center">{{ item.quantity | customCurrency }}</td>
-              <td class="text-end">{{ item.totalPrice | customCurrency }}</td>
+              <td class="qty">{{ item.quantity | customCurrency }}</td>
+              <td class="total">{{ item.totalPrice | customCurrency }}</td>
             </tr>
           }
         </tbody>
       </table>
-      <p class="w-100 d-flex justify-content-between">
+      <p class="info">
         <span>Tổng giá:</span>
         <span>{{ order.totalPrice | customCurrency }}</span>
       </p>
-      <p class="w-100 d-flex justify-content-between">
+      <p class="info">
         <span>Tiền khuyến mãi:</span>
         <span>{{ order.discountPrice | customCurrency }}</span>
       </p>
-      <p class="w-100 d-flex justify-content-between">
+      <p class="info">
         <span>Chiết khấu:</span> <span>{{ order.coupon }}%</span>
       </p>
-      <p class="w-100 d-flex justify-content-between">
+      <p class="info">
         <span>Khách phải trả:</span>
         <span>{{ order.finalPrice | customCurrency }}</span>
       </p>
-      <div class="w-100 text-center">
+      <div class="image" id="imageQr">
         <img [src]="url" alt="" width="50%" />
       </div>
     </main>
-  }
 </div>
 @if (!loading) {
-  <div class="d-flex justify-content-end">
+  <div class="action-btn">
     <button nz-button nzType="primary" (click)="exportPDF()">Xuất PDF</button>
   </div>
+}@else {
+  <nz-spin nzTip="Vui lòng chờ..."></nz-spin>
 }

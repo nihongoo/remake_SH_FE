@@ -15,6 +15,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { UserService } from '../../../shared/services/user/user.service';
 import { OrderService } from '../../../shared/services/order/order.service';
 import { OrderDetail2 } from '../../../shared/interfaces/order.interface';
+import { AuthService } from '../../../shared/services/auth/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -51,6 +52,7 @@ logout() {
     private webSocketService: WebsocketService,
     private userService: UserService,
     public orderService: OrderService,
+    private authService: AuthService,
     private router: Router
   ) { }
   list = localStorage.getItem('orderDetail');
@@ -107,6 +109,8 @@ logout() {
   language = this.languages[1];
   message: any[] = [];
   messageCount = 0;
+  pendingSound: HTMLAudioElement = new Audio();
+  doneSound: HTMLAudioElement = new Audio();
   ngOnInit(): void {
     const language = localStorage.getItem('language');
     if (!language) {
@@ -126,28 +130,42 @@ logout() {
     }
     const role = localStorage.getItem('role') || '';
     this.role = role;
-    const audio = new Audio('/notify_sound/done.mp3');
-    const audio2 = new Audio('/notify_sound/pending.mp3')
+    
+    
     if (sessionStorage.getItem('message')) {
       this.message = JSON.parse(sessionStorage.getItem('message') || '[]');
     }
     if (sessionStorage.getItem('messageCount')) {
       this.messageCount = JSON.parse(sessionStorage.getItem('messageCount') || '0');
     }
+    this.doneSound = new Audio('/notify_sound/done.mp3');
+    this.doneSound.load()
+    this.pendingSound = new Audio('/notify_sound/pending.mp3')
+    this.pendingSound.load();
     this.webSocketService.onMessage().subscribe(message => {
+      const userRole = this.authService.getRole();
       const messageSub: string[] = message.name.split(";");
-      if (message.name==="PENDING"&&role === "STAFF") {
-        audio2.play();
+      console.log(message);
+      
+      if (message.name === "KITCHEN" && userRole === "KITCHEN") {
+        console.log(1);
+        this.pendingSound.currentTime = 0;
+        this.pendingSound.play();
       }
-      if (messageSub[0] === "DONE"&&role === "STAFF") {
-        audio.play();
-        console.log(messageSub);
+      if (message.name === "PENDING" && userRole === "STAFF") {
+        console.log(1);
+        this.pendingSound.currentTime = 0;
+        this.pendingSound.play();
+      }
+      if (messageSub[0] === "DONE" && userRole === "STAFF") {
+        console.log(2);
+        this.doneSound.currentTime = 0;
+        this.doneSound.play();
         
         const orderDetail = JSON.parse(messageSub[2]);
         const messageHeader: any = { ...orderDetail, time: messageSub[1] }
         this.message.push(messageHeader);
         this.message.sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime());
-        console.log(this.message);
         
         this.messageCount++;
         sessionStorage.setItem("messageCount", JSON.stringify(this.messageCount));

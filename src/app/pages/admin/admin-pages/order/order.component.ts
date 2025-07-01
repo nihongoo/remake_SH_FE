@@ -52,28 +52,12 @@ export class OrderComponent implements OnInit {
     },
   ];
   listTableSelect: ISelect[] = [];
-  listStatusSelect: ISelect[] = [
-    {
-      name: 'Chưa xác nhận',
-      value: 'UNCHECKED',
-      col: '6',
-    },
-    {
-      name: 'Đã xác nhận',
-      value: 'CHECKED',
-      col: '6',
-    },
-  ];
+
   listRadio: any[] = [
     {
       name: 'Bàn',
       field: 'table_id',
       data: this.listTableSelect,
-    },
-    {
-      name: 'Trạng thái',
-      field: 'status',
-      data: this.listStatusSelect,
     },
     {
       name: 'Phương thức thanh toán',
