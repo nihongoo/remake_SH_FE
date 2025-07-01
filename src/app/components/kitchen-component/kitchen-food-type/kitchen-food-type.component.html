@@ -1,7 +1,7 @@
 <div class="food-card-parent">
   <div class="food-content">
     <div class="food-card justify-content-center d-flex">
-      <div class="col-10 card-left">
+      <div class="col-9 card-left">
         <p>
           <b>{{ orderDetailList.name }}</b>
         </p>
@@ -9,8 +9,8 @@
           <b>SL : {{ totalQuantity }}</b>
         </p>
       </div>
-      <div class="col-2 card-right align-self-center">
-        <div class="btn {{ open }}" (click)="openModel()">
+      <div class="col-3 card-right align-self-center"  (click)="openModel()">
+        <div class="btn {{ open }}">
           <i class="bi bi-chevron-down"></i>
         </div>
       </div>

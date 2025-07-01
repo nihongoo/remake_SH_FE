@@ -1,0 +1,39 @@
+.order-pdf{
+    padding: 3rem;
+}
+
+header{
+    width: 100%;
+    text-align: center;
+}
+
+table,thead{
+    border-bottom: 1px black solid;
+}
+
+table{
+    width: 100%;
+}
+
+.qty{
+    text-align: center;
+}
+
+.total{
+    text-align: end;
+}
+
+.info{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.image{
+    width: 100%;
+    text-align: center;
+}
+.action-btn{
+    display: flex;
+    justify-content: end;
+}

@@ -31,10 +31,11 @@ export class AuthService {
     
     return decoded.authority;
   }
-  isNotExprired(token:string):boolean {
-    const now = Date.now();
+  isNotExprired(token: string): boolean {
+    const now = Math.floor(Date.now()/1000);
     const decoded: UserJwtPayload = jwtDecode(token);
-    if (decoded.exp && decoded.exp > now) {
+    
+    if (decoded.exp! < now) {
       return false;
     }
     return true;

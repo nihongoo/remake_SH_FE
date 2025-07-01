@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { OrderService } from '../../../../../../shared/services/order/order.service';
 import { NzImageModule } from 'ng-zorro-antd/image'
-import { NzModalModule } from 'ng-zorro-antd/modal';
+import { NzModalModule, NzModalRef } from 'ng-zorro-antd/modal';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzUploadChangeParam, NzUploadModule, NzUploadXHRArgs } from 'ng-zorro-antd/upload';
@@ -23,9 +23,11 @@ import { AuthService } from '../../../../../../shared/services/auth/auth.service
 })
 export class OrderQrComponent implements OnInit {
 
+
   constructor(
     private orderService: OrderService,
-    private authService: AuthService
+    private authService: AuthService,
+    private modal: NzModalRef
   ) { }
   auth = '';
   beDomain = `${api.apiUrl + api.admin}/qrcode/upload`
@@ -50,10 +52,13 @@ export class OrderQrComponent implements OnInit {
     if (info.file.status === 'done') {
       console.log(`${info.file.name} file uploaded successfully`);
       this.getQrCodeBankImage();
-      
+
     } else if (info.file.status === 'error') {
       console.log(`${info.file.name} file upload failed.`);
-      
+
     }
+  }
+  cancel() {
+    this.modal.close();
   }
 }

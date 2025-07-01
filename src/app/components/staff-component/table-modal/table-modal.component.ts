@@ -63,32 +63,7 @@ export class TableModalComponent implements OnInit, OnDestroy {
       this.setFilterList();
     });
   }
-  sendMessage() {
-    this.webSocketService.sendMessage('orderDetail');
-  }
-  handleRefresh() {
-    this.sendMessage()
-    this.orderService.getTotalPrice(this.order.id).subscribe(
-      (res) => {
-        const orderData: OrderBodyData = {
-          ...this.order,
-          tableId: this.order.table.id,
-          userId: this.order.user.id,
-          totalPrice: res.data.totalPrice,
-          discountPrice: res.data.discountPrice,
-          finalPrice: res.data.totalPrice - res.data.discountPrice
-        }
-        this.orderService.updateOrderById(this.order.id, orderData).subscribe(
-          (res) => {
-            
-          }, (err) => {
-            console.log(err);
-          }
-
-        )
-
-      }
-    )
-
+  sendMessage(message: string) {
+    this.webSocketService.sendMessage(message);
   }
 }
