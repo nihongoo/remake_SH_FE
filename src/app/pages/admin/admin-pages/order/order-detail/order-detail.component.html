@@ -40,7 +40,7 @@
     {{ order.createdAt | date: "dd/MM/yyyy" }}
   </nz-descriptions-item>
   <nz-descriptions-item nzTitle="Khuyến mãi" [nzSpan]="2">
-    {{ order.coupon }}
+    {{ order.coupon }}%
   </nz-descriptions-item>
   <nz-descriptions-item nzTitle="Trạng thái" [nzSpan]="2">
     <nz-badge nzStatus="processing" [nzText]="order.status === 'CHECKED'?'Đã xác nhận':'Chưa xác nhận'"></nz-badge>
