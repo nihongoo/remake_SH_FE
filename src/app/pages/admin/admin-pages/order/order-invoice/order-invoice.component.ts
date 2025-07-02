@@ -91,25 +91,46 @@ export class OrderInvoiceComponent {
       margin: { left: 10, right: 10 }
     });
     y = (pdf as any).lastAutoTable.finalY + 10 || y + 10;
+    if (y > (210 - 15)) {
+      pdf.addPage('a5', 'p');
+      y = 10;
+    }
     pdf.text('Tổng thanh toán:', x, y);
     pdf.text(this.convertVND(this.order.totalPrice), x+128, y,{align:'right'});
     y += 10;
+    if (y > (210 - 15)) {
+      pdf.addPage('a5', 'p');
+      y = 10;
+    }
     pdf.text('Tiền khuyến mãi:', x, y);
     pdf.text(this.convertVND(this.order.discountPrice), x + 128, y, { align: 'right' });
     y += 10;
+    if (y > (210 - 15)) {
+      pdf.addPage('a5', 'p');
+      y = 10;
+    }
     pdf.text('Chiết khấu:', x, y);
     pdf.text(`${this.order.coupon}%`, x + 128, y, { align: 'right' });
     y += 10;
+    if (y > (210 - 15)) {
+      pdf.addPage('a5', 'p');
+      y = 10;
+    }
     pdf.text('Khách phải trả:', x, y);
     pdf.text(this.convertVND(this.order.finalPrice), x + 128, y, { align: 'right' });
     y += 10;
+    if (y > (210-60)) {
+      pdf.addPage('a5', 'p');
+      y = 10;
+    }
+    
 
     let img = new Image()
     img.src = this.url
     pdf.addImage(img, 'png', 49, y, 50, 50);
 
 
-    pdf.save('invoice.pdf');
+    pdf.save(`${this.order.id}.pdf`);
   }
 
   convertVND(number: number) {

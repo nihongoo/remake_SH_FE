@@ -10,6 +10,7 @@
     z-index: 10;
   }
   .content{
-    height: calc(100vh - 50px)
+    height: calc(100vh - 50px);
+    min-height: fit-content;
   }
 }
