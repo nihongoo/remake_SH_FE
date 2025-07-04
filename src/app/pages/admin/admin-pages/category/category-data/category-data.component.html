@@ -14,6 +14,7 @@
         (nzCheckedChange)="onAllChecked($event)"
         nzWidth="50px"
       ></th>
+      <th>STT</th>
       <th nzColumnKey="name_vn" [nzSortFn]="true">Tên(VN)</th>
       <th nzColumnKey="name_en" [nzSortFn]="true">Tên(EN)</th>
       <th nzColumnKey="category.name_vn">Nơi nhận</th>
@@ -33,6 +34,7 @@
         } @else {
           <td></td>
         }
+        <td>{{$index + 1}}</td>
         <td>{{ data.name_vn }}</td>
         <td>{{ data.name_en }}</td>
         <td>

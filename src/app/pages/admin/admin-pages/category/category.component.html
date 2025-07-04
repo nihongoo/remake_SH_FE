@@ -37,6 +37,7 @@
       [nzPageIndex]="currPage"
       [nzTotal]="total"
       nzShowSizeChanger
+      [nzShowTotal]="totalTemplate"
       [nzPageSize]="pageSize"
       [(nzPageIndex)]="currPage"
       [(nzPageSize)]="pageSize"
@@ -45,6 +46,7 @@
       (nzPageSizeChange)="getCategoryPaging()"
     >
     </nz-pagination>
+    <ng-template #totalTemplate let-total>Tổng số: {{ total }}</ng-template>
   </div>
 </div>
 <app-category-update-many

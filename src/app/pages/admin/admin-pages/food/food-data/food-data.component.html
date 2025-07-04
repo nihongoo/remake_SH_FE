@@ -16,6 +16,7 @@
         (nzCheckedChange)="onAllChecked($event)"
         nzWidth="50px"
       ></th>
+      <th nzColumnKey="">STT</th>
       <th nzColumnKey="name_vn" [nzSortFn]="true">Tên</th>
       <th nzColumnKey="price" [nzSortFn]="true">Giá</th>
       <th nzColumnKey="status">Trạng thái</th>
@@ -30,6 +31,7 @@
           [nzLabel]="data.name_vn"
           (nzCheckedChange)="onItemChecked(data.id, $event)"
         ></td>
+        <td>{{$index + 1}}</td>
         <td>{{ data.name_vn }}</td>
         <td>{{ data.price | customCurrency }}</td>
         <td>
