@@ -38,23 +38,14 @@
       [nzPageSize]="pageSize"
       [(nzPageIndex)]="currPage"
       [(nzPageSize)]="pageSize"
+      [nzShowTotal]="totalTemplate"
       [nzPageSizeOptions]="[5, 10, 25, 50, 100]"
       (nzPageIndexChange)="handlePage()"
       (nzPageSizeChange)="handlePage()"
     >
     </nz-pagination>
-    <!-- <mat-paginator
-            (page)="handlePage($event)"
-            [length]="total"
-            [pageSize]="10"
-            [pageSizeOptions]="[5, 10, 25, 100]"
-            aria-label="Select page">
-        </mat-paginator> -->
+    <ng-template #totalTemplate let-total>Tổng số: {{ total }}</ng-template>
   </div>
-
-  <!-- <div class="circle-btn" (click)="openAddForm()">
-        <i class="bi bi-plus-circle"></i>
-    </div> -->
 </div>
 <app-table-category-update-many
 [isVisible]="isVisible"

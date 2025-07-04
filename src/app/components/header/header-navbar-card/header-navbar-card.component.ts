@@ -27,7 +27,7 @@ export class HeaderNavbarCardComponent {
         console.log(res);
 
         this.handleCloseModel();
-        this.router.navigate(['/']);
+        this.router.navigate(['/login']);
       },
       (err) => {
         console.log(err);

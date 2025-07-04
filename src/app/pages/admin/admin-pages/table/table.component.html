@@ -38,11 +38,13 @@
       [nzPageSize]="pageSize"
       [(nzPageIndex)]="currPage"
       [(nzPageSize)]="pageSize"
+      [nzShowTotal]="totalTemplate"
       [nzPageSizeOptions]="[5, 10, 25, 50, 100]"
       (nzPageIndexChange)="handlePage()"
       (nzPageSizeChange)="handlePage()"
     >
     </nz-pagination>
+    <ng-template #totalTemplate let-total>Tổng số: {{ total }}</ng-template>
   </div>
 
 </div>

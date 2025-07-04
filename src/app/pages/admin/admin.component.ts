@@ -45,12 +45,12 @@ export class AdminComponent {
       (res) => {
         localStorage.removeItem('role');
         localStorage.removeItem('token');
-        this.router.navigate(['/']);
+        this.router.navigate(['/login']);
       },
       (err) => {
         localStorage.removeItem('role');
         localStorage.removeItem('token');
-        this.router.navigate(['/']);
+        this.router.navigate(['/login']);
       }
     );
   }
