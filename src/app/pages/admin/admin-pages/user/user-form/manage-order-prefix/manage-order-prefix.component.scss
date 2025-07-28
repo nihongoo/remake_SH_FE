@@ -1,0 +1,12 @@
+.action-bar {
+    display: flex;
+    gap: 5px;
+    position: sticky;
+    top: 0;
+
+    button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

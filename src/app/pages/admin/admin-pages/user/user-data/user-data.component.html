@@ -16,7 +16,7 @@
         (nzCheckedChange)="onAllChecked($event)"
         nzWidth="50px"
       ></th>
-      <th nzColumnKey="" >STT</th>
+      <th nzColumnKey="" nzWidth="120px">STT</th>
       <th nzColumnKey="name" [nzSortFn]="true">Tên</th>
       <th nzColumnKey="email" [nzSortFn]="true">Email</th>
       <th nzColumnKey="phoneNumber">Số điện thoại</th>
@@ -47,6 +47,11 @@
           }
           @if (data.role === "MANAGE") {
             Quản lý
+          }
+          @if (data.role === "CASHIER") {
+            Thu ngân
+          }@if(data.role === "BILL-MANAGER") {
+            Quản lý hóa đơn
           }
         </td>
         <td>

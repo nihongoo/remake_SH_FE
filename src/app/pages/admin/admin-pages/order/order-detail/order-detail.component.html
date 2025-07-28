@@ -13,7 +13,7 @@
             <div><strong>Tên món:</strong> {{ detail.productNameVn }}</div>
             <div><strong>Số lượng:</strong> {{ detail.quantity }}</div>
             <div>
-              <strong>Tổng giá:</strong>
+              <strong>Giá:</strong>
               {{ detail.productPrice | customCurrency }} VND / 1 món
             </div>
           </div>
@@ -60,7 +60,7 @@
     nz-button
     nzType="primary"
     (click)="openInvoice()">
-    Xuất PDF
+    Xuất hóa đơn
   </button>
   <button
     style="border: none; background-color: transparent"

@@ -19,6 +19,8 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { error } from '../../../../../../../shared/message/error';
+import { RoleService } from '../../../../../../../shared/services/role/role.service';
+import { Role } from '../../../../../../../shared/interfaces/role.interface';
 
 @Component({
   selector: 'app-add-user-form',
@@ -39,6 +41,7 @@ import { error } from '../../../../../../../shared/message/error';
 export class AddUserFormComponent {
   constructor(
     private userService: UserService,
+    private roleService: RoleService,
     private toastrService: ToasterService,
     private modal: NzModalRef,
   ) { }
@@ -46,11 +49,7 @@ export class AddUserFormComponent {
   visible = false;
   passwordVisible = false;
 
-  readonly roles = [
-    { label: 'Quản lý', value: 'MANAGE' },
-    { label: 'Nhân viên', value: 'STAFF' },
-    { label: 'Bếp', value: 'KITCHEN' },
-  ];
+  roles: Role[] = [];
   form = new FormGroup({
     name: new FormControl('', [Validators.required, Validators.nullValidator]),
     email: new FormControl('', [
@@ -69,7 +68,17 @@ export class AddUserFormComponent {
     role: new FormControl('', [Validators.required, Validators.nullValidator]),
   });
 
-  ngOnInit(): void { }
+  ngOnInit(): void { 
+    this.roleService.getAll().subscribe(
+      res => {
+        this.roles = res.data
+      }
+    )
+  }
+
+  getAllRole() {
+    
+  }
 
   handleSubmit() {
     if (this.form.invalid) {

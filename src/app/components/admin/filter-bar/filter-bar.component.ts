@@ -7,6 +7,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
+import { SortComponent } from './sort/sort.component';
 
 @Component({
   selector: 'app-filter-bar',
@@ -18,15 +19,16 @@ import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm';
     RadioComponent,
     NzIconModule,
     NzButtonModule,
-    NzPopconfirmModule
+    NzPopconfirmModule,
+    SortComponent
   ],
   templateUrl: './filter-bar.component.html',
   styleUrl: './filter-bar.component.scss'
 })
 export class FilterBarComponent {
-
   @Input() haveInput = false;
   @Input() haveDate = false;
+  @Input() haveSort = false;
   @Input() listRadio: any[] = [];
   @Input() haveExpand = false;
   @Input() haveListChecked = false;
@@ -37,6 +39,7 @@ export class FilterBarComponent {
   @Output() name = new EventEmitter();
   @Output() data = new EventEmitter();
   @Output() selectDate = new EventEmitter();
+  @Output() changeSort = new EventEmitter();
   @Output() updateMany = new EventEmitter();
   @Output() deleteMany = new EventEmitter();
 
@@ -58,10 +61,14 @@ export class FilterBarComponent {
   setDate($event: any) {
     this.selectDate.emit($event);
   }
+  setSort($event: any) {
+    this.changeSort.emit($event);
+  }
   handleUpdate() {
     this.updateMany.emit();
   }
   handleDelete() {
     this.deleteMany.emit()
   }
+
 }

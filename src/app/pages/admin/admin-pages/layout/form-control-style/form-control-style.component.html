@@ -1,0 +1,167 @@
+<div class="form-control-style">
+  <form nz-form [formGroup]="form">
+    <nz-form-item>
+      <nz-form-label>Tiêu đề</nz-form-label>
+      <nz-form-control>
+        <input 
+          type="text" 
+          nz-input 
+          formControlName="title"
+        />
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>Ảnh logo</nz-form-label>
+      <nz-form-control>
+        <nz-input-group nzPrefixIcon="file-image">
+          <input
+            id="logo-image"
+            type="file"
+            nz-input
+            accept="image/*"
+            (change)="onFileChange('logo', $event)"
+          />
+        </nz-input-group>
+        @if (previewLogoUrl) {
+          <div style="margin-top: 10px">
+            <img
+              [src]="previewLogoUrl"
+              alt="Preview"
+              style="
+                max-width: 100%;
+                height: auto;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+              "
+            />
+            <button
+              nz-button
+              nzDanger
+              (click)="clearImage('logo-image', 'logo')"
+            >
+              <span nz-icon nzType="delete" nzTheme="outline"></span>
+            </button>
+          </div>
+        }
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>Màu nền</nz-form-label>
+      <nz-form-control>
+        <nz-color-picker
+          formControlName="backgroundColor"
+          nzShowText
+          (nzOnChange)="changeColor($event,'backgroundColor')"
+        ></nz-color-picker>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>Màu chữ</nz-form-label>
+      <nz-form-control>
+        <nz-color-picker
+          formControlName="textColor"
+          nzShowText
+          (nzOnChange)="changeColor($event,'textColor')"
+        ></nz-color-picker>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>Ảnh banner</nz-form-label>
+      <nz-form-control>
+        <nz-input-group nzPrefixIcon="file-image">
+          <input
+            id="banner-image"
+            type="file"
+            nz-input
+            accept="image/*"
+            (change)="onFileChange('banner', $event)"
+          />
+        </nz-input-group>
+        @if (previewBannerUrl) {
+          <div style="margin-top: 10px">
+            <img
+              [src]="previewBannerUrl"
+              alt="Preview"
+              style="
+                max-width: 100%;
+                height: auto;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+              "
+            />
+            <button
+              nz-button
+              nzDanger
+              (click)="clearImage('banner-image', 'banner')"
+            >
+              <span nz-icon nzType="delete" nzTheme="outline"></span>
+            </button>
+          </div>
+        }
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>Ảnh nền</nz-form-label>
+      <nz-form-control>
+        <nz-input-group nzPrefixIcon="file-image">
+          <input
+            id="background-image"
+            type="file"
+            nz-input
+            accept="image/*"
+            (change)="onFileChange('background', $event)"
+          />
+        </nz-input-group>
+        @if (previewBackgroundUrl) {
+          <div style="margin-top: 10px">
+            <img
+              [src]="previewBackgroundUrl"
+              alt="Preview"
+              style="
+                max-width: 100%;
+                height: auto;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+              "
+            />
+            <button
+              nz-button
+              nzDanger
+              (click)="clearImage('background-image', 'background')"
+            >
+              <span nz-icon nzType="delete" nzTheme="outline"></span>
+            </button>
+          </div>
+        }
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <label nz-checkbox formControlName="borderItem" (nzCheckedChange)="onCheckedChange()">Viền món</label> 
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>Màu nền món</nz-form-label>
+      <nz-form-control>
+        <nz-color-picker
+          formControlName="backgroundColorItem"
+          nzShowText
+          (nzOnChange)="changeColor($event,'backgroundColorItem')"
+        ></nz-color-picker>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label>Màu viền món</nz-form-label>
+      <nz-form-control>
+        <nz-color-picker
+          formControlName="borderColorItem"
+          nzShowText
+          (nzOnChange)="changeColor($event,'borderColorItem')"
+        ></nz-color-picker>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control>
+        <button nz-button nzType="primary" (click)="onSubmit()">Xác nhận</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</div>

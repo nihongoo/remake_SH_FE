@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from
 import { MatTableModule } from '@angular/material/table';
 import { DatePipe } from '@angular/common';
 import { Order } from '../../../../../../shared/interfaces/order.interface';
-import { MatDialog } from '@angular/material/dialog';
 import { OrderDetailComponent } from '../order-detail/order-detail.component';
 import { CustomCurrencyPipe } from '../../../../../../shared/pipes/customCurrency.pipe';
 import { NzTableModule, NzTableQueryParams } from 'ng-zorro-antd/table';
@@ -32,7 +31,7 @@ import { NzDrawerModule, NzDrawerService } from 'ng-zorro-antd/drawer';
   templateUrl: './order-data.component.html',
   styleUrl: './order-data.component.scss',
 })
-export class OrderDataComponent implements OnChanges {
+export class OrderDataComponent implements OnChanges{
   constructor(
     private orderService: OrderService,
     private toastrService: ToasterService,

@@ -24,6 +24,20 @@
       <small class="text-danger">Tên món không hợp lệ hoặc để trống</small>
     }
   </label>
+  <label class="w-100">
+    Ảnh món:
+    <input
+      type="file" (change)="onFileChange($event)"
+    />
+  </label>
+  <span class="text-warning">
+    Nên chọn ảnh vuông có kích thước lớn hơn 50x50 px(nên sử dụng 625x625 px) để tránh bị vỡ hoặc biến dạng hình ảnh
+  </span>
+  @if (previewImage) {
+    <div>
+      <img [src]="previewImage" width="60px" alt="">
+    </div>
+  }
 
   <div class="row my-2">
     <div class="col-6">
@@ -124,7 +138,7 @@
       Hủy
     </button>
     <button
-      (click)="handleSubmit()"
+      (click)="handleSubmitWithFile()"
       [disabled]="form.invalid"
         nzType="primary"
       nz-button
@@ -132,4 +146,5 @@
       Thêm
     </button>
   </div>
+  
 </form>

@@ -10,7 +10,7 @@
 @if (language === "VN") {
   <nz-descriptions nzTitle="Chi tiết tài khoản" nzBordered>
     <nz-descriptions-item nzTitle="Tên" [nzSpan]="3">
-      {{data.name}}
+      {{ data.name }}
     </nz-descriptions-item>
     <nz-descriptions-item nzTitle="Email" [nzSpan]="3">{{
       data.email
@@ -19,10 +19,30 @@
       data.phoneNumber
     }}</nz-descriptions-item>
     <nz-descriptions-item nzTitle="Vai trò" [nzSpan]="2">
-      <nz-badge nzStatus="processing" [nzText]="data.role === 'STAFF'?'Nhân Viên':data.role === 'KITCHEN'?'Bếp':'Quản lý'"></nz-badge>
+      <nz-badge
+        nzStatus="processing"
+        [nzText]="
+          data.role === 'STAFF'
+            ? 'Nhân Viên'
+            : data.role === 'KITCHEN'
+              ? 'Bếp'
+              : 'Quản lý'
+        "
+      ></nz-badge>
     </nz-descriptions-item>
   </nz-descriptions>
   <div class="d-flex justify-content-end my-2 gap-2">
+    @if (data.role === "MANAGE") {
+      <button
+        nz-button
+        [nzSize]="size"
+        class="btn-order-prefix"
+        (click)="openOrderPrefix()"
+      >
+        Tên tiền tố hóa đơn
+      </button>
+    }
+
     <button
       nz-button
       [nzSize]="size"
@@ -63,6 +83,17 @@
     </nz-descriptions-item>
   </nz-descriptions>
   <div class="d-flex justify-content-end my-2 gap-2">
+    @if (data.role === "MANAGE") {
+      <button
+        nz-button
+        [nzSize]="size"
+        class="btn-order-prefix"
+        (click)="openUpdateDialog()"
+      >
+        Order prefix
+      </button>
+    }
+
     <button
       nz-button
       [nzSize]="size"

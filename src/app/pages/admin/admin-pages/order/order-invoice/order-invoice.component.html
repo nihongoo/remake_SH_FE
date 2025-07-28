@@ -1,6 +1,6 @@
 <div class="order-pdf" id="invoice" #invoice>
     <header id="header-invoice">
-      <h4>SAFE HOUSE</h4>
+      <h4>{{brand || "SAFEHOUSE"}}</h4>
       <h5>Hoá đơn bán hàng</h5>
       <p>{{ order.createdAt | date: "dd-MM-yyyy HH:mm:ss  " }}</p>
     </header>
@@ -15,11 +15,13 @@
           <th class="total">Tổng</th>
         </thead>
         <tbody>
-          @for (item of order.orderDetails; track item.id) {
+          @for (item of order.orderDetail; track item.id) {
             <tr>
-              {{
-                item.productNameVn
-              }}
+              <td>
+                {{
+                  item.productNameVn
+                }}
+              </td>  
             </tr>
             <tr>
               <td>{{ item.productPrice | customCurrency }}</td>
@@ -52,6 +54,14 @@
 @if (!loading) {
   <div class="action-btn">
     <button nz-button nzType="primary" (click)="exportPDF()">Xuất PDF</button>
+    <button 
+      nz-button 
+      nzType="primary" 
+      ngxPrint 
+      [printTitle]="order.id"
+      [useExistingCss]="true" 
+      printSectionId="invoice"
+    >In</button>
   </div>
 }@else {
   <nz-spin nzTip="Vui lòng chờ..."></nz-spin>

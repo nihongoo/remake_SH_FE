@@ -12,7 +12,10 @@ export const api = {
     user: '/user',
     auth: '/auth',
     tableCategory: '/tableCategory',
-    dashboard: '/dashboard'
+    dashboard: '/dashboard',
+    role: '/role',
+    order_prefix: '/order-prefix',
+    layout: '/layout'
   },
   method: {
     create: '/create',
@@ -50,6 +53,8 @@ export const api = {
     update_password: '/update-password',
     update_role: '/update-role',
     tableCategories: '/tableCategories',
-    updateIndex: '/update-index'
+    updateIndex: '/update-index',
+    rolePaging: '/role-paging',
+    getAll: '/getAll'
   },
 };

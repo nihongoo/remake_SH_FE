@@ -1,0 +1,52 @@
+<div class="action-bar justify-content-start mt-2 py-2">
+  <button nz-button nzType="primary" (click)="openAddForm()">
+    <span nz-icon nzType="plus" nzTheme="outline"></span>
+    Tạo mới
+  </button>
+</div>
+<div class="role-page">
+  <app-filter-bar
+    [haveInput]="true"
+    [listRadio]="[]"
+    [haveExpand]="false"
+    (name)="handleSetName($event)"
+    class="w-100"
+  >
+  </app-filter-bar>
+  <app-data
+    [listHeader]="listHeader"
+    [listData]="listRole"  
+    (sortData)="handleSortData($event)"
+
+    (dataEditForm)="openUpdateForm($event)"
+    (delete)="deleteRole($event)"
+  >
+  </app-data>
+  <div class="paginator">
+    <nz-pagination
+      [nzPageIndex]="currPage"
+      [nzTotal]="total"
+      nzShowSizeChanger
+      [nzShowTotal]="totalTemplate"
+      [nzPageSize]="pageSize"
+      [(nzPageIndex)]="currPage"
+      [(nzPageSize)]="pageSize"
+      [nzPageSizeOptions]="[5, 10, 25, 50, 100]"
+      (nzPageIndexChange)="getRolePaging()"
+      (nzPageSizeChange)="getRolePaging()"
+    >
+    </nz-pagination>
+    <ng-template #totalTemplate let-total>Tổng số: {{ total }}</ng-template>
+  </div>
+  
+</div>
+<nz-modal [(nzVisible)]="isVisibleAddForm" nzTitle="Thêm vai trò" [nzFooter]="null" (nzOnOk)="closeAddForm()" (nzOnCancel)="closeAddForm()">
+  <ng-container *nzModalContent>  
+    <app-add-form (close)="closeAddForm()"></app-add-form>
+  </ng-container>
+</nz-modal>
+<nz-modal [(nzVisible)]="isVisibleUpdateForm" nzTitle="Thêm vai trò" [nzFooter]="null" (nzOnOk)="closeUpdateForm()" (nzOnCancel)="closeUpdateForm()">
+  <ng-container *nzModalContent>  
+    <app-update-form [role]="roleData" (close)="closeUpdateForm()"></app-update-form>
+  </ng-container>
+</nz-modal>

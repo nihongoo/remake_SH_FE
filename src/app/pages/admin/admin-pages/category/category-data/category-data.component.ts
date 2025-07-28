@@ -40,7 +40,6 @@ export class CategoryDataComponent implements OnChanges {
     private toastrService: ToasterService,
     private drawerService: NzDrawerService,
     private modal: NzModalService,
-    private productService: MenuService
   ) { }
   @Input() listCategory: CategoryFormat[] = [];
   @Input() done = false;

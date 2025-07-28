@@ -97,8 +97,8 @@ export class OrderService {
   updateOrderDetail(
     orderDetailId: string,
     orderDetailBody: OrderDetail2,
-  ): Observable<ApiResponse<OrderDetail2[]>> {
-    return this.httpService.put<ApiResponse<OrderDetail2[]>>(
+  ): Observable<ApiResponse<OrderDetail2>> {
+    return this.httpService.put<ApiResponse<OrderDetail2>>(
       api.apiUrl +
       api.type.orderDetail +
       api.method.update +
@@ -210,5 +210,15 @@ export class OrderService {
       headers: this.setHeader(),
       withCredentials: true,
     })
+  }
+  updateOrderAdmin(id:string,body:Order):Observable<ApiResponse<Order>> {
+    return this.httpService.patch<ApiResponse<Order>>(
+      api.apiUrl + api.admin + api.type.order + api.method.update + "/" + id,
+      body,
+      {
+        headers: this.setHeader(),
+        withCredentials: true,
+      }
+    )
   }
 }

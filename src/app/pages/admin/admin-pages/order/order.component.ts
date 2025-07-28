@@ -78,13 +78,14 @@ export class OrderComponent implements OnInit {
   sortDirection: string = '';
   listChecked: string[] = [];
   done = false;
+  role = 'BILL-VIEWER'
 
   constructor(
     private orderService: OrderService,
     private tableService: TableService,
     private toastrService: ToasterService,
     private modal: NzModalService,
-  ) {}
+  ) { }
   ngOnInit(): void {
     this.tableService.getTableObservable().subscribe((res) => {
       res.data.forEach((table) => {

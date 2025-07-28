@@ -40,6 +40,7 @@ export class HeaderComponent implements OnInit, DoCheck {
         localStorage.removeItem('role');
         localStorage.removeItem('token');
         this.router.navigate(['/login']);
+
       },
       err => {
         localStorage.removeItem('role');

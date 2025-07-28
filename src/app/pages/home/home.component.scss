@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Mali&display=swap&subset=vietnamese');
+
 .container {
-  color: white;
+  // color: white;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -13,12 +14,15 @@
 .menu-body {
   padding: 0px;
   display: flex;
-  background: #132052;
-  .menu-img {
-    width: 37.5%;
-  }
+  width: 100%;
+  background-size: contain;
+  // .menu-img {
+  //   width: 37.5%;
+  // }
+
   .menu-list {
-    width: 63.5%;
+    // width: 63.5%;
+    width: 100%;
   }
 }
 
@@ -28,12 +32,11 @@
 }
 
 .group {
-  padding: 10px 20px;
-  
+  padding: 10px 5px;
 }
 
 .header {
-  text-align: end;
+  text-align: center;
   margin-bottom: 10px;
 }
 
@@ -55,8 +58,12 @@
   font-weight: 800;
 }
 
-.menu-sub-group{
-  font-family: 'Mali',sans-serif;
+.menu-sub-group {
+  font-family: 'Mali', sans-serif;
+}
+
+img {
+  width: 100%;
 }
 
 img {
@@ -64,14 +71,8 @@ img {
 }
 
 
-
 @media (min-width: 768px) {
   .container {
     max-width: 70%;
-  }
-
-  img {
-    max-width: 100%;
-    //max-height: auto;
   }
 }

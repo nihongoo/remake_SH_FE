@@ -1,0 +1,108 @@
+@if (data) {
+  <nz-descriptions nzTitle="Chi tiết hóa đơn" nzBordered>
+    <nz-descriptions-item nzTitle="Tên" [nzSpan]="2">{{
+      data.id
+    }}</nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Bàn" [nzSpan]="2">
+      {{ data.table.name }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Chi tiết món" nzSpan="4">
+      <nz-list [nzItemLayout]="'horizontal'" [nzBordered]="true">
+        @for (detail of this.data.orderDetail; track detail.id) {
+          <nz-list-item>
+            <app-order-detail
+              [detail]="detail"
+              [products]="products"
+              (deleteDetail)="removeDetail($event)"
+              (updateDetail)="updateOrderDetail($event)"
+              class="w-100"
+            >
+            </app-order-detail>
+          </nz-list-item>
+        }
+      </nz-list>
+      <div class="d-flex">
+        <nz-select
+          nzShowSearch
+          nzAllowClear
+          nzPlaceHolder="Chọn món"
+          [(ngModel)]="selectedValue"
+        >
+          @for (item of products; track item.id) {
+            <nz-option [nzLabel]="item.name_vn" [nzValue]="item"></nz-option>
+          }
+        </nz-select>
+        <input type="text" nz-input [(ngModel)]="value" />
+        @if (selectedValue && value >= 1) {
+          <button
+            nz-button
+            nzType="primary"
+            (click)="addOrderDetail(data.id, selectedValue)"
+          >
+            Thêm
+          </button>
+        } @else {
+          <button nz-button nzType="primary" disabled>Thêm</button>
+        }
+      </div>
+    </nz-descriptions-item>
+
+    <nz-descriptions-item nzTitle="Phương thức thanh toán" [nzSpan]="2">
+      <nz-select
+        nzPlaceHolder="Chọn món"
+        [(ngModel)]="this.data.paymentMethod"
+        (ngModelChange)="
+          updateOrder({ paymentMethod: this.data.paymentMethod })
+        "
+      >
+        <nz-option nzLabel="Tiền mặt" nzValue="CASH"></nz-option>
+        <nz-option nzLabel="Chuyển khoản" nzValue="TRANSFER"></nz-option>
+        <nz-option nzLabel="Quẹt thẻ" nzValue="CREDIT"></nz-option>
+        <nz-option nzLabel="Ghi nợ" nzValue="DEBIT"></nz-option>
+      </nz-select>
+      <!-- @if (data.paymentMethod === "CASH") {
+        Tiền mặt
+      }
+      @if (data.paymentMethod === "TRANSFER") {
+        Chuyển khoản
+      }
+      @if (data.paymentMethod === "CREDIT") {
+        Quẹt thẻ
+      }
+      @if (data.paymentMethod === "DEBIT") {
+        Ghi nợ
+      } -->
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Ngày tạo" [nzSpan]="2">
+      {{ data.createdAt | date: "dd/MM/yyyy" }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Khuyến mãi" [nzSpan]="2">
+      <div class="d-flex justify-content-between">
+        <input type="number" nz-input [(ngModel)]="coupon" />
+        <button
+          nz-button
+          nzType="primary"
+          [disabled]="isChangeCoupon()"
+          (click)="updateOrder({ coupon: coupon })"
+        >
+          Cập nhật
+        </button>
+      </div>
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Trạng thái" [nzSpan]="2">
+      <nz-badge
+        nzStatus="processing"
+        [nzText]="data.status === 'CHECKED' ? 'Đã xác nhận' : 'Chưa xác nhận'"
+      ></nz-badge>
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tổng tiền" [nzSpan]="2">
+      {{ data.totalPrice | customCurrency }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Tiền khách phải trả" [nzSpan]="2">
+      {{ data.finalPrice | customCurrency }}
+    </nz-descriptions-item>
+    <nz-descriptions-item nzTitle="Khách nợ" [nzSpan]="4">
+      {{ data.note }}
+    </nz-descriptions-item>
+  </nz-descriptions>
+}

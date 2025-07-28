@@ -37,12 +37,10 @@ export class KitchenComponent implements OnInit, OnDestroy {
 
   getAllOrderDetailByStatus() {
     this.orderService.getAllOrderDetailByStatus().subscribe((res) => {
-      console.log(res);
-      
       const orderDetailList: OrderDetailGroupBy[] = [];
       const kitchen = res.data
         .filter((f) => f.destination === 'KITCHEN')
-        .sort((a, b) => parseInt(a.id) - parseInt(b.id));
+        .sort((a, b) => Date.parse(a.created_at as string) - Date.parse(b.created_at as string));
       from(kitchen)
         .pipe(
           groupBy(

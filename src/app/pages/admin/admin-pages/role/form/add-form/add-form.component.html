@@ -1,0 +1,15 @@
+<form [formGroup]="form">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzFor="name">Tên vai trò</nz-form-label>
+    <nz-form-control
+      [nzSpan]="14"
+      [nzErrorTip]="form.get('name')?.invalid ? 'Không được để trống' : ''"
+    >
+      <input nz-input formControlName="name" type="text" id="name" />
+    </nz-form-control>
+  </nz-form-item>
+</form>
+<div class="d-flex gap-1 justify-content-end">
+  <button nz-button nzDanger (click)="closeModal()">Huỷ</button>
+  <button nz-button nzType="primary" (click)="addRole()">Thêm</button>
+</div>

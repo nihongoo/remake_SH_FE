@@ -17,6 +17,8 @@ import { ToasterService } from '../../../../toastr/toaster.service';
 import { report } from '../../../../../shared/message/report';
 import { UserUpdateManyComponent } from "./user-update-many/user-update-many.component";
 import { NzModalService } from 'ng-zorro-antd/modal';
+import { RoleService } from '../../../../../shared/services/role/role.service';
+import { Role } from '../../../../../shared/interfaces/role.interface';
 
 
 @Component({
@@ -43,28 +45,13 @@ export class UserComponent {
   sortBy = '';
   sortDirection = 'DESC';
   role = '';
+  listRole = {
+    name: 'Vai trò',
+    field: 'role',
+    data: []
+  };
   listRadio: any[] = [
-    {
-      name: 'Vai trò',
-      field: 'role',
-      data: [
-        {
-          name: 'Nhân viên',
-          value: 'STAFF',
-          col: '6'
-        },
-        {
-          name: 'Bếp',
-          value: 'KITCHEN',
-          col: '6'
-        },
-        {
-          name: 'Quản lý',
-          value: 'MANAGE',
-          col: '6'
-        }
-      ]
-    }
+    this.listRole
   ];
 
   listUser: UserManage[] = [];
@@ -75,11 +62,17 @@ export class UserComponent {
   constructor(
     private userService: UserService,
     private modal: NzModalService,
-    private toastrService: ToasterService
+    private toastrService: ToasterService,
+    private roleService: RoleService
   ) { }
 
   ngOnInit(): void {
     this.getUsersPaging();
+    this.roleService.getAll().subscribe(
+      res => {
+        this.listRole.data = res.data as any;
+      }
+    )
   }
 
   getUsersPaging() {

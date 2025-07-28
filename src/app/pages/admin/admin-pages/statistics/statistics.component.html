@@ -1,0 +1,14 @@
+
+
+<app-filter-bar
+    [haveDate]="true"
+    [haveSort]="true"
+    (changeSort)="onChangeSort($event)"
+    (selectDate)="onChangeDate($event)"
+>
+</app-filter-bar>
+
+<app-chart
+    [quantityList]="quantityData"
+    [labelList]="labelData"
+></app-chart>

@@ -28,7 +28,7 @@ export class CardComponent {
     completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     finalPrice: 0,
-    orderDetails: [],
+    orderDetail: [],
     paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     paymentMethod: 'TRANSFER',
     discountPrice: 0,

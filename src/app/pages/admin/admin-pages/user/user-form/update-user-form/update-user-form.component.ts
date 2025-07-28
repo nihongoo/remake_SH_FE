@@ -29,6 +29,8 @@ import { ToasterService } from '../../../../../../toastr/toaster.service';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { error } from '../../../../../../../shared/message/error';
+import { RoleService } from '../../../../../../../shared/services/role/role.service';
+import { Role } from '../../../../../../../shared/interfaces/role.interface';
 
 @Component({
   selector: 'app-update-user-form',
@@ -55,17 +57,14 @@ export class UpdateUserFormComponent {
     @Inject(NZ_MODAL_DATA) public data: any,
     private userService: UserService,
     private modal: NzModalRef,
+    private roleService: RoleService,
     private toastrService: ToasterService,
   ) { }
   private destroy$ = new Subject<void>();
   user?: UserManage;
   passwordVisible = false;
 
-  readonly roles = [
-    { label: 'Quản lý', value: 'MANAGE' },
-    { label: 'Nhân viên', value: 'STAFF' },
-    { label: 'Bếp', value: 'KITCHEN' },
-  ];
+  roles: Role[] = [];
   formPartial = new FormGroup({
     name: new FormControl('', [Validators.required, Validators.nullValidator]),
     email: new FormControl('', [
@@ -96,7 +95,6 @@ export class UpdateUserFormComponent {
   });
   ngOnInit(): void {
     this.user = this.data.user;
-    console.log(this.data);
 
     this.formPartial.patchValue({
       name: this.user?.name,
@@ -111,6 +109,11 @@ export class UpdateUserFormComponent {
     this.formRole.patchValue({
       role: this.user?.role,
     });
+    this.roleService.getAll().subscribe(
+      res => {
+        this.roles = res.data
+      }
+    )
   }
   handlePartialUpdate() {
     // console.log(this.form.value);
