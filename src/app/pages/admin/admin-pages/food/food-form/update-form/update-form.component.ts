@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -38,7 +38,8 @@ export class UpdateFormComponent implements OnInit, OnDestroy {
     @Inject(NZ_MODAL_DATA) public data: any,
     private menuService: MenuService,
     private modal: NzModalRef,
-    private toastrService: ToasterService
+    private toastrService: ToasterService,
+    private cdr: ChangeDetectorRef
   ) { }
   private destroy$ = new Subject<void>();
   product?: Product;
@@ -46,6 +47,8 @@ export class UpdateFormComponent implements OnInit, OnDestroy {
   category_parent: Category[] = [];
   category_child: Category[] = [];
   haveChild = false;
+  selectedFile: File | null = null;
+  previewImage: string | ArrayBuffer | null = '';
 
 
   form = new FormGroup({
@@ -89,7 +92,7 @@ export class UpdateFormComponent implements OnInit, OnDestroy {
     const name_en = this.form.value.name_en;
     const description_vn = this.form.value.description_vn;
     const description_en = this.form.value.description_en;
-    const categoryId = this.form.value.category;
+    const category_id = this.form.value.category;
     const price = this.form.value.price;
     let unit = 0;
     if (this.form.value.unit) {
@@ -101,10 +104,15 @@ export class UpdateFormComponent implements OnInit, OnDestroy {
     }
     const image = '';
     const status = this.form.value.status;
-    const updateData = { name_en, name_vn, description_en, description_vn, categoryId, price, unit, weight, image, status }
-    console.log(updateData);
+    const updateData = { name_en, name_vn, description_en, description_vn, category_id, price, unit, weight, image, status }
+    const formData = new FormData();
+    formData.append('data', JSON.stringify(updateData));
+    if (this.selectedFile) {
+      formData.append('file', this.selectedFile);
+    }
 
-    this.menuService.updateProduct(this.data.product.id, updateData).subscribe(
+
+    this.menuService.updateProduct(this.data.product.id, formData).subscribe(
       (res) => {
         if (res.errors) {
           res.errors.forEach(err => {
@@ -125,6 +133,19 @@ export class UpdateFormComponent implements OnInit, OnDestroy {
 
   changeCategory() {
     this.form.patchValue({ category_child: '' });
+  }
+  onFileChange(event: any) {
+    const file = event.target.files[0];
+    if (!file) {
+      return;
+    }
+    this.selectedFile = file;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      this.previewImage = reader.result;
+      this.cdr.detectChanges();
+    }
+    reader.readAsDataURL(file);
   }
 
   close(): void {

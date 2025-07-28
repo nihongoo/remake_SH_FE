@@ -1,257 +1,3 @@
-<!-- <h2 mat-dialog-title>Sửa món</h2>
-<mat-dialog-content class="mat-typography">
-  <form [formGroup]="form">
-    <div class="mb-3">
-      <label for="name_vn" class="form-label"
-        >Tên món(VN)<span class="text-danger">*</span></label
-      >
-      <input
-        type="text"
-        formControlName="name_vn"
-        class="form-control"
-        id="name_vn"
-      />
-      @if (form.get("name_vn")?.touched && form.get("name_vn")?.invalid) {
-        @if (form.get("name_vn")?.errors?.["required"]) {
-          <small class="text-danger"> Không được để trống </small>
-        }
-      }
-    </div>
-    <div class="mb-3">
-      <label for="name_en" class="form-label"
-        >Tên món(EN)<span class="text-danger">*</span></label
-      >
-      <input
-        type="text"
-        formControlName="name_en"
-        class="form-control"
-        id="name_en"
-      />
-      @if (form.get("name_en")?.touched && form.get("name_en")?.invalid) {
-        @if (form.get("name_en")?.errors?.["required"]) {
-          <small class="text-danger"> Không được để trống </small>
-        }
-      }
-    </div>
-    <div class="mb-3">
-      <label for="category" class="form-label"
-        >Danh mục<span class="text-danger">*</span></label
-      >
-      <select id="category" formControlName="category" (change)="changeCategory()" class="form-select">
-        <option value="">Chọn danh mục</option>
-        @for (category of category_parent; track category.id) {
-          <option [value]="category.id">{{ category.name_vn }}</option>
-        }
-      </select>
-      @if (form.get("category")?.touched && form.get("category")?.invalid) {
-        @if (form.get("category")?.errors?.["required"]) {
-          <small class="text-danger"> Không được để trống </small>
-        }
-      }
-    </div>
-    <div class="mb-3" [hidden]="!haveChild">
-      <label for="category_child" class="form-label">Danh mục con</label>
-      <select
-        id="category_child"
-        formControlName="category_child"
-        class="form-select"
-      >
-        <option value="">Chọn danh mục con</option>
-        @for (category of category_child; track category.id) {
-          <option [value]="category.id">{{ category.name_vn }}</option>
-        }
-      </select>
-    </div>
-    <div class="mb-3">
-      <label for="description_vn" class="form-label">Mô tả(VN)</label>
-      <textarea
-        class="form-control"
-        formControlName="description_vn"
-        id="description_vn"
-      ></textarea>
-    </div>
-    <div class="mb-3">
-      <label for="description_en" class="form-label">Mô tả(EN)</label>
-      <textarea
-        class="form-control"
-        formControlName="description_en"
-        id="description_en"
-      ></textarea>
-    </div>
-    <div class="mb-3">
-      <label for="price" class="form-label"
-        >Giá<span class="text-danger">*</span></label
-      >
-      <input
-        type="number"
-        formControlName="price"
-        class="form-control"
-        id="price"
-      />
-      @if (form.get("price")?.touched && form.get("price")?.invalid) {
-        @if (form.get("price")?.errors?.["required"]) {
-          <small class="text-danger"> Không được để trống </small>
-        }
-        @if (form.get("price")?.errors?.["min"]) {
-          <small class="text-danger"> Giá phải lớn hơn 0 </small>
-        }
-      }
-    </div>
-    <div class="mb-3">
-      <label for="unit" class="form-label">Định lượng</label>
-      <input
-        type="number"
-        formControlName="unit"
-        class="form-control"
-        id="unit"
-      />
-    </div>
-    <div class="mb-3">
-      <label for="weight" class="form-label">Đơn vị</label>
-      <input
-        type="text"
-        formControlName="weight"
-        class="form-control"
-        id="weight"
-      />
-    </div>
-    <div class="form-check">
-      <input class="form-check-input" formControlName="status" type="radio" name="status" id="status" [value]="true">
-      <label class="form-check-label" for="status">
-        Sẵn sàng
-      </label>
-    </div>
-    <div class="form-check">
-      <input class="form-check-input" formControlName="status" type="radio" name="status" id="status1" [value]="false">
-      <label class="form-check-label" for="status1">
-        Hết nguyên liệu
-      </label>
-    </div>
-    <button type="submit" class="btn btn-primary" (click)="handleClick()">Sửa</button>
-  </form>
-</mat-dialog-content> -->
-<!-- <h2 mat-dialog-title>Thêm món</h2>
-<mat-dialog-content class="mat-typography">
-  <form [formGroup]="form">
-    <div class="mb-3">
-      <label for="name_vn" class="form-label">Tên món(VN)<span class="text-danger">*</span></label>
-      <input
-        type="text"
-        formControlName="name_vn"
-        class="form-control"
-        id="name_vn"
-      />
-      @if (form.get("name_vn")?.touched && form.get("name_vn")?.invalid) {
-        @if (form.get("name_vn")?.errors?.["required"]) {
-          <small class="text-danger"> Không được để trống </small>
-        }
-      }
-    </div>
-    <div class="mb-3">
-      <label for="name_en" class="form-label">Tên món(EN)<span class="text-danger">*</span></label>
-      <input
-        type="text"
-        formControlName="name_en"
-        class="form-control"
-        id="name_en"
-      />
-      @if (form.get("name_en")?.touched && form.get("name_en")?.invalid) {
-        @if (form.get("name_en")?.errors?.["required"]) {
-          <small class="text-danger"> Không được để trống </small>
-        }
-      }
-    </div>
-    <div class="mb-3">
-      <label for="category" class="form-label">Danh mục<span class="text-danger">*</span></label>
-      <select id="category" formControlName="category" class="form-select">
-        <option value="">Chọn danh mục</option>
-        @for (category of category_parent; track category.id) {
-          <option [value]="category.id">{{ category.name_vn }}</option>
-        }
-      </select>@if (form.get('category')?.touched&&form.get('category')?.invalid) {
-        @if (form.get('category')?.errors?.['required']) {
-            <small class="text-danger">
-                Không được để trống
-            </small>
-        }
-      }
-      
-    </div>
-    <div class="mb-3" [hidden]="!haveChild">
-      <label for="category_child" class="form-label">Danh mục con</label>
-      <select
-        id="category_child"
-        formControlName="category_child"
-        class="form-select"
-      >
-        <option value="">Chọn danh mục con</option>
-        @for (category of category_child; track category.id) {
-          <option [value]="category.id">{{ category.name_vn }}</option>
-        }
-      </select>
-    </div>
-    <div class="mb-3">
-      <label for="description_vn" class="form-label">Mô tả(VN)</label>
-      <textarea
-        class="form-control"
-        formControlName="description_vn"
-        id="description_vn"
-      ></textarea>
-    </div>
-    <div class="mb-3">
-      <label for="description_en" class="form-label">Mô tả(EN)</label>
-      <textarea
-        class="form-control"
-        formControlName="description_en"
-        id="description_en"
-      ></textarea>
-    </div>
-    <div class="mb-3">
-      <label for="price" class="form-label">Giá<span class="text-danger">*</span></label>
-      <input
-        type="number"
-        formControlName="price"
-        class="form-control"
-        id="price"
-      />
-      @if (form.get('price')?.touched&&form.get('price')?.invalid) {
-        @if (form.get('price')?.errors?.['required']) {
-            <small class="text-danger">
-                Không được để trống
-            </small>
-        }
-        @if (form.get('price')?.errors?.['min']) {
-            <small class="text-danger">
-                Giá phải lớn hơn 0
-            </small>
-        }
-      }
-    </div>
-    <div class="mb-3">
-      <label for="unit" class="form-label">Định lượng</label>
-      <input
-        type="number"
-        formControlName="unit"
-        class="form-control"
-        id="unit"
-      />
-    </div>
-    <div class="mb-3">
-      <label for="weight" class="form-label">Đơn vị</label>
-      <input
-        type="text"
-        formControlName="weight"
-        class="form-control"
-        id="weight"
-      />
-    </div>
-    <button type="submit" class="btn btn-primary" [disabled]="form.invalid" (click)="handleSubmit()">
-      {{form.invalid?'Vui nhập đầy đủ thông tin':'Thêm'}}
-    </button>
-  </form>
-</mat-dialog-content> -->
-
-  
 <form [formGroup]="form">
   <label class="w-100">
     Tên món(EN):
@@ -277,6 +23,18 @@
       <small class="text-danger">Tên món không hợp lệ hoặc để trống</small>
     }
   </label>
+  <label class="w-100">
+    Ảnh món:
+    <input type="file" (change)="onFileChange($event)" />
+  </label>
+  <span class="text-warning">
+    Nên chọn ảnh vuông có kích thước lớn hơn 50x50 px(nên sử dụng 625x625 px) để tránh bị vỡ hoặc biến dạng hình ảnh
+  </span>
+  @if (previewImage) {
+    <div>
+      <img [src]="previewImage" width="60px" alt="" />
+    </div>
+  }
 
   <div class="row my-2">
     <div class="col-6">
@@ -290,7 +48,10 @@
           [nzAutosize]="{ minRows: 2, maxRows: 6 }"
         >
         </textarea>
-        @if (form.get("description_vn")?.touched && form.get("description_vn")?.invalid) {
+        @if (
+          form.get("description_vn")?.touched &&
+          form.get("description_vn")?.invalid
+        ) {
           <small class="text-danger">Tên món không hợp lệ hoặc để trống</small>
         }
       </label>
@@ -306,7 +67,10 @@
           [nzAutosize]="{ minRows: 2, maxRows: 6 }"
         >
         </textarea>
-        @if (form.get("description_en")?.touched && form.get("description_en")?.invalid) {
+        @if (
+          form.get("description_en")?.touched &&
+          form.get("description_en")?.invalid
+        ) {
           <small class="text-danger">Tên món không hợp lệ hoặc để trống</small>
         }
       </label>
@@ -323,9 +87,7 @@
           placeholder="Giá thành"
           type="number"
         />
-        @if (
-          form.get("price")?.touched && form.get("price")?.invalid
-        ) {
+        @if (form.get("price")?.touched && form.get("price")?.invalid) {
           <small class="text-danger">Không được để trống</small>
         }
       </label>
@@ -339,9 +101,7 @@
           placeholder="Định lượng"
           type="number"
         />
-        @if (
-          form.get("unit")?.touched && form.get("unit")?.invalid
-        ) {
+        @if (form.get("unit")?.touched && form.get("unit")?.invalid) {
           <small class="text-danger">Không được để trống</small>
         }
       </label>
@@ -355,9 +115,7 @@
           placeholder="Đơn vị"
           type="text"
         />
-        @if (
-          form.get("weight")?.touched && form.get("weight")?.invalid
-        ) {
+        @if (form.get("weight")?.touched && form.get("weight")?.invalid) {
           <small class="text-danger">Không được để trống</small>
         }
       </label>
@@ -374,19 +132,17 @@
   <label class="w-25" for="status">
     Trạng thái:
     <nz-select formControlName="status" id="status">
-        <nz-option [nzValue]="true" nzLabel="Sẵn sàng"></nz-option>
-        <nz-option [nzValue]="false" nzLabel="Hết nguyên liệu"></nz-option>
+      <nz-option [nzValue]="true" nzLabel="Sẵn sàng"></nz-option>
+      <nz-option [nzValue]="false" nzLabel="Hết nguyên liệu"></nz-option>
     </nz-select>
   </label>
 
   <div class="d-flex justify-content-end gap-3 py-2 mt-2">
-    <button (click)="close()" nz-button nzType="default">
-      Hủy
-    </button>
+    <button (click)="close()" nz-button nzType="default">Hủy</button>
     <button
       (click)="handleClick()"
       [disabled]="form.invalid"
-        nzType="primary"
+      nzType="primary"
       nz-button
     >
       Cập nhật

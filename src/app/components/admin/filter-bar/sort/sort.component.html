@@ -1,0 +1,18 @@
+<button
+    (click)="changeSort()"
+    class="group-btn">
+    <span 
+        nz-icon 
+        nzType="caret-up" 
+        nzTheme="outline"
+        class="up"
+        [class.sort-active]="sort==='up'"
+    ></span>
+    <span 
+        nz-icon 
+        nzType="caret-down" 
+        nzTheme="outline" 
+        class="down"
+        [class.sort-active]="sort==='down'"
+    ></span>
+</button>

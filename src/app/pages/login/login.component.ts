@@ -9,6 +9,7 @@ import { UserService } from '../../../shared/services/user/user.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToasterService } from '../../toastr/toaster.service';
 import { report } from '../../../shared/message/report';
+import { routeEndpoint } from '../../../shared/route';
 
 @Component({
   selector: 'app-login',
@@ -46,12 +47,8 @@ export class LoginComponent implements OnInit {
           localStorage.setItem('token', res.data.access_token);
           this.userService.getCurrentUser().subscribe((res) => {
             localStorage.setItem('role', res.data.role);
-            if (res.data.role === 'STAFF') {
-              this.router.navigate(['staff']);
-            } else if (res.data.role === 'KITCHEN') {
-              this.router.navigate(['kitchen']);
-            } else if (res.data.role === 'MANAGE') {
-              this.router.navigate(['admin'])
+            if (res.data.role) {
+              this.router.navigate([`${routeEndpoint[res.data.role]}`]);
             }
           });
         }
@@ -68,13 +65,9 @@ export class LoginComponent implements OnInit {
         localStorage.setItem('token', res.data.access_token);
         this.userService.getCurrentUser().subscribe((res) => {
           localStorage.setItem('role', res.data.role);
-          if (res.data.role === 'STAFF') {
-            this.router.navigate(['staff']);
-          } else if (res.data.role === 'KITCHEN') {
-            this.router.navigate(['kitchen']);
-          } else if (res.data.role === 'MANAGE') {
-            this.router.navigate(['admin'])
-          }
+          if (res.data.role) {
+            this.router.navigate([`${routeEndpoint[res.data.role]}`]);
+          } 
         });
       },
       (err) => {

@@ -1,0 +1,32 @@
+<div class="action-bar justify-content-start b-2 pb-2">
+  <button nz-button nzType="primary"
+    (click)="openAddFormPrefix()"
+  >
+    <span nz-icon nzType="plus" nzTheme="outline"></span>
+    Thay đổi tiền tố hóa đơn
+  </button>
+</div>
+<nz-table
+  nzShowSizeChanger
+  nzTableLayout="fixed"
+  [nzFrontPagination]="false"
+  class="data"
+  [nzData]="[{ prefix }]"
+  [nzLoading]="false"
+>
+  <thead>
+    <tr>
+      <th colSpan="2" nzAlign="left" nzColumnKey="name">Tiền tố đơn</th>
+      <th nzColumnKey="brand">Tùy chỉnh</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td colspan="2">{{prefix?.name}}</td>
+      <td>{{prefix?.brand}}</td>
+      <!-- <td>
+        <button nz-button nzType="link" nzDanger>Xóa</button>
+      </td> -->
+    </tr>
+  </tbody>
+</nz-table>

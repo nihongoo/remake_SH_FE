@@ -1,15 +1,9 @@
 import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { TableCategory } from '../../../../../../../shared/interfaces/table-category.interface';
 import { ToasterService } from '../../../../../../toastr/toaster.service';
 import { TableService } from '../../../../../../../shared/services/table/table.service';
 import { Subject } from 'rxjs';
-import { Report } from '../../../../../../../shared/interface';
 import { report } from '../../../../../../../shared/message/report';
 import { NZ_MODAL_DATA, NzModalModule, NzModalRef, NzModalService } from 'ng-zorro-antd/modal';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -21,11 +15,6 @@ import { error } from '../../../../../../../shared/message/error';
   selector: 'app-add-table-form',
   standalone: true,
   imports: [
-    MatButtonModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatSelectModule,
     FormsModule,
     ReactiveFormsModule,
     NzModalModule,
@@ -40,7 +29,6 @@ import { error } from '../../../../../../../shared/message/error';
 export class AddTableFormComponent {
   constructor(
     @Inject(NZ_MODAL_DATA) public tableCategory: TableCategory[],
-    private dialog: MatDialog,
     private toastrService: ToasterService,
     private tableService: TableService,
     private modal: NzModalRef,

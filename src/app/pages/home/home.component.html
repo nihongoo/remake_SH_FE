@@ -1,16 +1,11 @@
 <div class="container">
-  <img src="MenuSafeHouse/MenuSafeHouse-0001.jpg" alt="" />
+  <img [src]="bannerUrl||'/MenuSafeHouse/MenuSafeHouse-0001.jpg'" alt=""/>
 
-  <div class="menu-body">
-    <div class="menu-img">
-      @for (background of backgrounds; track $index) {
-        <img
-          src="MenuSafeHouse/{{ background.name }}"
-          alt="{{ background.name }}"
-        />
-      }
-    </div>
-
+  <div 
+    class="menu-body" 
+    [style.background-color]="backgroundColor"
+    [style.background-image]="backGroundImageUrl"
+  >
     <div class="menu-list">
       <div class="menu-group-container">
         @for (group of groupCategories; track $index) {
@@ -28,64 +23,33 @@
               [language]="language"
               [category]="group"
               [products]="products"
+              [backgroundColor]="backgroundItem"
+              [borderColor]="borderColor"
+              [border]="border"
               (selectProductEvent)="selectProductEvent($event)"
             ></app-menu>
             @if (group.children?.length) {
               @for (groupChild of group.children; track $index) {
                 <div class="header">
                   <span class="menu-sub-group header">
-                    @if (language==='VN') {
-                      {{
-                        groupChild.name_vn
-                      }}
-                    }@else {
-                      {{
-                        groupChild.name_en
-                      }}
+                    @if (language === "VN") {
+                      {{ groupChild.name_vn }}
+                    } @else {
+                      {{ groupChild.name_en }}
                     }
-                    </span>
+                  </span>
                 </div>
-
                 <app-menu
                   [language]="language"
                   [category]="groupChild"
                   [products]="products"
+                  [backgroundColor]="backgroundItem"
+                  [borderColor]="borderColor"
+                  [border]="border"
                   (selectProductEvent)="selectProductEvent($event)"
                 ></app-menu>
               }
             }
-
-            <!-- @if (!group.children?.length) {
-              <app-menu
-                [language]="language"
-                [category]="group"
-                [products]="products"
-                (selectProductEvent)="selectProductEvent($event)"
-              ></app-menu>
-            } @else if (group.children?.length) {
-              @for (groupChild of group.children; track $index) {
-                <div class="header">
-                  <span class="menu-sub-group header">
-                    @if (language==='VN') {
-                      {{
-                        groupChild.name_vn
-                      }}
-                    }@else {
-                      {{
-                        groupChild.name_en
-                      }}
-                    }
-                    </span>
-                </div>
-
-                <app-menu
-                  [language]="language"
-                  [category]="groupChild"
-                  [products]="products"
-                  (selectProductEvent)="selectProductEvent($event)"
-                ></app-menu>
-              }
-            } -->
           </div>
         }
       </div>

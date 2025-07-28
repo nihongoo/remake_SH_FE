@@ -1,5 +1,5 @@
 <div class="wrapper">
-  @if (userService.getRole() !== "MANAGE") {
+  @if (userService.getRole() !== "MANAGE"&&userService.getRole() !== "CASHIER"&&userService.getRole() !== "BILL-MANAGER") {
     <div class="header">
       <app-header></app-header>
     </div>

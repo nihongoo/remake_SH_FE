@@ -1,0 +1,109 @@
+<nz-table
+  #rowSelectionTable
+  [nzLoading]="loading"
+  [nzData]="listData"
+  nzTableLayout="fixed"
+  [nzFrontPagination]="false"
+  (nzQueryParams)="onQueryParamsChange($event)"
+  class="data"
+>
+  <thead>
+    <tr>
+      @for (item of listHeader; track $index) {
+        <th
+          [nzColumnKey]="item.collumnKey"
+          [nzShowSort]="item.canSort"
+          [nzSortFn]="item.canSort"
+          [nzWidth]="item.width"
+        >
+          {{ item.name }}
+        </th>
+      }
+      <th nzColumnKey="action" nzWidth="180px">Tùy chỉnh</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (data of listData; track data.id) {
+      <tr>
+        @for (item of listHeader; track $index) {
+          <td>
+            @if (item.type === "date") {
+              {{ getData(item.collumnKey, data) | date: "dd-MM-yyyy" }}
+            }
+            @if (item.type === "currency") {
+              {{ getData(item.collumnKey, data) | customCurrency }}
+            }
+            @if(item.type === '') {
+              {{ getData(item.collumnKey, data) }}
+            }
+          </td>
+        }
+        <td>
+          @if (actionBtn.includes('info')) {
+            <span>
+              <button
+                nzTooltipTitle="Xem chi tiết"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                style="border: none; background-color: transparent"
+                (click)="openDataDetail(data)"
+              >
+                <span
+                  nz-icon
+                  nzType="info-circle"
+                  nzTheme="outline"
+                  style="color: blue"
+                >
+                </span>
+              </button>
+            </span>
+          }
+          @if (actionBtn.includes('update')) {
+            <span>
+              <button
+                nzTooltipTitle="Cập nhật"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                style="border: none; background-color: transparent"
+                (click)="openEditForm(data)"
+              >
+                <span
+                  nz-icon
+                  nzType="edit"
+                  nzTheme="outline"
+                  style="color: orange"
+                >
+                </span>
+              </button>
+            </span>
+          }
+          @if (actionBtn.includes('delete')) {
+            <span>
+              <button
+                nzTooltipTitle="Xoá"
+                [nzTooltipPlacement]="['topLeft', 'leftTop']"
+                nz-button
+                nz-tooltip
+                nzDanger
+                style="border: none; background-color: transparent"
+                nz-popconfirm
+                nzPopconfirmTitle="Xác nhận xóa?"
+                nzPopconfirmPlacement="bottom"
+                (nzOnConfirm)="deleteData(data.id)"
+              >
+                <span
+                  nz-icon
+                  nzType="delete"
+                  nzTheme="outline"
+                  style="color: red"
+                ></span>
+              </button>
+            </span>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</nz-table>

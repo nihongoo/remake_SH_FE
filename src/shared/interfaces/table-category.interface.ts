@@ -1,4 +1,4 @@
-import { ApiResponse } from "../interface";
+
 
 export interface TableCategory {
     id: string;

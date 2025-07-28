@@ -18,6 +18,7 @@ import { OrderService } from '../../../shared/services/order/order.service';
 import { OrderBodyData } from '../../../shared/interfaces/order.interface';
 import { LanguageService } from '../../../shared/services/language/language.service';
 import { report } from '../../../shared/message/report';
+import { LayoutService } from '../../../shared/services/layout/layout.service';
 
 @Component({
   selector: 'app-home',
@@ -34,7 +35,8 @@ export class HomeComponent implements OnInit {
     private tableService: TableService,
     private languageService: LanguageService,
     private orderService: OrderService,
-    private toastr: ToasterService
+    private toastr: ToasterService,
+    private layoutService: LayoutService
   ) { }
 
   data: MenuData = {
@@ -76,35 +78,32 @@ export class HomeComponent implements OnInit {
     name_vn: '',
     price: 0,
     status: false,
+    image: ''
   };
 
   language = 'VN';
 
-  selectProductEvent(product: Product) {
-    this.product = product;
-    this.bottomSheet.open(ModalComponent, {
-      data: this.product
-    });
-  }
+  //Menu style
+  backGroundImageUrl = '';
+  backgroundColor = '#132052';
+  //Item style
+  backgroundItem = '#6680e921'
+    borderColor = '#6680e921';
+  border = false;
+  //Banner style
+  bannerUrl = '/MenuSafeHouse/MenuSafeHouse-0001.jpg';
+
+
+  
 
   ngOnInit(): void {
     this.language = this.languageService.language();
-    // const tableId = this.route.snapshot.queryParamMap.get('tableId')
     const tableId = this.route.snapshot.paramMap.get('tableId');
+    this.getLayout();
 
     if (tableId) {
       this.getTableUnset(tableId);
     }
-    this.menuService.getDataObservable().subscribe(
-      (res) => {
-        this.data = res;
-        this.backgrounds = this.data.background;
-      },
-      (err) => {
-        console.error('Error fetching data', err);
-      },
-    );
-
     this.menuService.getAllCategories().subscribe((res) => {
       this.categories = res.data;
       let childCategories = [];
@@ -125,6 +124,14 @@ export class HomeComponent implements OnInit {
       this.products = res.data.filter(f => f.status !== false);
     });
   }
+
+  selectProductEvent(product: Product) {
+    this.product = product;
+    this.bottomSheet.open(ModalComponent, {
+      data: this.product
+    });
+  }
+
   getTableUnset(tableId: string) {
     this.tableService.getTableById(tableId).subscribe((res) => {
       if (res.errors) {
@@ -194,4 +201,20 @@ export class HomeComponent implements OnInit {
       };
     }).sort((a, b) => a.index - b.index);
   }
+
+  getLayout() {
+    this.layoutService.getLayout().subscribe(
+      res => {
+        this.backGroundImageUrl = `url(${res.data.background_url})`;
+        this.backgroundColor = res.data.background_color;
+        this.bannerUrl = res.data.banner_url;
+        this.backgroundItem = res.data.background_item_color;
+        this.border = res.data.border_item;
+        this.borderColor = res.data.border_item_color;
+        console.log(this.borderColor);
+        
+      }
+    )
+  }
+
 }

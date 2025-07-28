@@ -78,7 +78,7 @@
         class="w-50"
       >
         @for (role of roles; track role) {
-          <nz-option [nzLabel]="role.label" [nzValue]="role.value"></nz-option>
+          <nz-option [nzLabel]="role.name" [nzValue]="role.name"></nz-option>
         }
       </nz-select>
       @if (form.get("role")?.touched && form.get("role")?.invalid) {

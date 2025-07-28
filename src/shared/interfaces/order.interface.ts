@@ -2,9 +2,6 @@ import { Product } from './product.interface';
 import { Table } from './table.interface';
 import { User } from './user.interface';
 import { CheckType, OrderDetailType, PaymentType } from '../types/order.type';
-import { ApiResponse } from '../interface';
-
-
 
 export interface Order {
   id: string;
@@ -20,7 +17,7 @@ export interface Order {
   paymentedAt: Date;
   completedAt: Date;
   status: CheckType;
-  orderDetails: OrderDetail2[];
+  orderDetail: OrderDetail2[];
   note?: string;
 }
 
@@ -34,7 +31,7 @@ export interface OrderDetail {
   note?: string;
   status: OrderDetailType;
   destination: undefined;
-  created_at: Date;
+  created_at: Date|string;
   remaining: number;
 }
 export interface OrderDetail2 {
@@ -47,7 +44,7 @@ export interface OrderDetail2 {
   note?: string;
   status: OrderDetailType;
   destination?: string;
-  created_at: Date;
+  created_at: Date|string;
   remaining: number;
   productNameEn: string;
   productNameVn: string;

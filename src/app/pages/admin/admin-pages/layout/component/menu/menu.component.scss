@@ -1,0 +1,62 @@
+.menu {
+    background-size: contain;
+
+    .menu-item {
+
+        padding: 5px;
+
+        .category {
+            font-family: Inter;
+            font-size: 35px;
+            line-height: 35px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .category-sub {
+            text-align: center;
+            font-family: 'Mali',sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 3px;
+            margin-bottom: 7px;
+
+            .item-image {
+                width: 20%;
+            }
+
+            .item-info {
+                width: 55%;
+
+                .item-name {
+                    font-size: 15px;
+                    line-height: 15px;
+                    font-weight: 300;
+                }
+
+                .item-des {
+                    font-size: 9px;
+                    line-height: 10px;
+                    font-weight: 50;
+                }
+            }
+
+            .item-price {
+                width: 25%;
+                text-align: end;
+                font-size: 15px;
+                line-height: 15px;
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+.border-item{
+    border: 1px solid;
+}

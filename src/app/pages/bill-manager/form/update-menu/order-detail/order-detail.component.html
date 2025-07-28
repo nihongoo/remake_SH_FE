@@ -1,0 +1,50 @@
+<div class="d-flex flex-column gap-1 w-100">
+  @if (detail) {
+    <div>
+      <strong>Tên món:</strong>
+      <nz-select
+        nzShowSearch
+        nzPlaceHolder="Chọn món"
+        [(ngModel)]="selectedValue"
+      >
+        @for (item of products; track item.id) {
+          <nz-option [nzLabel]="item.name_vn" [nzValue]="item.id"></nz-option>
+        }
+      </nz-select>
+    </div>
+    <div>
+      <strong>Số lượng:</strong>
+      <input
+        nz-input
+        placeholder="ví dụ: 5"
+        style="width: 100px"
+        [(ngModel)]="number"
+        type="number"
+      />
+    </div>
+    <div>
+      <strong>Giá:</strong>
+      {{ detail.productPrice | customCurrency }} VND / 1 món
+    </div>
+    <div class="d-flex gap-1 justify-content-end">
+      <button
+        nz-button
+        nzDanger
+        nz-popconfirm
+        nzPopconfirmTitle="Xác nhận xóa?"
+        nzPopconfirmPlacement="bottom"
+        (nzOnConfirm)="deleteOrderDetail(detail.id)"
+      >
+        Xóa
+      </button>
+      <button
+        nz-button
+        [disabled]="!isValid()"
+        nzType="primary"
+        (click)="updateOrderDetail()"
+      >
+      Cập nhật
+      </button>
+    </div>
+  }
+</div>

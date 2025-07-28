@@ -20,6 +20,9 @@ export const error = {
         'error.table.exist': 'Bàn đã tồn tại',
         'error.table.not_exist': 'Bàn không tồn tại'
     },
+    orderPrefix: {
+        "error.order_prefix.exceed_the_allowable_limit": "Không được nhập quá 5 kí tự!"
+    }
     // order: {},
     // customer: {}
 }

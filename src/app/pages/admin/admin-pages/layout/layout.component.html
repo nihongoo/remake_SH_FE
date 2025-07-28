@@ -1,0 +1,24 @@
+<div class="layout-page">
+    <div class="style-control">
+        <app-form-control-style (change)="changeStyle($event)"></app-form-control-style>
+    </div>
+    <div 
+        class="preview" 
+        [style.background-color]="backgroundColor"
+        
+    >
+        <app-header
+            class="header" 
+            [color]="textColor"
+            [backgroundColor]="backgroundColor"
+        ></app-header>
+        <app-banner [imgUrl]="bannerUrl"></app-banner>
+        <app-menu 
+            [color]="textColor"
+            [backgroundUrl]="backgroundUrl"
+            [border]="border"
+            [borderColor]="borderBackgroundColor"
+            [borderColorItem]="borderColorItem"
+        ></app-menu>
+    </div>
+</div>

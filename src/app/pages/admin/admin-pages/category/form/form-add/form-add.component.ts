@@ -1,10 +1,6 @@
-import { Component, Inject, Input, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { Component, Inject} from '@angular/core';
 import { Category } from '../../../../../../../shared/interfaces/category.interface';
 import { FormsModule } from '@angular/forms';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { CategoryService } from '../../../../../../../shared/services/category/category.service';
 import { ToasterService } from '../../../../../../toastr/toaster.service';
 import { report } from '../../../../../../../shared/message/report';

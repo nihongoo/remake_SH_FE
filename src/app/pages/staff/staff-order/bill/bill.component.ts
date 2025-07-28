@@ -51,7 +51,7 @@ export class BillComponent implements OnInit {
     paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     completedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     status: 'CHECKED',
-    orderDetails: [],
+    orderDetail: [],
   };
   isOpen = false;
   customerPay = 0;

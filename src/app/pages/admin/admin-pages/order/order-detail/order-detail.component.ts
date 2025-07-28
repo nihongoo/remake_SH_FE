@@ -81,13 +81,13 @@ export class OrderDetailComponent implements OnInit, OnDestroy {
   }
   openInvoice() {
     const order = this.order;
-    order.orderDetails = this.orderDetail;
+    order.orderDetail = this.orderDetail;
     
     this.modal.create({
-      nzTitle: 'Hoá đơn',
       nzContent: OrderInvoiceComponent,
       nzData: order,
       nzFooter: null,
+      nzClosable:false
     })
   }
 }

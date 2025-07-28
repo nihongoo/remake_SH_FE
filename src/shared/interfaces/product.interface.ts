@@ -11,7 +11,7 @@ export interface Product {
   price: number;
   unit?: number;
   weight?: string;
-  image?: string;
+  image: string;
   status: boolean;
   category: Category;
 }

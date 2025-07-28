@@ -1,0 +1,59 @@
+<nz-descriptions nzTitle="Chi tiết danh mục" nzBordered>
+  @for (item of titles; track $index) {
+    <nz-descriptions-item [nzTitle]="item.name" [nzSpan]="item.span || 4">
+      @if (item.type === "" && !item.child) {
+        {{ getData(item.key, data) }}
+      }
+      @if (item.type === "date") {
+        {{ getData(item.key, data) | date: "dd-MM-yyyy" }}
+      }
+      @if (item.type === "currency") {
+        {{ getData(item.key, data) | customCurrency }}
+      }
+      @if (item.child) {
+        <nz-list [nzItemLayout]="'horizontal'" [nzBordered]="true">
+          @for (detail of data[item.key]; track detail.id) {
+            <nz-list-item>
+              <div class="d-flex flex-column gap-1">
+                @for (title of item.child; track $index) {
+                  @if (title.type === "") {
+                    <div>
+                      <strong>{{ title.name }}:</strong> {{ detail[title.key] }}
+                    </div>
+                  }
+                  @if (title.type === "currency") {
+                    <div>
+                      <strong>{{ title.name }}:</strong>
+                      {{ detail[title.key] | customCurrency }}
+                    </div>
+                  }
+                }
+              </div>
+            </nz-list-item>
+          }
+        </nz-list>
+      }
+    </nz-descriptions-item>
+  }
+</nz-descriptions>
+<div class="d-flex justify-content-end my-2 gap-2">
+  <button nz-button nzType="primary" (click)="openData(data)">
+    Xuất hóa đơn
+  </button>
+  @if (userService.getRole() !== "CASHIER") {
+    <button nz-button nzType="primary" (click)="updateData(data)">Cập nhật</button>
+    <button
+      style="border: none; background-color: transparent"
+      nz-popconfirm
+      nzPopconfirmTitle="Xác nhận xóa?"
+      nzPopconfirmPlacement="bottom"
+      (nzOnConfirm)="deleteData(data.id)"
+      nz-button
+      [nzSize]="'default'"
+      nzType="default"
+      style="background-color: red; color: #fff"
+    >
+      Xoá
+    </button>
+  }
+</div>

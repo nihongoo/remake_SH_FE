@@ -58,6 +58,7 @@ export class ModalComponent implements OnInit, OnDestroy {
       name_vn: '',
       price: 0,
       status: false,
+      image: '',
       category: {
         id: '',
         name_en: '',
@@ -83,7 +84,7 @@ export class ModalComponent implements OnInit, OnDestroy {
     completedAt: this.date,
     createdAt: this.date,
     finalPrice: 0,
-    orderDetails: [],
+    orderDetail: [],
     paymentedAt: this.date,
     paymentMethod: 'TRANSFER',
     status: 'UNCHECKED',

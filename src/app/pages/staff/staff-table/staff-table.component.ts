@@ -30,7 +30,7 @@ export class StaffTableComponent implements OnInit, OnDestroy {
     createdAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     customerId: '',
     finalPrice: 0,
-    orderDetails: [],
+    orderDetail: [],
     paymentedAt: new Date(Date.now() + 7 * 60 * 60 * 1000),
     paymentMethod: 'TRANSFER',
     status: 'UNCHECKED',
