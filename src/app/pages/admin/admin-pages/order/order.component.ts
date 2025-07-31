@@ -78,7 +78,6 @@ export class OrderComponent implements OnInit {
   sortDirection: string = '';
   listChecked: string[] = [];
   done = false;
-  role = 'BILL-VIEWER'
 
   constructor(
     private orderService: OrderService,
