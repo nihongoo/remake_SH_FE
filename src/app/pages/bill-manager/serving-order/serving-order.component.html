@@ -1,0 +1,45 @@
+<div>
+  <button 
+    nz-button
+    nzType="primary"
+    (click)="openAddOrderForm()"
+  >
+    <span nz-icon nzType="plus" nzTheme="outline"></span>
+  </button>
+  <app-filter-bar
+    [haveInput]="true"
+    [haveDate]="true"
+    [listRadio]="listRadio"
+    [haveExpand]="true"
+    [haveUpdateBtn]="true"
+    (name)="handleSetName($event)"
+    (selectDate)="setDateValue($event)"
+    (data)="setDataFilter($event)"
+    class="w-100"
+  ></app-filter-bar>
+  <app-data
+    [listHeader]="listHeader"
+    [listData]="listOrder"
+    [loading]="loading"
+    [actionBtn]="actionBtn"
+    (detail)="openDetail($event)"
+    (dataEditForm)="handleEdit($event)"
+    (delete)="deleteOrder($event)"
+    (sortData)="handleSort($event)"
+  ></app-data>
+  <div class="paginator">
+    <nz-pagination
+      [nzPageIndex]="currPage"
+      [nzTotal]="total"
+      nzShowSizeChanger
+      [nzShowTotal]="totalTemplate"
+      [nzPageSize]="pageSize"
+      [(nzPageIndex)]="currPage"
+      [(nzPageSize)]="pageSize"
+      [nzPageSizeOptions]="[5, 10, 25, 50, 100]"
+      (nzPageIndexChange)="getOrderPaging()"
+      (nzPageSizeChange)="getOrderPaging()"
+    ></nz-pagination>
+    <ng-template #totalTemplate let-total>Tổng số: {{ total }}</ng-template>
+  </div>
+</div>

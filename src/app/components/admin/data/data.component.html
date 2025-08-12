@@ -28,7 +28,7 @@
         @for (item of listHeader; track $index) {
           <td>
             @if (item.type === "date") {
-              {{ getData(item.collumnKey, data) | date: "dd-MM-yyyy" }}
+              {{ getData(item.collumnKey, data) | date: "dd-MM-yyyy HH:mm:ss" }}
             }
             @if (item.type === "currency") {
               {{ getData(item.collumnKey, data) | customCurrency }}

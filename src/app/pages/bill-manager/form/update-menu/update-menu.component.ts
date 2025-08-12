@@ -147,7 +147,6 @@ export class UpdateMenuComponent {
     this.orderService.updateOrderAdmin(this.data.id,body as Order)
       .subscribe(
       res => {
-
         this.data.totalPrice = res.data.totalPrice;
         this.data.finalPrice = res.data.finalPrice;
         this.cdr.detectChanges();

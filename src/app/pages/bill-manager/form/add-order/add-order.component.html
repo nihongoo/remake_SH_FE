@@ -1,0 +1,35 @@
+<form nz-form [formGroup]="form" class="login-form" (ngSubmit)="submitForm()">
+  <nz-form-item>
+    <nz-form-control>
+      <nz-input-group nzPrefixIcon="table">
+        <nz-select
+          nzShowSearch
+          nzAllowClear
+          nzPlaceHolder="Chọn bàn"
+          formControlName="tableId"
+        >
+          @for (item of tables; track item.id) {
+            <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
+          }
+        </nz-select>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control>
+      <nz-input-group nzPrefixIcon="user">
+        <nz-select
+          nzShowSearch
+          nzAllowClear
+          nzPlaceHolder="Chọn tài khoản"
+          formControlName="userId"
+        >
+          @for (item of users; track item.id) {
+            <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
+          }
+        </nz-select>
+      </nz-input-group>
+    </nz-form-control>
+  </nz-form-item>
+  <button nz-button [nzType]="'primary'">Thêm</button>
+</form>

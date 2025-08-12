@@ -40,20 +40,4 @@
   <button nz-button nzType="primary" (click)="openData(data)">
     Xuất hóa đơn
   </button>
-  @if (userService.getRole() !== "CASHIER") {
-    <button nz-button nzType="primary" (click)="updateData(data)">Cập nhật</button>
-    <button
-      style="border: none; background-color: transparent"
-      nz-popconfirm
-      nzPopconfirmTitle="Xác nhận xóa?"
-      nzPopconfirmPlacement="bottom"
-      (nzOnConfirm)="deleteData(data.id)"
-      nz-button
-      [nzSize]="'default'"
-      nzType="default"
-      style="background-color: red; color: #fff"
-    >
-      Xoá
-    </button>
-  }
 </div>

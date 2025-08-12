@@ -49,7 +49,6 @@
 
     <nz-descriptions-item nzTitle="Phương thức thanh toán" [nzSpan]="2">
       <nz-select
-        nzPlaceHolder="Chọn món"
         [(ngModel)]="this.data.paymentMethod"
         (ngModelChange)="
           updateOrder({ paymentMethod: this.data.paymentMethod })
@@ -60,35 +59,25 @@
         <nz-option nzLabel="Quẹt thẻ" nzValue="CREDIT"></nz-option>
         <nz-option nzLabel="Ghi nợ" nzValue="DEBIT"></nz-option>
       </nz-select>
-      <!-- @if (data.paymentMethod === "CASH") {
-        Tiền mặt
-      }
-      @if (data.paymentMethod === "TRANSFER") {
-        Chuyển khoản
-      }
-      @if (data.paymentMethod === "CREDIT") {
-        Quẹt thẻ
-      }
-      @if (data.paymentMethod === "DEBIT") {
-        Ghi nợ
-      } -->
     </nz-descriptions-item>
     <nz-descriptions-item nzTitle="Ngày tạo" [nzSpan]="2">
       {{ data.createdAt | date: "dd/MM/yyyy" }}
     </nz-descriptions-item>
-    <nz-descriptions-item nzTitle="Khuyến mãi" [nzSpan]="2">
-      <div class="d-flex justify-content-between">
-        <input type="number" nz-input [(ngModel)]="coupon" />
-        <button
-          nz-button
-          nzType="primary"
-          [disabled]="isChangeCoupon()"
-          (click)="updateOrder({ coupon: coupon })"
-        >
-          Cập nhật
-        </button>
-      </div>
-    </nz-descriptions-item>
+    @if (data.status === "CHECKED") {
+      <nz-descriptions-item nzTitle="Khuyến mãi" [nzSpan]="2">
+        <div class="d-flex justify-content-between">
+          <input type="number" nz-input [(ngModel)]="coupon" />
+          <button
+            nz-button
+            nzType="primary"
+            [disabled]="isChangeCoupon()"
+            (click)="updateOrder({ coupon: coupon })"
+          >
+            Cập nhật
+          </button>
+        </div>
+      </nz-descriptions-item>
+    }
     <nz-descriptions-item nzTitle="Trạng thái" [nzSpan]="2">
       <nz-badge
         nzStatus="processing"
