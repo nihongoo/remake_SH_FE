@@ -8,7 +8,7 @@ import {
 } from '../../interface';
 import { map, Observable } from 'rxjs';
 import { api } from '../../api';
-import { CurrentUser, UserManage } from '../../interfaces/user.interface';
+import { CurrentUser, User, UserManage } from '../../interfaces/user.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -186,5 +186,12 @@ export class UserService {
   }
   getRole(): string {
     return localStorage.getItem('role') || '';
+  }
+
+  getAllUser() :Observable<ApiResponse<User[]>> {
+    return this.httpService.get<ApiResponse<User[]>>(api.apiUrl + api.admin + api.type.user + '/users', {
+      headers: this.setHeader(),
+      withCredentials: true
+    });
   }
 }

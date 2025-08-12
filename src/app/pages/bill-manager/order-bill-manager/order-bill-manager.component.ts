@@ -10,6 +10,11 @@ import { NzDrawerService } from 'ng-zorro-antd/drawer';
 import { OrderDetailComponent } from '../../admin/admin-pages/order/order-detail/order-detail.component';
 import { UpdateMenuComponent } from '../form/update-menu/update-menu.component';
 import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
+import { NzButtonModule } from 'ng-zorro-antd/button';
+import { NzIconModule } from 'ng-zorro-antd/icon';
+import { AddOrderComponent } from '../form/add-order/add-order.component';
+import { ToasterService } from '../../../toastr/toaster.service';
+import { report } from '../../../../shared/message/report';
 
 @Component({
   selector: 'app-order-bill-manager',
@@ -18,20 +23,20 @@ import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
     DataComponent,
     FilterBarComponent,
     NzPaginationModule,
-    NzModalModule
+    NzModalModule,
+    NzButtonModule,
+    NzIconModule
   ],
   templateUrl: './order-bill-manager.component.html',
   styleUrl: './order-bill-manager.component.scss',
 })
 export class OrderBillManagerComponent {
-
-  
-
   constructor(
     private orderService: OrderService,
     private tableService: TableService,
     private drawerService: NzDrawerService,
-    private modalService: NzModalService
+    private modalService: NzModalService,
+    private toastr: ToasterService
   ) {}
   //param
   currPage = 1;
@@ -126,7 +131,7 @@ export class OrderBillManagerComponent {
       name: 'Phương thức thanh toán',
       field: 'payment',
       data: this.listPaymentSelect,
-    },
+    }
   ];
   //table action
   actionBtn = ['info', 'update', 'delete'];
@@ -230,11 +235,29 @@ export class OrderBillManagerComponent {
       nzContent: UpdateMenuComponent,
       nzWidth: 'fit-content',
       nzData: order
-    })
+    });
+    modal.afterClose.asObservable().subscribe(
+      res => {
+        this.getOrderPaging();
+      }
+    )
   }
   handleSort($event: any) {
     this.sortBy = $event.sortBy;
     this.sortDirrection = $event.sortDirrection;
     this.getOrderPaging();
+  }
+
+  deleteOrder(id: string) {
+    this.orderService.deleteOrder(id).subscribe(
+      res => {
+        if (res.errors) {
+          this.toastr.error(report.type.error, report.message.blank, 'Xoá thất bại!');
+        } else {
+          this.toastr.success(report.type.success, report.message.blank, 'Xoá thành công!');
+          this.getOrderPaging();
+        }
+      }
+    )
   }
 }

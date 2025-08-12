@@ -8,6 +8,9 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { ActionService } from '../../../../shared/services/action/action.service';
 import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
 import { UserService } from '../../../../shared/services/user/user.service';
+import { OrderService } from '../../../../shared/services/order/order.service';
+import { ToasterService } from '../../../toastr/toaster.service';
+import { report } from '../../../../shared/message/report';
 
 @Component({
   selector: 'app-data-detail',
@@ -29,7 +32,9 @@ export class DataDetailComponent implements OnInit{
   constructor(
     private actionService: ActionService,
     private modalService: NzModalService,
-    public userService: UserService
+    public userService: UserService,
+    private orderService: OrderService,
+    private toastr: ToasterService
   ) { }
   @Input() key: string = '';
   @Input() keyDetail: string = '';
@@ -55,7 +60,15 @@ export class DataDetailComponent implements OnInit{
     return result;
   }
   deleteData(id: string) {
-    
+    this.orderService.deleteOrder(id).subscribe(
+      res => {
+        if (res.errors) {
+          this.toastr.error(report.type.error, report.message.blank, 'Xóa thất bại!');
+        } else {
+          this.toastr.success(report.type.success, report.message.blank, 'Xóa thành công!');
+        }
+      }
+    )
   }
   openData(data: any) {    
     this.modalService.create({
@@ -63,15 +76,6 @@ export class DataDetailComponent implements OnInit{
       nzContent: this.actionService.getAction()[this.key].component,
       nzData: data,
       nzFooter: null
-    })
-  }
-  updateData(data:any) { 
-    this.modalService.create({
-      nzTitle: this.name,
-      nzContent: this.actionService.getAction()[this.keyUpdate].component,
-      nzData: data,
-      nzFooter: null,
-      nzWidth: 'fit-content'
     })
   }
 }

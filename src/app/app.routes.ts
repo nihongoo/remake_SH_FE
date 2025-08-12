@@ -23,6 +23,7 @@ import { BillManagerComponent } from './pages/bill-manager/bill-manager.componen
 import { OrderBillManagerComponent } from './pages/bill-manager/order-bill-manager/order-bill-manager.component';
 import { LayoutComponent } from './pages/admin/admin-pages/layout/layout.component';
 import { StatisticsComponent } from './pages/admin/admin-pages/statistics/statistics.component';
+import { ServingOrderComponent } from './pages/bill-manager/serving-order/serving-order.component';
 
 export const routes: Routes = [
   {
@@ -154,6 +155,10 @@ export const routes: Routes = [
         path: 'order',
         component: OrderBillManagerComponent,
       },
+      {
+        path: 'serving-order',
+        component: ServingOrderComponent
+      }
     ],
   },
   {
