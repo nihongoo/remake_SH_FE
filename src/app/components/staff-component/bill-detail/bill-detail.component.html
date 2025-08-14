@@ -67,6 +67,14 @@
           -{{ order?.discountPrice || 0 | customCurrency }}
         </div>
       </div>
+      @for (item of order?.serviceFee; track item.id) {
+        <div class="row">
+          <div class="col-7">{{item.name}}</div>
+          <div class="col-5 money">
+            {{ item.price | customCurrency }}
+          </div>
+        </div>
+      }
       <div class="row">
         <div class="col-7">Chiết khấu:</div>
         <div class="col-5 money">
@@ -84,7 +92,9 @@
     </div>
     <div class="row">
       <strong class="col-7">Khách phải trả: </strong>
-      <strong class="col-5 money">{{ order!.finalPrice - couponPrice!||0 | customCurrency }}</strong>
+      <strong class="col-5 money">{{
+        order!.finalPrice - couponPrice! || 0 | customCurrency
+      }}</strong>
     </div>
 
     <div class="qr-code">

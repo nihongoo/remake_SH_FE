@@ -28,7 +28,9 @@ export class RoleService {
     sortDirection: string = '',
     name: string = ''
   ): Observable<ApiResponse<Role[]>> {
-    return this.httpClient.get<ApiResponse<Role[]>>(api.apiUrl + api.type.role + api.method.rolePaging, {
+    return this.httpClient.get<ApiResponse<Role[]>>(
+      `${api.apiUrl}${api.type.role}${api.method.rolePaging}`,
+      {
       headers: this.setHeader(),
       params: {
         page,
@@ -42,7 +44,9 @@ export class RoleService {
   create(
     body: Role
   ): Observable<ApiResponse<Role>> {
-    return this.httpClient.post<ApiResponse<Role>>(api.apiUrl + api.type.role + api.method.create, body,
+    return this.httpClient.post<ApiResponse<Role>>(
+      `${api.apiUrl}${api.type.role}${api.method.create}`,
+      body,
       {
         headers: this.setHeader(),
         withCredentials: true
@@ -52,7 +56,9 @@ export class RoleService {
   update(
     body: Role
   ): Observable<ApiResponse<Role>> {
-    return this.httpClient.put<ApiResponse<Role>>(api.apiUrl + api.type.role + api.method.update, body,
+    return this.httpClient.put<ApiResponse<Role>>(
+      `${api.apiUrl}${api.type.role}${api.method.update}`,
+      body,
       {
         headers: this.setHeader(),
         withCredentials: true
@@ -60,7 +66,8 @@ export class RoleService {
     );
   }
   delete(id: string): Observable<ApiResponse<Role>> {
-    return this.httpClient.delete<ApiResponse<Role>>(api.apiUrl + api.type.role + api.method.delete + '/' + id,
+    return this.httpClient.delete<ApiResponse<Role>>(
+      `${api.apiUrl}${api.type.role}${api.method.delete}/${id}`,
       {
         headers: this.setHeader(),
         withCredentials: true
@@ -69,7 +76,8 @@ export class RoleService {
   }
 
   getAll(): Observable<ApiResponse<Role[]>>{
-    return this.httpClient.get<ApiResponse<Role[]>>(api.apiUrl + api.type.role + api.method.getAll,
+    return this.httpClient.get<ApiResponse<Role[]>>(
+      `${api.apiUrl}${api.type.role}${api.method.getAll}`,
       {
         headers: this.setHeader(),
         withCredentials: true

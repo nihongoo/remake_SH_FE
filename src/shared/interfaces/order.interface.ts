@@ -19,6 +19,7 @@ export interface Order {
   status: CheckType;
   orderDetail: OrderDetail2[];
   note?: string;
+  serviceFee?: ServiceFee[];
 }
 
 export interface OrderDetail {
@@ -92,4 +93,11 @@ export interface TotalAndDiscount {
   totalPrice: number;
   discountPrice: number;
 
+}
+
+export interface ServiceFee{
+  id: string;
+  name: string;
+  price: number;
+  orderId: string;
 }

@@ -47,6 +47,38 @@
       </div>
     </nz-descriptions-item>
 
+    <nz-descriptions-item nzTitle="Phí dịch vụ" [nzSpan]="4">
+      <nz-list [nzItemLayout]="'horizontal'" [nzBordered]="true">
+        @for (item of data.serviceFee; track item.id) {
+          <nz-list-item>
+            <app-service-fee
+              [serviceFee]="item"
+              (refresh)="refreshData()"
+              class="w-100"
+            ></app-service-fee>
+          </nz-list-item>
+        }
+      </nz-list>
+      <div class="d-flex gap-1" style="margin-top: 20px">
+        <input
+          nz-input
+          type="text"
+          placeholder="Tên phí"
+          [(ngModel)]="feeName"
+        />
+        <input
+          nz-input
+          type="number"
+          min="0"
+          style="width: 300px"
+          [(ngModel)]="feeValue"
+        />
+        <button nz-button nzType="primary" (click)="addServiceFee()">
+          Thêm
+        </button>
+      </div>
+    </nz-descriptions-item>
+
     <nz-descriptions-item nzTitle="Phương thức thanh toán" [nzSpan]="2">
       <nz-select
         [(ngModel)]="this.data.paymentMethod"

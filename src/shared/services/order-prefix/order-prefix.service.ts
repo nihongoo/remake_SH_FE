@@ -23,7 +23,7 @@ export class OrderPrefixService {
   getOrderPrefix(): Observable<ApiResponse<OrderPrefixResponse>> {
     this.setHeader();
     return this.httpService.get<ApiResponse<OrderPrefixResponse>>(
-      api.apiUrl + api.admin + api.type.order_prefix,
+      `${api.apiUrl}${api.admin}${api.type.order_prefix}`,
       {
         headers: this.setHeader(),
         withCredentials: true,
@@ -32,7 +32,7 @@ export class OrderPrefixService {
   }
   createOrderPrefix(body: any): Observable<ApiResponse<OrderPrefixResponse>> {
     return this.httpService.post<ApiResponse<OrderPrefixResponse>>(
-      api.apiUrl + api.admin + api.type.order_prefix + api.method.create,
+      `${api.apiUrl}${api.admin}${api.type.order_prefix}${api.method.create}`,
       body,
       {
         headers: this.setHeader(),

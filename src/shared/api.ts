@@ -15,7 +15,8 @@ export const api = {
     dashboard: '/dashboard',
     role: '/role',
     order_prefix: '/order-prefix',
-    layout: '/layout'
+    layout: '/layout',
+    serviceFee: '/service-fee',
   },
   method: {
     create: '/create',

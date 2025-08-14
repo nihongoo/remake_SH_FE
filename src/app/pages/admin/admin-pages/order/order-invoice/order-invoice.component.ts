@@ -130,6 +130,11 @@ export class OrderInvoiceComponent implements OnInit {
       pdf.addPage('a5', 'p');
       y = 10;
     }
+    this.order.serviceFee?.forEach(serviceFee => {
+      pdf.text(serviceFee.name, x, y);
+      pdf.text(this.convertVND(serviceFee.price),x + 128, y, { align: 'right' });
+      y += 10;
+    });
     pdf.text('Chiết khấu:', x, y);
     pdf.text(`${this.order.coupon}%`, x + 128, y, { align: 'right' });
     y += 10;
