@@ -19,7 +19,8 @@ export class DashboardService {
     return headers;
   }
   totalCount(): Observable<ApiResponse<Dashboard>> {
-    return this.httpService.get<ApiResponse<Dashboard>>(api.apiUrl + api.admin + api.type.dashboard + api.method.totalCount,
+    return this.httpService.get<ApiResponse<Dashboard>>(
+      `${api.apiUrl}${api.admin}${api.type.dashboard}${api.method.totalCount}`,
       {
         headers: this.setHeader(),
         withCredentials: true

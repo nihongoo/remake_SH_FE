@@ -18,7 +18,7 @@ export class UserService {
 
   login(loginForm: any): Observable<ApiResponse<ResponseLogin>> {
     return this.httpService.post<ApiResponse<ResponseLogin>>(
-      api.apiUrl + api.type.auth + api.method.login,
+      `${api.apiUrl}${api.type.auth}${api.method.login}`,
       loginForm,
       { withCredentials: true },
     );
@@ -40,7 +40,7 @@ export class UserService {
   logout() {
     this.setHeader();
     return this.httpService.post(
-      api.apiUrl + api.type.auth + api.method.logout,
+      `${api.apiUrl}${api.type.auth}${api.method.logout}`,
       null,
       {
         headers: this.setHeader(),
@@ -50,7 +50,7 @@ export class UserService {
   }
   getCurrentUser(): Observable<ApiResponse<CurrentUser>> {
     return this.httpService.get<ApiResponse<CurrentUser>>(
-      api.apiUrl + api.type.auth + api.method.account,
+      `${api.apiUrl}${api.type.auth}${api.method.account}`,
       {
         headers: this.setHeader(),
         withCredentials: true,
@@ -75,7 +75,7 @@ export class UserService {
       .set('role', role);
 
     return this.httpService.get<ApiResponse<UserManage[]>>(
-      api.apiUrl + api.admin + api.type.user + api.method.usersPaging,
+      `${api.apiUrl}${api.admin}${api.type.user}${api.method.usersPaging}`,
       {
         params,
         headers: this.setHeader(),
@@ -85,7 +85,7 @@ export class UserService {
   }
   createUser(body: any): Observable<ApiResponse<UserManage>> {
     return this.httpService.post<ApiResponse<UserManage>>(
-      api.apiUrl + api.admin + api.type.user + api.method.create,
+      `${api.apiUrl}${api.admin}${api.type.user}${api.method.create}`,
       body,
       {
         headers: this.setHeader(),
@@ -96,7 +96,7 @@ export class UserService {
 
   updateUser(id: string, body: any): Observable<ApiResponse<UserManage>> {
     return this.httpService.put<ApiResponse<UserManage>>(
-      api.apiUrl + api.admin + api.type.user + api.method.update + `/${id}`,
+      `${api.apiUrl}${api.admin}${api.type.user}${api.method.update}/${id}`,
       body,
       {
         headers: this.setHeader(),
@@ -107,11 +107,7 @@ export class UserService {
 
   updatePartial(id: string, body: any): Observable<ApiResponse<UserManage>> {
     return this.httpService.patch<ApiResponse<UserManage>>(
-      api.apiUrl +
-        api.admin +
-        api.type.user +
-        api.method.update_partial +
-        `/${id}`,
+      `${api.apiUrl}${api.admin}${api.type.user}${api.method.update_partial}/${id}`,
       body,
       {
         headers: this.setHeader(),
@@ -121,11 +117,7 @@ export class UserService {
   }
   updatePassword(id: string, password: string): Observable<ApiResponse<UserManage>> {
     return this.httpService.patch<ApiResponse<UserManage>>(
-      api.apiUrl +
-        api.admin +
-        api.type.user +
-        api.method.update_password +
-        `/${id}`,
+      `${api.apiUrl}${api.admin}${api.type.user}${api.method.update_password}/${ id }`,
       password,
       {
         headers: this.setHeader(),
@@ -135,11 +127,7 @@ export class UserService {
   }
   updateRole(id: string, role: string): Observable<ApiResponse<UserManage>> {
     return this.httpService.patch<ApiResponse<UserManage>>(
-      api.apiUrl +
-        api.admin +
-        api.type.user +
-        api.method.update_role +
-        `/${id}`,
+      `${api.apiUrl}${api.admin}${api.type.user}${api.method.update_role}/${ id }`,
       role,
       {
         headers: this.setHeader(),
@@ -149,7 +137,7 @@ export class UserService {
   }
   deleteUser(id: string): Observable<ApiResponse<UserManage>> {
     return this.httpService.delete<ApiResponse<UserManage>>(
-      api.apiUrl + api.admin + api.type.user + api.method.delete + `/${id}`,
+      `${api.apiUrl}${api.admin}${api.type.user}${api.method.delete}/${ id }`,
       {
         headers: this.setHeader(),
         withCredentials: true,
@@ -166,7 +154,7 @@ export class UserService {
       role: role,
     };
     return this.httpService.patch<ApiResponse2<UserManage[]>>(
-      api.apiUrl + api.admin + api.type.user + api.method.updateRoleUsers,
+      `${api.apiUrl}${api.admin}${api.type.user}/update-role-users`,
       data,
       {
         headers: this.setHeader(),
@@ -176,7 +164,7 @@ export class UserService {
   }
   deleteManyUsers(ids: string[] = []): Observable<ApiResponse2<UserManage[]>> {
     return this.httpService.delete<ApiResponse2<UserManage[]>>(
-      api.apiUrl + api.admin + api.type.user + api.method.deleteUsers,
+      `${api.apiUrl}${api.admin}${api.type.user}/delete-users`,
       {
         body: ids,
         headers: this.setHeader(),
@@ -189,7 +177,9 @@ export class UserService {
   }
 
   getAllUser() :Observable<ApiResponse<User[]>> {
-    return this.httpService.get<ApiResponse<User[]>>(api.apiUrl + api.admin + api.type.user + '/users', {
+    return this.httpService.get<ApiResponse<User[]>>(
+      `${api.apiUrl}${api.admin}${api.type.user}/users`,
+      {
       headers: this.setHeader(),
       withCredentials: true
     });

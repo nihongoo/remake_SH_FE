@@ -18,7 +18,9 @@ export class LayoutService {
   }
 
   createLayout(body: any): Observable<any> {
-    return this.httpService.post<any>(api.apiUrl + api.admin + api.type.layout + api.method.create, body,
+    return this.httpService.post<any>(
+      `${api.apiUrl}${api.admin}${api.type.layout}${api.method.create}`,
+      body,
       {
         headers: this.setHeader(),
         withCredentials: true
@@ -26,6 +28,6 @@ export class LayoutService {
     );
   }
   getLayout(): Observable<any>{
-    return this.httpService.get<any>(api.apiUrl + api.type.layout);
+    return this.httpService.get<any>(`${api.apiUrl}${api.type.layout}`);
   }
 }

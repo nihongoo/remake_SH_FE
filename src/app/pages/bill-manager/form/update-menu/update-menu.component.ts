@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, EventEmitter, Inject, Input, Output } fro
 import {
   Order,
   OrderDetail2,
+  ServiceFee,
 } from '../../../../../shared/interfaces/order.interface';
 import { OrderService } from '../../../../../shared/services/order/order.service';
 import { NzDrawerModule, NzDrawerRef } from 'ng-zorro-antd/drawer';
@@ -25,6 +26,7 @@ import { OrderDetailComponent } from './order-detail/order-detail.component';
 import { MenuService } from '../../../../../shared/services/menu.service';
 import { Product } from '../../../../../shared/interfaces/product.interface';
 import { NzInputModule } from 'ng-zorro-antd/input';
+import { ServiceFeeComponent } from './service-fee/service-fee.component';
 
 @Component({
   selector: 'app-update-menu',
@@ -45,7 +47,9 @@ import { NzInputModule } from 'ng-zorro-antd/input';
     NzInputNumberModule,
     OrderDetailComponent,
     NzInputModule,
-    NzSelectModule
+    NzSelectModule,
+    CustomCurrencyPipe,
+    ServiceFeeComponent
   ],
   templateUrl: './update-menu.component.html',
   styleUrl: './update-menu.component.scss',
@@ -53,7 +57,7 @@ import { NzInputModule } from 'ng-zorro-antd/input';
 export class UpdateMenuComponent {
 
   constructor(
-    @Inject(NZ_MODAL_DATA) public data: Order,  
+    @Inject(NZ_MODAL_DATA) public data: Order,
     private orderService: OrderService,
     private productService: MenuService,
     private toastr: ToasterService,
@@ -68,6 +72,9 @@ export class UpdateMenuComponent {
   couponNewValue = 0;
   coupon = 0;
   products: Product[] = [];
+  feeName: String = '';
+  feeValue: number = 0;
+
   ngOnInit(): void {
     this.coupon = this.data.coupon;
     this.productService.getAllProducts().pipe(takeUntil(this.destroy$)).subscribe(
@@ -116,7 +123,7 @@ export class UpdateMenuComponent {
       productPrice: product.price,
       quantity: this.value,
       remaining: 0,
-      status: 'DONE',
+      status: this.data.status === 'UNCHECKED' ? 'PROCESSING':'DONE',
       totalPrice: product.price * this.value,
       destination: product.category.destination || product.category.category?.destination,
     }
@@ -139,24 +146,62 @@ export class UpdateMenuComponent {
     this.updatePrice();
   }
   updatePrice() {
-    this.data.totalPrice = this.data.orderDetail.reduce((acc, curr) => acc + curr.totalPrice, 0);
-    this.data.finalPrice = this.data.totalPrice - (this.data.coupon * this.data.totalPrice / 100);
-    this.cdr.detectChanges();
+    this.refreshData();
   }
-  updateOrder(body:any) {
-    this.orderService.updateOrderAdmin(this.data.id,body as Order)
+  updateOrder(body: any) {
+    this.orderService.updateOrderAdmin(this.data.id, body as Order)
       .subscribe(
-      res => {
-        this.data.totalPrice = res.data.totalPrice;
-        this.data.finalPrice = res.data.finalPrice;
-        this.cdr.detectChanges();
-      }
-    )
+        res => {
+          if (res.errors) {
+            this.toastr.error(report.type.error, report.message.blank, 'Cập nhật thất bại');
+            return;
+          }
+          this.toastr.success(report.type.success, report.message.blank, 'Cập nhật thành công');
+          this.refreshData();
+        }
+      )
   }
   isChangeCoupon() {
     if (this.coupon === this.data.coupon) {
       return true;
     }
     return false;
+  }
+
+  addServiceFee() {
+    if (this.feeName.trim() === '' && !this.feeValue) {
+      return;
+    }
+    this.orderService.updateOrderAdmin(this.data.id, { serviceFee: [{ name: this.feeName, price: this.feeValue, orderId: this.data.id }] } as Order).subscribe(
+      res => {
+        if (res.errors) {
+          this.toastr.error(report.type.error, report.message.blank, 'Thêm phí dịch vụ thất bại');
+          return;
+        }
+        this.refreshData();
+        this.feeName = '';
+        this.feeValue = 0;
+        this.toastr.success(report.type.success, report.message.blank, 'Thêm phí dịch vụ thành công');
+      },
+      err => {
+        this.toastr.error(report.type.error, report.message.blank, 'Thêm phí dịch vụ thất bại');
+      }
+    )
+  }
+
+  refreshData() {
+    this.orderService.getOderByIdObservable(this.data.id).subscribe(
+      res => {
+        if (res.errors) {
+          this.toastr.error(report.type.error, report.message.blank, 'Tải hóa đơn thất bại');
+          return;
+        }
+        this.data.serviceFee = res.data.serviceFee;
+        this.data.totalPrice = res.data.totalPrice;
+        this.data.finalPrice = res.data.finalPrice;
+      }, err => {
+        this.toastr.error(report.type.error, report.message.blank, 'Tải hóa đơn thất bại');
+      }
+    )
   }
 }

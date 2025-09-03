@@ -19,7 +19,7 @@ export class CategoryService {
   }
   getAllCategories(): Observable<ApiResponse<Category[]>> {
     return this.httpService.get<ApiResponse<Category[]>>(
-      api.apiUrl + api.type.category + '/categories',
+      `${api.apiUrl}${api.type.category}/categories`,
     );
   }
   getCategoriesPaging(
@@ -37,7 +37,7 @@ export class CategoryService {
       keyword,
     };
     return this.httpService.get<ApiResponse<CategoryFormat[]>>(
-      api.apiUrl + api.admin + api.type.category + api.method.categoryPaging,
+      `${api.apiUrl}${api.admin}${api.type.category}${api.method.categoryPaging}`,
       {
         headers: this.setHeader(),
         params: params,
@@ -47,7 +47,7 @@ export class CategoryService {
   }
   updateCategory(id: string, body: any): Observable<ApiResponse<Category>> {
     return this.httpService.put<ApiResponse<Category>>(
-      api.apiUrl + api.admin + api.type.category + api.method.update + '/' + id,
+      `${api.apiUrl}${api.admin}${api.type.category}${api.method.update}/${id}`,
       body,
       {
         headers: this.setHeader(),
@@ -57,7 +57,7 @@ export class CategoryService {
   }
   addCategory(body: any): Observable<ApiResponse<Category>> {
     return this.httpService.post<ApiResponse<Category>>(
-      api.apiUrl + api.admin + api.type.category + api.method.create,
+      `${api.apiUrl}${api.admin}${api.type.category}${api.method.create}`,
       body,
       {
         headers: this.setHeader(),
@@ -68,7 +68,7 @@ export class CategoryService {
 
   deleteCategory(id: string): Observable<ApiResponse<Category>> {
     return this.httpService.delete<ApiResponse<Category>>(
-      api.apiUrl + api.admin + api.type.category + api.method.delete + '/' + id,
+      `${api.apiUrl}${api.admin}${api.type.category}${api.method.delete}/${id}`,
       {
         headers: this.setHeader(),
         withCredentials: true,
@@ -84,7 +84,8 @@ export class CategoryService {
       ids,
       destination
     }
-    return this.httpService.patch<ApiResponse2<Category[]>>(api.apiUrl + api.admin + api.type.category + api.method.updateDestinationCategories,
+    return this.httpService.patch<ApiResponse2<Category[]>>(
+      `${api.apiUrl}${api.admin}${api.type.category}${api.method.updateDestinationCategories}`,
       updateData,
       {
         headers: this.setHeader(),
@@ -94,7 +95,8 @@ export class CategoryService {
   }
 
   deleteManyCategory(ids: string[]): Observable<ApiResponse2<Category[]>> {
-    return this.httpService.delete<ApiResponse2<Category[]>>(api.apiUrl + api.admin + api.type.category + api.method.deleteManyCategories,
+    return this.httpService.delete<ApiResponse2<Category[]>>(
+      `${api.apiUrl}${api.admin}${api.type.category}${api.method.deleteManyCategories}`,
       {
         body: ids,
         headers: this.setHeader(),
@@ -104,7 +106,9 @@ export class CategoryService {
   }
 
   updateIndex(body: any): Observable<ApiResponse<Category[]>>{
-    return this.httpService.patch<ApiResponse<Category[]>>(api.apiUrl + api.admin + api.type.category + api.method.updateIndex, body,
+    return this.httpService.patch<ApiResponse<Category[]>>(
+      `${api.apiUrl}${api.admin}${api.type.category}${api.method.updateIndex}`,
+      body,
       {
         headers: this.setHeader(),
         withCredentials: true

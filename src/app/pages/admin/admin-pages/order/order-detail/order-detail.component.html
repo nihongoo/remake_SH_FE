@@ -21,6 +21,15 @@
       }
     </nz-list>
   </nz-descriptions-item>
+  <nz-descriptions-item nzTitle="Phí dịch vụ" nzSpan="4">
+    <nz-list [nzItemLayout]="'horizontal'" [nzBordered]="true">
+      @for (item of order.serviceFee; track item.id) {
+        <nz-list-item>
+          <p><b>{{item.name}}</b>-{{item.price | customCurrency }}</p>
+        </nz-list-item>
+      }
+    </nz-list>
+  </nz-descriptions-item>
 
   <nz-descriptions-item nzTitle="Phương thức thanh toán" [nzSpan]="2">
     @if (order.paymentMethod === 'CASH') {

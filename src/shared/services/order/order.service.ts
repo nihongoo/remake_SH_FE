@@ -6,6 +6,7 @@ import {
   OrderDetail,
   OrderDetail2,
   OrderDetailBodyData,
+  ServiceFee,
   TotalAndDiscount,
 } from '../../interfaces/order.interface';
 import { Observable } from 'rxjs';
@@ -28,25 +29,25 @@ export class OrderService {
 
   getOderObservable(status: string): Observable<ApiResponse<Order[]>> {
     return this.httpService.get<ApiResponse<Order[]>>(
-      api.apiUrl + api.type.order + api.method.findByStatus + `/${status}`,
+      `${api.apiUrl} ${api.type.order}${api.method.findByStatus}/${ status }`,
     );
   }
   getOderByIdObservable(id: string): Observable<ApiResponse<Order>> {
     return this.httpService.get<ApiResponse<Order>>(
-      api.apiUrl + api.type.order + api.method.findById + '/' + id,
+      `${api.apiUrl}${api.type.order}${api.method.findById}/${id}`,
     );
   }
 
   createOrder(order: OrderBodyData): Observable<ApiResponse<Order>> {
     return this.httpService.post<ApiResponse<Order>>(
-      api.apiUrl + api.type.order + api.method.create,
+      `${api.apiUrl}${api.type.order}${api.method.create}`,
       order,
     );
   }
 
   updateOrder(order: Order): Observable<Order> {
     return this.httpService.put<Order>(
-      api.apiUrl + api.type.order + api.method.update + '/' + order.id,
+      `${api.apiUrl}${api.type.order}${api.method.update}/${order.id}`,
       order,
     );
   }
@@ -56,40 +57,26 @@ export class OrderService {
     orderBody: OrderBodyData,
   ): Observable<ApiResponse<Order[]>> {
     return this.httpService.put<ApiResponse<Order[]>>(
-      api.apiUrl + api.type.order + api.method.update + '/' + id,
+      `${api.apiUrl}${api.type.order}${api.method.update}/${id}`,
       orderBody,
     );
   }
 
   getOrderDetail(orderId: string): Observable<ApiResponse<OrderDetail2[]>> {
     return this.httpService.get<ApiResponse<OrderDetail2[]>>(
-      api.apiUrl +
-      api.type.orderDetail +
-      api.method.findByOrderId +
-      '/' +
-      orderId,
+      `${api.apiUrl}${api.type.orderDetail}${api.method.findByOrderId}/${orderId}`,
     );
   }
 
   getOrderByTableId(tableId: string): Observable<ApiResponse<Order[]>> {
     return this.httpService.get<ApiResponse<Order[]>>(
-      api.apiUrl +
-      api.type.order +
-      api.method.findByTableAndStatus +
-      '/' +
-      tableId +
-      '/UNCHECKED',
+      `${api.apiUrl}${api.type.order}${api.method.findByTableAndStatus}/${tableId}/UNCHECKED`,
     );
   }
 
   getOneOrderByTableId(tableId: string): Observable<ApiResponse<Order>> {
     return this.httpService.get<ApiResponse<Order>>(
-      api.apiUrl +
-      api.type.order +
-      api.method.findOneByTableAndStatus +
-      '/' +
-      tableId +
-      '/UNCHECKED',
+      `${api.apiUrl}${api.type.order}${api.method.findOneByTableAndStatus}/${tableId}/UNCHECKED`,
     );
   }
 
@@ -99,31 +86,20 @@ export class OrderService {
     orderDetailBody: OrderDetail2,
   ): Observable<ApiResponse<OrderDetail2>> {
     return this.httpService.put<ApiResponse<OrderDetail2>>(
-      api.apiUrl +
-      api.type.orderDetail +
-      api.method.update +
-      '/' +
-      orderDetailId,
+      `${api.apiUrl}${api.type.orderDetail}${api.method.update}/${orderDetailId}`,
       orderDetailBody,
     );
   }
 
   deleteOrderDetail(orderDetailId: string): Observable<ApiResponse<OrderDetail2[]>> {
     return this.httpService.delete<ApiResponse<OrderDetail2[]>>(
-      api.apiUrl +
-      api.type.orderDetail +
-      api.method.delete +
-      '/' +
-      orderDetailId,
+      `${api.apiUrl}${api.type.orderDetail}${api.method.delete}/${orderDetailId}`,
     );
   }
 
   getAllOrderDetailByStatus(): Observable<ApiResponse<OrderDetail2[]>> {
     return this.httpService.get<ApiResponse<OrderDetail2[]>>(
-      api.apiUrl +
-      api.type.orderDetail +
-      api.method.findByStatus +
-      '/PROCESSING',
+      `${api.apiUrl}${api.type.orderDetail}${api.method.findByStatus}/PROCESSING`,
     );
   }
 
@@ -131,14 +107,14 @@ export class OrderService {
     orderDetailList: OrderDetail2[],
   ): Observable<ApiResponse<OrderDetail2[]>> {
     return this.httpService.post<ApiResponse<OrderDetail2[]>>(
-      api.apiUrl + api.type.orderDetail + api.method.create,
+      `${api.apiUrl}${api.type.orderDetail}${api.method.create}`,
       orderDetailList,
     );
   }
 
   getTotalPrice(id: string): Observable<ApiResponse<TotalAndDiscount>> {
     return this.httpService.get<ApiResponse<TotalAndDiscount>>(
-      api.apiUrl + api.type.orderDetail + '/' + 'getTotalPrice' + '/' + id,
+      `${api.apiUrl}${api.type.orderDetail}/getTotalPrice/${id}`,
     );
   }
 
@@ -169,7 +145,7 @@ export class OrderService {
     }
 
     return this.httpService.get<ApiResponse<Order[]>>(
-      api.apiUrl + api.admin + api.type.order + api.method.ordersPaging,
+      `${api.apiUrl}${api.admin}${api.type.order}${api.method.ordersPaging}`,
       {
         headers: this.setHeader(),
         params: params
@@ -178,7 +154,7 @@ export class OrderService {
   }
   deleteOrder(id: string): Observable<ApiResponse<Order[]>> {
     return this.httpService.delete<ApiResponse<Order[]>>(
-      api.apiUrl + api.type.order + api.method.delete + `/${id}`,
+      `${api.apiUrl}${api.type.order}${api.method.delete}/${id}`,
       {
         headers: this.setHeader(),
         withCredentials: true
@@ -191,7 +167,7 @@ export class OrderService {
     return listOrderDetail.length;
   }
   deleteManyOrders(ids: string[] = []): Observable<ApiResponse2<Order[]>> {
-    return this.httpService.delete<ApiResponse2<Order[]>>(api.apiUrl + api.admin + api.type.order + api.method.deleteOrders,
+    return this.httpService.delete<ApiResponse2<Order[]>>(`${api.admin}${api.type.order}${api.method.deleteOrders}`,
       {
         body: ids,
         headers: this.setHeader(),
@@ -201,24 +177,38 @@ export class OrderService {
   }
 
   getQrCodeBank(): Observable<any> {
-    return this.httpService.get(api.apiUrl + "/qrcode/qrcodes");
+    return this.httpService.get(`${api.apiUrl}/qrcode/qrcodes`);
   }
 
   upLoadQrCodeImage(formData: FormData): Observable<any>{
     
-    return this.httpService.post<any>(api.apiUrl + api.admin + '/qrcode/upload', formData, {
+    return this.httpService.post<any>(`${api.apiUrl}${api.admin}/qrcode/upload`, formData, {
       headers: this.setHeader(),
       withCredentials: true,
     })
   }
   updateOrderAdmin(id:string,body:Order):Observable<ApiResponse<Order>> {
     return this.httpService.patch<ApiResponse<Order>>(
-      api.apiUrl + api.admin + api.type.order + api.method.update + "/" + id,
+      `${api.apiUrl}${api.admin}${api.type.order}${api.method.update}/${id}`,
       body,
       {
         headers: this.setHeader(),
         withCredentials: true,
       }
     )
+  }
+
+  updateServiceFee(id:string,body: ServiceFee): Observable<ApiResponse<ServiceFee>> {
+    return this.httpService.patch<ApiResponse<ServiceFee>>(`${api.apiUrl}${api.admin}${api.type.serviceFee}${api.method.update}/${id}`, body, {
+      headers: this.setHeader(),
+      withCredentials: true
+    });
+  }
+
+  deleteServiceFee(id: string): Observable<ApiResponse<void>>{
+    return this.httpService.delete<ApiResponse<void>>(`${api.apiUrl}${api.admin}${api.type.serviceFee}${api.method.delete}/${id}`, {
+      headers: this.setHeader(),
+      withCredentials: true
+    });
   }
 }

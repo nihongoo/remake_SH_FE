@@ -39,6 +39,11 @@
         <span>Tiền khuyến mãi:</span>
         <span>{{ order.discountPrice | customCurrency }}</span>
       </p>
+      @for (item of order.serviceFee; track $index) {
+        <p class="info">
+          <span>{{item.name}}</span> <span>{{ item.price | customCurrency}}</span>
+        </p>
+      }
       <p class="info">
         <span>Chiết khấu:</span> <span>{{ order.coupon }}%</span>
       </p>

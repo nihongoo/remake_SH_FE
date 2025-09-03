@@ -39,10 +39,12 @@ export class ProductService {
       product_name_en: string,
       product_name_vn: string,
       quantity: number
-    }[]>>(api.apiUrl + api.admin + api.type.product + '/' + 'productInDetailCount', {
-      headers: this.setHeader(),
-      params: params,
-      withCredentials: true
-    });
+    }[]>>(
+      `${api.apiUrl}${api.admin}${api.type.product}/productInDetailCount`,
+      {
+        headers: this.setHeader(),
+        params: params,
+        withCredentials: true
+      });
   }
 }

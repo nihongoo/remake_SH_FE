@@ -11,7 +11,6 @@ import { Table, TableBodyData, TableWithTableCategory} from '../../interfaces/ta
 export class TableService {
 
   constructor(private httpService: HttpClient) { }
-  private apiUrl = api.apiUrl + api.type.table + '/tables';
 
   setHeader() {
     const token = localStorage.getItem('token');
@@ -21,18 +20,18 @@ export class TableService {
     return headers;
   }
   getTableObservable(): Observable<ApiResponse<CategoryTable[]>> {
-    const res = this.httpService.get<ApiResponse<CategoryTable[]>>(this.apiUrl);
+    const res = this.httpService.get<ApiResponse<CategoryTable[]>>(`${api.apiUrl}${api.type.table}/tables`);
     return res;
   }
   getTableById(id: string): Observable<ApiResponse<Table>> {
     const res = this.httpService.get<ApiResponse<Table>>(
-      api.apiUrl + api.type.table + api.method.findById + '/' + id,
+      `${api.apiUrl}${api.type.table}${api.method.findById}/${id}`,
     );
     return res;
   }
   updateTable(id: string, body: TableBodyData): Observable<ApiResponse<Table>> {
     const res = this.httpService.put<ApiResponse<Table>>(
-      api.apiUrl + api.type.table + api.method.update + '/' + id,
+      `${api.apiUrl}${api.type.table}${api.method.update}/${id}`,
       body
     );
     return res;
@@ -55,7 +54,7 @@ export class TableService {
       .set('category', category);
 
     return this.httpService.get<ApiResponse<TableWithTableCategory[]>>(
-      api.apiUrl + api.admin + api.type.table + api.method.tablesPaging,
+      `${api.apiUrl}${api.admin}${api.type.table}${api.method.tablesPaging}`,
       {
         params,
         headers: this.setHeader(),
@@ -65,7 +64,7 @@ export class TableService {
   }
   deleteTable(id: string): Observable<ApiResponse<Table>> {
     return this.httpService.delete<ApiResponse<Table>>(
-      api.apiUrl + api.admin + api.type.table + api.method.delete + `/${id}`,
+      `${api.apiUrl}${api.admin}${api.type.table}${api.method.delete}/${ id }`,
       {
         headers: this.setHeader(),
         withCredentials: true,
@@ -74,7 +73,7 @@ export class TableService {
   }
   createTable(body: any): Observable<ApiResponse<TableWithTableCategory>> {
     return this.httpService.post<ApiResponse<TableWithTableCategory>>(
-      api.apiUrl + api.admin + api.type.table + api.method.create,
+      `${api.apiUrl}${api.admin}${api.type.table}${api.method.create}`,
       body,
       {
         headers: this.setHeader(),
@@ -88,7 +87,9 @@ export class TableService {
         ids: ids,
         categoryId: categoryId
       }
-    return this.httpService.patch<ApiResponse2<TableWithTableCategory[]>>(api.apiUrl + api.admin + api.type.table + api.method.updateCategoryTables, data,
+    return this.httpService.patch<ApiResponse2<TableWithTableCategory[]>>(
+      `${api.apiUrl}${api.admin}${api.type.table}${api.method.updateCategoryTables}`,
+      data,
         {
           headers: this.setHeader(),
           withCredentials: true
@@ -97,7 +98,8 @@ export class TableService {
     }
   
   deleteManyTables(ids: string[] = []): Observable<ApiResponse2<TableWithTableCategory[]>> {
-    return this.httpService.delete<ApiResponse2<TableWithTableCategory[]>>(api.apiUrl + api.admin + api.type.table + api.method.deleteTables,
+    return this.httpService.delete<ApiResponse2<TableWithTableCategory[]>>(
+      `${api.apiUrl}${api.admin}${api.type.table}${api.method.deleteTables}`,
         {
           body: ids,
           headers: this.setHeader(),

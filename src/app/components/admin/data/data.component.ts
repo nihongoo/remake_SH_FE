@@ -106,6 +106,23 @@ export class DataComponent {
         ]
       },
       {
+        key: 'serviceFee',
+        name: 'Phí dịch vụ',
+        type: '',
+        child: [
+          {
+            key: 'name',
+            name: 'Phí',
+            type: '',
+          },
+          {
+            key: 'price',
+            name: 'Giá',
+            type: 'currency',
+          }
+        ]
+      },
+      {
         key: 'paymentMethod',
         name: 'Phương thức thanh toán',
         type: '',
