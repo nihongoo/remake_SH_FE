@@ -29,7 +29,7 @@ export class OrderService {
 
   getOderObservable(status: string): Observable<ApiResponse<Order[]>> {
     return this.httpService.get<ApiResponse<Order[]>>(
-      `${api.apiUrl} ${api.type.order}${api.method.findByStatus}/${ status }`,
+      `${api.apiUrl}${api.type.order}${api.method.findByStatus}/${ status }`,
     );
   }
   getOderByIdObservable(id: string): Observable<ApiResponse<Order>> {
