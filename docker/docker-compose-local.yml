@@ -2,7 +2,9 @@
 name: "safehouse"
 services:
   nginx:
-    image: aninfosys.asia:8082/safehouse-menu-fe:latest
+    build: 
+      context: .
+      dockerfile: docker/Dockerfile_local
     container_name: safe-house-frontend
     ports:
       - "4200:80"
