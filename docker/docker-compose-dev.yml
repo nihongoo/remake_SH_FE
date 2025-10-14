@@ -1,6 +1,6 @@
 # Use root/Abcd1234 as user/password credentials
 services:
-  frontend:
+  nginx:
     build: 
       context: .
       dockerfile: docker/Dockerfile_dev

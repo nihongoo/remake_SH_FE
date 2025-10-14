@@ -1,7 +1,9 @@
 # Use root/Abcd1234 as user/password credentials
 services:
   nginx:
-    image: aninfosys.asia:8082/safehouse-menu-fe:latest
+    build: 
+      context: .
+      dockerfile: docker/Dockerfile_dev
     container_name: safe-house-frontend
     restart: unless-stopped
     deploy:
