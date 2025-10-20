@@ -36,8 +36,8 @@ export class HomeComponent implements OnInit {
     private languageService: LanguageService,
     private orderService: OrderService,
     private toastr: ToasterService,
-    private layoutService: LayoutService
-  ) { }
+    private layoutService: LayoutService,
+  ) {}
 
   data: MenuData = {
     background: [],
@@ -78,7 +78,7 @@ export class HomeComponent implements OnInit {
     name_vn: '',
     price: 0,
     status: false,
-    image: ''
+    image: '',
   };
 
   language = 'VN';
@@ -87,14 +87,11 @@ export class HomeComponent implements OnInit {
   backGroundImageUrl = '';
   backgroundColor = '#132052';
   //Item style
-  backgroundItem = '#6680e921'
-    borderColor = '#6680e921';
+  backgroundItem = '#6680e921';
+  borderColor = '#6680e921';
   border = false;
   //Banner style
   bannerUrl = '/MenuSafeHouse/MenuSafeHouse-0001.jpg';
-
-
-  
 
   ngOnInit(): void {
     this.language = this.languageService.language();
@@ -121,21 +118,21 @@ export class HomeComponent implements OnInit {
     });
 
     this.menuService.getAllProducts().subscribe((res) => {
-      this.products = res.data.filter(f => f.status !== false);
+      this.products = res.data.filter((f) => f.status !== false);
     });
   }
 
   selectProductEvent(product: Product) {
     this.product = product;
     this.bottomSheet.open(ModalComponent, {
-      data: this.product
+      data: this.product,
     });
   }
 
   getTableUnset(tableId: string) {
     this.tableService.getTableById(tableId).subscribe((res) => {
       if (res.errors) {
-        this.toastr.info(report.type.info, report.message.qrScan)
+        this.toastr.info(report.type.info, report.message.qrScan);
         return;
       }
       const tableIdLocal = localStorage.getItem('tableId');
@@ -159,7 +156,6 @@ export class HomeComponent implements OnInit {
           console.log(err);
         },
       );
-
     });
   }
 
@@ -167,54 +163,51 @@ export class HomeComponent implements OnInit {
     this.orderService.getOneOrderByTableId(tableId).subscribe(
       (res) => {
         if (res.errors) {
-          this.orderService.createOrder(
-            {
+          this.orderService
+            .createOrder({
               tableId: tableId,
               userId: '67ef64b4cb41160882da5002',
               totalPrice: 0,
               finalPrice: 0,
               discountPrice: 0,
               coupon: 0,
-              status: "UNCHECKED"
-            } as OrderBodyData).subscribe(
-            (res) => {
-              localStorage.setItem("orderId", res.data.id);
-            }
-          )
+              status: 'UNCHECKED',
+            } as OrderBodyData)
+            .subscribe((res) => {
+              localStorage.setItem('orderId', res.data.id);
+            });
         } else {
-          localStorage.setItem("orderId", res.data.id);
+          localStorage.setItem('orderId', res.data.id);
         }
-
-      }, (err) => {
+      },
+      (err) => {
         console.log(err);
-      }
-    )
+      },
+    );
   }
 
   handleGroupCategories() {
-    this.groupCategories = this.parentCategories.map((parent) => {
-      return {
-        ...parent,
-        children: this.childCategories.filter(
-          (child) => child.category && child.category.id === parent.id,
-        ),
-      };
-    }).sort((a, b) => a.index - b.index);
+    this.groupCategories = this.parentCategories
+      .map((parent) => {
+        return {
+          ...parent,
+          children: this.childCategories.filter(
+            (child) => child.category && child.category.id === parent.id,
+          ),
+        };
+      })
+      .sort((a, b) => a.index - b.index);
   }
 
   getLayout() {
-    this.layoutService.getLayout().subscribe(
-      res => {
-        this.backGroundImageUrl = `url(${res.data.background_url})`;
-        this.backgroundColor = res.data.background_color;
-        this.bannerUrl = res.data.banner_url;
-        this.backgroundItem = res.data.background_item_color;
-        this.border = res.data.border_item;
-        this.borderColor = res.data.border_item_color;
-        console.log(this.borderColor);
-        
-      }
-    )
+    this.layoutService.getLayout().subscribe((res) => {
+      this.backGroundImageUrl = `url('/public/view/image/${res.data.background_url}')`;
+      this.backgroundColor = res.data.background_color;
+      this.bannerUrl = '/public/view/image/' + res.data.banner_url;
+      this.backgroundItem = res.data.background_item_color;
+      this.border = res.data.border_item;
+      this.borderColor = res.data.border_item_color;
+      console.log(this.bannerUrl, this.backGroundImageUrl);
+    });
   }
-
 }

@@ -1,12 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  SimpleChanges,
-} from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CustomCurrencyPipe } from '../../../shared/pipes/customCurrency.pipe';
 import { Product } from '../../../shared/interfaces/product.interface';
 import { Category } from '../../../shared/interfaces/category.interface';
@@ -18,14 +10,11 @@ import { NzImageModule } from 'ng-zorro-antd/image';
 @Component({
   selector: 'app-menu',
   standalone: true,
-  imports: [
-    CustomCurrencyPipe,
-    NzImageModule
-  ],
+  imports: [CustomCurrencyPipe, NzImageModule],
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss',
 })
-export class MenuComponent implements OnInit{
+export class MenuComponent implements OnInit {
   @Input() language = 'VN';
 
   @Input() products: Product[] = [];
@@ -45,32 +34,32 @@ export class MenuComponent implements OnInit{
   @Input() border = false;
 
   @Output() selectProductEvent = new EventEmitter<Product>();
+
+  path: string = '';
+
   constructor(
     private toastr: ToasterService,
-    private orderService: OrderService
-  ) { }
+    private orderService: OrderService,
+  ) {}
 
   ngOnInit(): void {
-      console.log(this.borderColor);
-      
+    console.log(this.borderColor);
   }
   onSelectProduct(product: Product) {
-    const orderId = localStorage.getItem("orderId");
-    const tableId = localStorage.getItem("tableId");
+    const orderId = localStorage.getItem('orderId');
+    const tableId = localStorage.getItem('tableId');
     if (orderId && tableId) {
-      this.orderService.getOneOrderByTableId(tableId).subscribe(
-        (res) => {
-          if (res.errors) {
-            this.toastr.info(report.type.info, report.message.qrScan)
-            localStorage.removeItem('orderId');
-            localStorage.removeItem('tableId');
-          } else {
-            this.selectProductEvent.emit(product);
-          }
+      this.orderService.getOneOrderByTableId(tableId).subscribe((res) => {
+        if (res.errors) {
+          this.toastr.info(report.type.info, report.message.qrScan);
+          localStorage.removeItem('orderId');
+          localStorage.removeItem('tableId');
+        } else {
+          this.selectProductEvent.emit(product);
         }
-      )
+      });
     } else {
-      this.toastr.info(report.type.info, report.message.qrScan)
+      this.toastr.info(report.type.info, report.message.qrScan);
     }
   }
 }

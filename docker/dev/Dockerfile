@@ -22,7 +22,7 @@ FROM nginx:alpine
 
 RUN rm -rf /usr/share/nginx/html/*
 
-COPY docker/nginx.local.conf /etc/nginx/conf.d/default.conf
+COPY docker/dev/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/safe-house/browser /usr/share/nginx/html
 
 EXPOSE 80

@@ -43,8 +43,8 @@ export class LayoutComponent implements OnInit {
         //layout
         this.backgroundColor = res.data.background_color;
         this.textColor = res.data.text_color;
-        this.bannerUrl = res.data.banner_url;
-        this.backgroundUrl = res.data.background_url;
+        this.bannerUrl ='/public/view/image/'+ res.data.banner_url;
+        this.backgroundUrl = `url('/public/view/image/${res.data.background_url}')`;
 
         //item
         this.border = res.data.border_item;
@@ -52,7 +52,7 @@ export class LayoutComponent implements OnInit {
         this.borderBackgroundColor = res.data.background_item_color;
 
         //logo & title
-        this.logo = res.data.logo_url;
+        this.logo ='/public/view/image/'+ res.data.logo_url;
         this.title = res.data.title;
       },
       err => {

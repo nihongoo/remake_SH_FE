@@ -63,9 +63,9 @@ export class FormControlStyleComponent implements OnInit{
           backgroundColorItem: res.data.background_item_color,
           borderColorItem: res.data.border_item_color
         });
-        this.previewBackgroundUrl = res.data.background_url;
-        this.previewBannerUrl = res.data.banner_url;
-        this.previewLogoUrl = res.data.logo_url;
+        this.previewBackgroundUrl = '/public/view/image/'+res.data.background_url;
+        this.previewBannerUrl ='/public/view/image/'+ res.data.banner_url;
+        this.previewLogoUrl ='/public/view/image/'+ res.data.logo_url;
       }
     )
   }
