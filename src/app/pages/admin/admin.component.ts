@@ -1,10 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import {
-  Router,
-  RouterLink,
-  RouterOutlet,
-} from '@angular/router';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
@@ -36,13 +32,13 @@ import { LayoutService } from '../../../shared/services/layout/layout.service';
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.scss',
 })
-export class AdminComponent implements OnInit{
+export class AdminComponent implements OnInit {
   constructor(
     private userService: UserService,
     private router: Router,
     private authService: AuthService,
-    private layoutService: LayoutService
-  ) { }
+    private layoutService: LayoutService,
+  ) {}
   isCollapsed = false;
   role = 'BILL-VIEWER';
   title = 'Title';
@@ -50,17 +46,14 @@ export class AdminComponent implements OnInit{
   ngOnInit(): void {
     this.role = this.authService.getRole();
     // console.log(this.role);
-    this.getLayout()
-    
+    this.getLayout();
   }
 
   getLayout() {
-    this.layoutService.getLayout().subscribe(
-      res => {
-        this.title = res.data.title;
-        this.logo = res.data.logo_url;
-      }
-    )
+    this.layoutService.getLayout().subscribe((res) => {
+      this.title = res.data.title;
+      this.logo = '/public/view/image/' + res.data.logo_url;
+    });
   }
   logout() {
     this.userService.logout().subscribe(
@@ -73,7 +66,7 @@ export class AdminComponent implements OnInit{
         localStorage.removeItem('role');
         localStorage.removeItem('token');
         this.router.navigate(['/login']);
-      }
+      },
     );
   }
 }

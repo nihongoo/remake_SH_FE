@@ -30,6 +30,11 @@
   <span class="text-warning">
     Nên chọn ảnh vuông có kích thước lớn hơn 50x50 px(nên sử dụng 625x625 px) để tránh bị vỡ hoặc biến dạng hình ảnh
   </span>
+  @if (oldImage && !previewImage) {
+    <div>
+      <img [src]="oldImage" width="60px" alt="" />
+    </div>
+  }
   @if (previewImage) {
     <div>
       <img [src]="previewImage" width="60px" alt="" />

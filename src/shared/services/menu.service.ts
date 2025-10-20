@@ -1,7 +1,12 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiResponse, ApiResponse2, CategoryTable, MenuData } from '../interface';
+import {
+  ApiResponse,
+  ApiResponse2,
+  CategoryTable,
+  MenuData,
+} from '../interface';
 import { api } from '../api';
 import { Product } from '../interfaces/product.interface';
 import { Category } from '../interfaces/category.interface';
@@ -10,9 +15,7 @@ import { Category } from '../interfaces/category.interface';
   providedIn: 'root',
 })
 export class MenuService {
-  constructor(
-    private httpService: HttpClient
-  ) { }
+  constructor(private httpService: HttpClient) {}
 
   setHeader() {
     const token = localStorage.getItem('token');
@@ -50,7 +53,7 @@ export class MenuService {
     sortDirection: string = 'DESC',
     keyword: string = '',
     status: string = '',
-    destination: string = ''
+    destination: string = '',
   ): Observable<ApiResponse<Product[]>> {
     const params = new HttpParams()
       .set('page', page.toString())
@@ -67,53 +70,70 @@ export class MenuService {
         params,
         headers: this.setHeader(),
         withCredentials: true,
-      }
+      },
     );
   }
   createProduct(body: any): Observable<ApiResponse<Product>> {
-    return this.httpService.post<ApiResponse<Product>>(api.apiUrl + api.admin + api.type.product + api.method.create, body, {
-      headers: this.setHeader(),
-      withCredentials: true,
-    });
-  }
-
-  updateProduct(id: string, body: any): Observable<ApiResponse<Product>> {
-    return this.httpService.put<ApiResponse<Product>>(api.apiUrl + api.admin + api.type.product + api.method.update + `/${id}`, body, {
-      headers: this.setHeader(),
-      withCredentials: true,
-    });
-  }
-
-  deleteProduct(id: string): Observable<ApiResponse<Product>> {
-    return this.httpService.delete<ApiResponse<Product>>(api.apiUrl + api.admin + api.type.product + api.method.delete + `/${id}`,
+    return this.httpService.post<ApiResponse<Product>>(
+      api.apiUrl + api.admin + api.type.product + api.method.create,
+      body,
       {
         headers: this.setHeader(),
         withCredentials: true,
-      }
+      },
     );
   }
 
-  updateStatusManyProduct(ids: string[], status: boolean = true): Observable<ApiResponse2<Product>> {
-    const data = {
-      ids: ids,
-      status: status
-    }
-    return this.httpService.patch<ApiResponse2<Product>>(api.apiUrl + api.admin + api.type.product + api.method.updateStatusProducts, data,
+  updateProduct(id: string, body: any): Observable<ApiResponse<Product>> {
+    return this.httpService.put<ApiResponse<Product>>(
+      api.apiUrl + api.admin + api.type.product + api.method.update + `/${id}`,
+      body,
       {
         headers: this.setHeader(),
-        withCredentials: true
-      }
-    )
+        withCredentials: true,
+      },
+    );
+  }
+
+  deleteProduct(id: string): Observable<ApiResponse<Product>> {
+    return this.httpService.delete<ApiResponse<Product>>(
+      api.apiUrl + api.admin + api.type.product + api.method.delete + `/${id}`,
+      {
+        headers: this.setHeader(),
+        withCredentials: true,
+      },
+    );
+  }
+
+  updateStatusManyProduct(
+    ids: string[],
+    status: boolean = true,
+  ): Observable<ApiResponse2<Product>> {
+    const data = {
+      ids: ids,
+      status: status,
+    };
+    return this.httpService.patch<ApiResponse2<Product>>(
+      api.apiUrl +
+        api.admin +
+        api.type.product +
+        api.method.updateStatusProducts,
+      data,
+      {
+        headers: this.setHeader(),
+        withCredentials: true,
+      },
+    );
   }
 
   deleteManyProduct(ids: string[] = []): Observable<ApiResponse2<Product>> {
-    return this.httpService.delete<ApiResponse2<Product>>(api.apiUrl + api.admin + api.type.product + api.method.deleteProducts,
+    return this.httpService.delete<ApiResponse2<Product>>(
+      api.apiUrl + api.admin + api.type.product + api.method.deleteProducts,
       {
         body: ids,
         headers: this.setHeader(),
-        withCredentials: true
-      }
-    )
+        withCredentials: true,
+      },
+    );
   }
-
 }

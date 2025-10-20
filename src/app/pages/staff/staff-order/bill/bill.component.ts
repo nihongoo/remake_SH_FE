@@ -200,7 +200,7 @@ export class BillComponent implements OnInit {
       });
       this.isOpen = open;
       this.orderService.getQrCodeBank().subscribe((res) => {
-        this.bankUrl = '/' + res.data[0].qrCodeUrl;
+        this.bankUrl = '/public/view/image/' + res.data[0].qrCodeUrl;
       });
     });
   }
