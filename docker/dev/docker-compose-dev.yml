@@ -15,11 +15,11 @@ services:
       LETSENCRYPT_HOST: "safehouse.vnditech.com"
       LETSENCRYPT_EMAIL: "rvdung@gmail.com"
     networks:
-      - internal
-      - external
+      - safe-house-internal
+      - safe-house-external
 
 networks:
-  internal:
-  external:
+  safe-house-internal:
+  esafe-house-externalxternal:
     external: true
     name: "anfo"

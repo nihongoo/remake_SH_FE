@@ -17,6 +17,8 @@ services:
 
 networks:
   safe-house-internal:
+    external: true
+    name: "anfo"
   safe-house-external:
     external: true
     name: "anfo"
